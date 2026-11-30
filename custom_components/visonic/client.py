@@ -52,7 +52,10 @@ from homeassistant.helpers import (
     entity_registry as er,
 )
 from homeassistant.helpers.dispatcher import async_dispatcher_send
-from homeassistant.helpers.entity import UNDEFINED, UndefinedType
+from homeassistant.helpers.typing import (
+    Undefined as UNDEFINED,
+    Undefined as UndefinedType,
+)
 from homeassistant.util import slugify
 
 from .const import (
@@ -141,7 +144,7 @@ from .pyconst import (
 )
 from .pyvisonic import VisonicProtocol
 
-CLIENT_VERSION = "0.12.6.0"
+CLIENT_VERSION = "0.12.6.1"
 
 MAX_CLIENT_LOG_ENTRIES = 1000
 

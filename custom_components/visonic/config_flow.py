@@ -38,7 +38,6 @@ from homeassistant.config_entries import (
     ConfigFlow,
     ConfigFlowResult,
     OptionsFlow,
-    CONN_CLASS_LOCAL_POLL,
     HANDLERS,
 )
 from homeassistant.const import CONF_DEVICE, CONF_HOST, CONF_PATH, CONF_PORT
@@ -223,7 +222,6 @@ class VisonicConfigFlow(ConfigFlow, MyHandlers, domain=DOMAIN):
     """Handle a Visonic flow."""
 
     VERSION = 5
-    CONNECTION_CLASS = CONN_CLASS_LOCAL_POLL
 
     def __init__(self):
         """Initialize options flow."""
@@ -533,7 +531,6 @@ class VisonicOptionsFlowHandler(OptionsFlow, MyHandlers):
     """Handle options."""
 
     VERSION = 5
-    CONNECTION_CLASS = CONN_CLASS_LOCAL_POLL
 
     def __init__(self) -> None:
         """Initialize options flow."""
