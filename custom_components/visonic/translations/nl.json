@@ -1,1348 +1,1357 @@
 {
-	"title": "Visonic Alarmpaneel",
-	"config": {
-		"abort": {
-			"already_configured": "Alarmpaneelverbinding al geconfigureerd",
-			"device_error": "Apparaat moet Ethernet, Serial of Cloud zijn",
-			"emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
-			"settings_missing": "Instellingen importeren uit yaml-bestand, maar essentiële instellingen ontbreken",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-			"unknown": "Onverwachte fout",
-			"reconfigure_successful": "Reconfiguration Successful",
-			"reauth_successful": "Reauthorisation Successful",
-			"already_in_progress": "Panel configuration already in progress",
-			"exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-			"download_code_invalid": "The download code is invalid",
-			"select_entity_invalid": "The baud select entity is invalid."
-		},
-		"error": {
-			"connection_type_invalid": "Moet Ethernet, Serial of Cloud zijn",
-			"emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
-  		    "cannot_connect_timeout": "Connection timed out. Ensure the device is online",
-			"cannot_connect_refused": "Connection refused",
-			"already_in_progress": "Panel configuration already in progress",
-            "settings_missing": "Essential settings are missing",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-			"exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-			"download_code_invalid": "The download code is invalid",
-			"select_entity_invalid": "The baud select entity is invalid"
-		},
-		"step": {
-			"device": {
-				"description": "Voer uw apparaattype en paneelnummer in",
-				"title": "Verbinding",
-				"data": {
-					"type": "Ethernet, Serial of Cloud",
-					"panel_number": "Paneelnummer (als u maar 1 paneel heeft, laat u deze op 0 staan)"
-				}
-			},
-            "device_no_panel": {
-				"description": "Voer uw apparaattype en paneelnummer in",
-				"title": "Verbinding",
-				"data": {
-					"type": "Ethernet, Serial of Cloud"
-                }
-            },
-			"form_ethernet": {
-				"description": "Voer uw Ethernet-instellingen in",
-				"title": "Ethernetconfiguratie",
-				"data": {
-					"host": "Hostadres",
-					"port": "Poort",
-					"esphome_entity_select": "ESPHome Baud Entity (PowerMaster only)",
-					"exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-					"exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
-					"emulation_mode": "Emulatiemodus"
-				}
-			},
-			"form_serial": {
-				"description": "Voer uw Serial-instellingen in",
-				"title": "Serial-configuratie",
-				"data": {
-					"path": "Serial bestandspad",
-					"baud": "Baudsnelheid",
-					"exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-					"exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
-					"emulation_mode": "Emulatiemodus"
-				}
-			},
-            "form_cloud": {
-                "description": "Enter your Visonic Cloud Server Settings",
-                "title": "Visonic Cloud Server Configuration",
-                "data": {
-                    "external_url": "Server URL (e.g. visonic.tycomonitor.com)",
-                    "email": "Login Email",
-                    "password": "Login Password",
-                    "code": "Panel User Code",
-                    "panel_serial": "Panel Serial ID (6 characters, leave blank for 1st panel)",
-					"scan_interval": "The period of time between polling the cloud server (seconds)",
-					"enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads",
-					"exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-					"exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)"
-                }
-            },
-  		    "form_powerlink": {
-				"description": "Powerlink settings.",
-				"title": "Visonic Security System",
-                "data": {
-					"show_eeprom_attributes": "Toon de EPROM-gegevens in de alarmattributen",
-                    "user_code_slot": "Panel User Code for Commands",
-					"enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads",
-					"download_code": "EPROM Downloadcode"
-                }
-			},
-  		    "discovery_confirm": {
-				"description": "Do you want to add the Visonic Alarm Panel to Home Assistant?\n\nIt will be added with a 'full use' configuration.",
-				"title": "Visonic Security System"
-			},
-  		    "zeroconf_confirm": {
-				"description": "Do you want to add the Visonic Alarm Panel ({name}) to Home Assistant?\n\nIt will be added with a {usage} configuration.",
-				"title": "Visonic Security System"
-			},
-			"parameters10": {
-				"description": "",
-				"title": "Instellingen voor alarmpaneel",
-				"data": {
-					"siren_sounding": "Lijst met triggers voor de sirene",
-					"panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen",
-					"retry_connection_delay": "Tijdvertraging (seconden) tussen herverbindingpogingen"
-				}
-			},
-			"parameters11": {
-				"description": "",
-				"title": "Alarm Paneel Zone/Sensor Instellingen",
-				"data": {
-					"motion_off_delay": "Vertragingstijd bij uitschakelen beweging/camera (seconden)",
-					"magnet_closed_delay": "Vertragingstijd bij sluiten magneet/bedrade verbinding (seconden)",
-					"emergency_off_delay": "Vertragingstijd bij uitschakelen rook/brand (seconden)"
-				}
-			},
-			"parameters12": {
-				"description": "",
-				"title": "Alarm Paneel In/Uit-schakel Instellingen",
-				"data": {
-					"arm_without_usercode": "Inschakelen zonder gebruikerscode (niet ondersteund door alle panelen)",
-					"arm_without_usercode_alarm_keypad": "Arm Keypad Alarm without User Code (not supported by all panels)",
-					"arm_home_enabled": "Inschakelen voor Thuis ingeschakeld",
-					"arm_night_enabled": "Inschakelen voor Nacht ingeschakeld",
-					"arm_away_instant": "Inschakelen voor Afwezigheid voert een directe inschakeling uit",
-					"arm_home_instant": "Inschakelen voor Thuis voert een directe inschakeling uit",
-					"allow_remote_arm": "Sta inschakeling van het paneel toe via Home Assistant",
-					"allow_remote_disarm": "Sta uitschakeling van het paneel toe via Home Assistant",
-					"allow_sensor_bypass": "Sta toe dat elke sensor wordt omzeild"
-				}
-			},
-			"parameters13": {
-				"description": "",
-				"title": "Alarm Paneel Log Bestand Instellingen",
-				"data": {
-					"panellog_complete_event": "Genereer een Home Assistant-gebeurtenis bij voltooiing",
-					"panellog_logentry_event": "Genereer een Home Assistant-gebeurtenis voor elke logboekvermelding",
-					"panellog_csv_add_title_row": "Voeg een titelrij toe aan het gegenereerde CSV-bestand",
-					"panellog_xml_filename": "De XML-bestandsnaam (en bestandspad)",
-					"panellog_csv_filename": "De CSV-bestandsnaam (en bestandspad)",
-					"panellog_reverse_order": "Keer de uitvoervolgorde om",
-					"panellog_max_entries": "Geef alleen de meest recente X logboekvermeldingen weer"
-				}
-			},
-			"parameters14": {
-				"description": "",
-				"title": "Instellingen voor alarmpaneel",
-				"data": {
-					"siren_sounding": "Lijst met triggers voor de sirene",
-					"panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen"
-				}
-            },
-            "parameters15": {
-                "description": "If PIR Camera Sensors are available, these settings influence how the retrieved images are processed",
-                "title": "Sensor Camera Video/Image Settings",
-                "data": {
-                    "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
-                    "image_single_frame": "Do not create mp4 videos, keep all images separate"
-                }
-			}
-		}
-	},
-	"options": {
-		"abort": {
-			"already_configured": "Alarmpaneelverbinding al geconfigureerd",
-			"emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
-			"device_error": "Apparaat moet Ethernet, Serial of Cloud zijn",
-			"reconfigure_successful": "Reconfiguration Successful",
-			"reauth_successful": "Reauthorisation Successful",
-			"unknown": "Onverwachte fout"
-		},
-		"error": {
-			"connection_type_invalid": "Moet Ethernet, Serial of Cloud zijn",
-			"settings_missing": "Instellingen importeren uit yaml-bestand, maar essentiële instellingen ontbreken",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-			"emulation_mode_error": "Onjuiste instelling voor emulatiemodus"
-		},
-		"step": {
-			"parameters10": {
-				"description": "",
-				"title": "Instellingen voor alarmpaneel",
-				"data": {
-					"siren_sounding": "Lijst met triggers voor de sirene",
-					"panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen",
-					"retry_connection_delay": "Tijdvertraging (seconden) tussen herverbindingpogingen"
-				}
-			},
-			"parameters11": {
-				"description": "",
-				"title": "Alarm Paneel Zone/Sensor Instellingen",
-				"data": {
-					"motion_off_delay": "Vertragingstijd bij uitschakelen beweging/camera (seconden)",
-					"magnet_closed_delay": "Vertragingstijd bij sluiten magneet/bedrade verbinding (seconden)",
-					"emergency_off_delay": "Vertragingstijd bij uitschakelen rook/brand (seconden)"
-				}
-			},
-			"parameters12": {
-				"description": "",
-				"title": "Alarm Paneel In/Uit-schakel Instellingen",
-				"data": {
-					"arm_without_usercode": "Inschakelen zonder gebruikerscode (niet ondersteund door alle panelen)",
-					"arm_without_usercode_alarm_keypad": "Arm Keypad Alarm without User Code (not supported by all panels)",
-					"arm_home_enabled": "Inschakelen voor Thuis ingeschakeld",
-					"arm_night_enabled": "Inschakelen voor Nacht ingeschakeld",
-					"arm_away_instant": "Inschakelen voor Afwezigheid voert een directe inschakeling uit",
-					"arm_home_instant": "Inschakelen voor Thuis voert een directe inschakeling uit",
-					"allow_remote_arm": "Sta inschakeling van het paneel toe via Home Assistant",
-					"allow_remote_disarm": "Sta uitschakeling van het paneel toe via Home Assistant",
-					"allow_sensor_bypass": "Sta toe dat elke sensor wordt omzeild"
-				}
-			},
-			"parameters13": {
-				"description": "",
-				"title": "Alarm Paneel Log Bestand Instellingen",
-				"data": {
-					"panellog_complete_event": "Genereer een Home Assistant-gebeurtenis bij voltooiing",
-					"panellog_logentry_event": "Genereer een Home Assistant-gebeurtenis voor elke logboekvermelding",
-					"panellog_csv_add_title_row": "Voeg een titelrij toe aan het gegenereerde CSV-bestand",
-					"panellog_xml_filename": "De XML-bestandsnaam (en bestandspad)",
-					"panellog_csv_filename": "De CSV-bestandsnaam (en bestandspad)",
-					"panellog_reverse_order": "Keer de uitvoervolgorde om",
-					"panellog_max_entries": "Geef alleen de meest recente X logboekvermeldingen weer"
-				}
-			},
-			"parameters14": {
-				"description": "",
-				"title": "Instellingen voor alarmpaneel",
-				"data": {
-					"siren_sounding": "Lijst met triggers voor de sirene",
-					"panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen"
-				}
-            },
-            "parameters15": {
-                "description": "If PIR Camera Sensors are available, these settings influence how the retrieved images are processed",
-                "title": "Sensor Camera Video/Image Settings",
-                "data": {
-                    "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
-                    "image_single_frame": "Do not create mp4 videos, keep all images separate"
-                }
-			}
-		}
-	},
-	"device_automation": {
-		"action_type": {
-			"arm_away": "Schakel {entity_name} in voor Afwezigheid",
-			"arm_home": "Schakel {entity_name} in voor Thuis",
-			"arm_night": "Schakel {entity_name} in voor Nacht",
-			"arm_vacation": "Schakel {entity_name} in voor Vakantie",
-			"disarm": "Uitschakelen {entity_name}",
-			"trigger": "Activeer {entity_name}"
-		},
-		"condition_type": {
-			"is_triggered": "{entity_name} is Geactiveerd",
-			"is_disarmed": "{entity_name} is Uitgeschakeld",
-			"is_armed_home": "{entity_name} is Ingeschakeld voor Thuis",
-			"is_armed_away": "{entity_name} is Ingeschakeld voor Afwezig",
-			"is_armed_night": "{entity_name} is Ingeschakeld voor Nacht",
-			"is_armed_vacation": "{entity_name} is Ingeschakeld voor Vakantie"
-		},
-		"extra_fields": {
-			"code": "Code",
-			"for": "[%key:common::device_automation::extra_fields::for%]"
-		},
-		"trigger_type": {
-			"triggered": "{entity_name} Geactiveerd",
-			"disarmed": "{entity_name} Uitgeschakeld",
-			"armed_home": "{entity_name} Ingeschakeld voor Thuis",
-			"armed_away": "{entity_name} Ingeschakeld voor Afwezig",
-			"armed_night": "{entity_name} Ingeschakeld voor Nacht",
-			"armed_vacation": "{entity_name} Ingeschakeld voor Vakantie"
-		}
-	},
-	"services": {
-		"alarm_panel_eventlog": {
-			"name": "Haal Gebeurtenislog op",
-			"description": "Haal de gebeurtenislog van het alarmpaneel op.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Paneel",
-					"description": "Naam van het Visonic-paneel."
-				},
-				"code": {
-					"name": "Gebruikerscode",
-					"description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
-				}
-			}
-		},
-		"alarm_panel_command": {
-			"name": "Stuur Commando",
-			"description": "Stuur een commando naar het alarmpaneel.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Paneel",
-					"description": "Naam (Entiteit ID) van het Visonic-paneel."
-				},
-				"command": {
-					"name": "Paneel Commando",
-					"description": "Het commando om naar het paneel te sturen ('Inschakelen Afwezig', 'Direct Inschakelen Afwezig', 'Inschakelen Thuis', 'Direct Inschakelen Thuis', 'Uitschakelen', 'Activeren', 'Dempen', 'Noodoproep', 'Paniek', 'Brand')."
-				},
-				"code": {
-					"name": "Gebruikerscode",
-					"description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
-				}
-			}
-		},
-		"alarm_panel_switch": {
-			"name": "Stuur Switch Commando",
-			"description": "Stuur een Switch-commando naar een Switch-apparaat.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Switch Schakelaar",
-					"description": "Naam van de Visonic Switch-schakelaar. Dit is hoofdlettergevoelig en een verplichte instelling. De 'switch.' tekst is optioneel."
-				},
-				"switch_command": {
-					"name": "Switch Commando",
-					"description": "Switch Commando: Uit, Aan, Dimmen, Verhelderen."
-				}
-			}
-		},
-		"alarm_panel_reconnect": {
-			"name": "Herverbinden Paneel",
-			"description": "Herverbinden met het alarmpaneel na een eerder probleem.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Paneel",
-					"description": "Naam van het Visonic-paneel."
-				}
-			}
-		},
-        "alarm_panel_zoneinfo": {
-            "name": "Panel Sensor and Switch information",
-            "description": "Retrieve the Sensor list, Switch list plus Open, Battery Low and Bypassed Sensors of the Alarm Panel.",
-            "fields": {
-                "entity_id": {
-					"name": "Visonic Paneel",
-					"description": "Naam van het Visonic-paneel."
-                }
-            }
-        },
-		"alarm_sensor_image": {
-			"name": "Haal Afbeelding op van Sensor",
-			"description": "Haal een afbeelding op van de sensor, dit werkt alleen als de sensor een Camera PIR is.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Sensor",
-					"description": "Naam van de Visonic-sensor."
-                },
-                "duration": {
-                    "name": "Duration",
-                    "description": "Duration (length of captured video) in seconds, set to 0 for still image."
-                }
-			}
-		},
-		"alarm_sensor_bypass": {
-			"name": "Sensor Omzeilen",
-			"description": "Omzeil en herinschakel een Visonic-sensor.",
-			"fields": {
-				"entity_id": {
-					"name": "Visonic Sensor",
-					"description": "Naam van de Visonic-sensor die moet worden omzeild. Dit is hoofdlettergevoelig en een verplichte instelling. De 'binary_sensor.' tekst is optioneel."
-				},
-				"bypass": {
-					"name": "Omzeil Commando",
-					"description": "Om een sensor te omzeilen of opnieuw in te schakelen."
-				},
-				"code": {
-					"name": "Gebruikerscode",
-					"description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
-				}
-			}
-		}
-	},
-	"entity": {
-		"switch": {
-			"alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"name": {
-						"name": "Naam"
-					},
-					"type": {
-						"name": "Type",
-						"state": {
-							"dimmer": "Dimmer Schakelaar",
-							"onoff": "Aan/uit Schakelaar"
-						}
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"location": {
-						"name": "Location",
-						"state": {
-							"attic": "Zolder",
-							"back_door": "Achterdeur",
-							"basement": "Kelder",
-							"bathroom": "Badkamer",
-							"bedroom": "Slaapkamer",
-							"child_room": "Kinderkamer",
-							"conservatory": "Serre",
-							"play_room": "Speelkamer",
-							"dining_room": "Eetkamer",
-							"downstairs": "Begane Grond",
-							"emergency": "Noodtoestand",
-							"fire": "Brand",
-							"front_door": "Voordeur",
-							"garage": "Garage",
-							"garage_door": "Garagedeur",
-							"guest_room": "Logeerkamer",
-							"hall": "Hal",
-							"kitchen": "Keuken",
-							"laundry_room": "Waskamer",
-							"living_room": "Woonkamer",
-							"master_bathroom": "Hoofdbadkamer",
-							"master_bedroom": "Hoofdslaapkamer",
-							"office": "Kantoor",
-							"upstairs": "Bovenverdieping",
-							"utility_room": "Bijkeuken",
-							"yard": "Tuin",
-							"custom_1": "Aangepast 1",
-							"custom_2": "Aangepast 2",
-							"custom_3": "Aangepast 3",
-							"custom_4": "Aangepast 4",
-							"custom_5": "Aangepast 5",
-							"not_installed": "Niet Geïnstalleerd"
-						}
-					}
-				}
-			}
-		},
-		"select": {
-			"alarm_panel_key": {
-				"state": {
-					"armed": "Inheschakeld",
-					"bypass": "Omzeilen"
-				},
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					}
-				}
-			}
-		},
-		"image": {
-			"alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					}
-				}
-			}
-		},
-		"sensor": {
-			"alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"emulationmode": {
-						"name": "Emulatiemodus",
-						"state": {
-							"unknown": "Onbekend",
-							"cloud": "Visonic Cloud Server",
-							"problem": "Probleem",
-							"starting": "Starten",
-							"standard": "Standaard",
-							"standard_plus": "Standaard Plus",
-							"powerlink": "Powerlink",
-							"powerlink_bridged": "Powerlink (Overbrugd)",
-							"download": "Download EPROM",
-							"stopped": "Integratie gestopt",
-							"minimal_only": "Minimale Panneel Verbinding"
-						}
-					},
-					"state": {
-						"name": "Panel status",
-						"state": {
-							"unknown": "Onbekend",
-							"disarmed": "Uitgeschakeld",
-							"arming_home": "Inschakelen Thuis",
-							"arming_away": "Inschakelen Afwezig",
-							"entry_delay": "Inloopvertraging",
-							"armed_home": "Ingeschakeld Thuis",
-							"armed_away": "Ingeschakeld Afwezig",
-							"armed_home_bypass": "Ingeschakeld Thuis (Omzeilen)",
-							"armed_away_bypass": "Ingeschakeld Afwezig (Omzeilen)",
-							"armed_home_instant": "Ingeschakeld Thuis (Direct)",
-							"armed_away_instant": "Ingeschakeld Afwezig (Direct)",
-							"entry_delay_instant": "Inloopvertraging (Direct)",
-							"user_test": "Gebruikerstest",
-							"downloading": "Downloaden EPROM",
-							"installer": "Installateur",
-							"triggered": "Geactiveerd"
-						}
-					},
-					"ready": {
-						"name": "Paneel gereed",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"tamper": {
-						"name": "Paneel sabotage alarm",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"memory": {
-						"name": "Paneel alarm in geheugen",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"bypass": {
-						"name": "Paneel omzeilen",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"alarm": {
-						"name": "Alarm",
-						"state": {
-							"none": "Geen Alarm",
-							"intruder": "Indringer",
-							"tamper": "Sabotage",
-							"panic": "Paniek",
-							"fire": "Vuur",
-							"emergency": "Noodtoestand",
-							"gas": "Gas",
-							"flood": "Overstroming"
-						}
-					},
-					"trouble": {
-						"name": "Probleem",
-						"state": {
-							"none": "Geen Problemen",
-							"general": "Algemeen",
-							"communication": "Communicatie probleem",
-							"battery": "Batterij",
-							"power": "Stroom",
-							"jamming": "Verstoring",
-							"telephone": "Telefoonlijn fout"
-						}
-					},
-					"lasteventname": {
-						"name": "Naam laatste gebeurtenis"
-					},
-					"lasteventaction": {
-						"name": "Actie laatste gebeurtenis"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event Partition"
-					},
-					"lasteventtime": {
-						"name": "Tijd laatste gebeurtenis"
-					}
-				}
-			}
-		},
-		"binary_sensor": {
-	        "connection": {
-	        	"name": "Verbinding",
-	        	"state_attributes": {
-	        		"disconnection_count": {
-	        			"name": "Aantal verbrekingen"
-	        		},
-	        		"consecutive_reconnect_failures": {
-	        			"name": "Opeenvolgende mislukte herverbindingen"
-	        		},
-	        		"last_reconnect_failure_reason": {
-	        			"name": "Reden van laatste mislukte herverbinding"
-	        		}
-	        	}
-	        },
-	        "alarm_panel_key_panel_trouble": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"trouble": {
-						"name": "Probleem",
-						"state": {
-							"none": "Geen Problemen",
-							"general": "Algemeen",
-							"communication": "Communicatie probleem",
-							"battery": "Batterij",
-							"power": "Stroom",
-							"jamming": "Verstoring",
-							"telephone": "Telefoonlijn fout"
-						}
-					},
-					"lasteventname": {
-						"name": "Naam laatste gebeurtenis"
-					},
-					"lasteventaction": {
-						"name": "Actie laatste gebeurtenis"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event Partition"
-					},
-					"lasteventtime": {
-						"name": "Tijd laatste gebeurtenis"
-					}
-				}				
-			},
-	        "alarm_panel_key_panel_tamper": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_tamper": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"device_name": {
-						"name": "Apparaat naam"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_trouble": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"device_name": {
-						"name": "Apparaat naam"
-					},
-					"zone_trouble": {
-						"name": "Zone Problem",
-						"state": {
-							"none": "Geen",
-							"tamper": "Sabotage",
-							"jamming": "RF Verstoring",
-							"comm_failure": "Communicatie probleem",
-							"line_failure": "Lijnfout",
-							"fuse": "Zekering",
-							"not_active": "Niet actief",
-							"ac_failure": "AC Probleem"
-						}
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_missing": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"device_name": {
-						"name": "Apparaat naam"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_inactive": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"device_name": {
-						"name": "Apparaat naam"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_oneway": {
-				"state_attributes": {
-					"panel": {
-						"name": "Paneel ID"
-					},
-					"visonic_device": {
-						"name": "Zone apparaat ID"
-					},
-					"device_name": {
-						"name": "Apparaat naam"
-					}
-				}				
-			},
-			"alarm_panel_key": {
-				"state_attributes": {
-					"device_name": {
-						"name": "Apparaat naam"
-					},
-					"zone_name_panel": {
-						"name": "Zone Naam (Paneel)"
-					},
-					"zone_name": {
-						"name": "Zone Naam",
-						"state": {
-							"attic": "Zolder",
-							"back_door": "Achterdeur",
-							"basement": "Kelder",
-							"bathroom": "Badkamer",
-							"bedroom": "Slaapkamer",
-							"child_room": "Kinderkamer",
-							"conservatory": "Serre",
-							"play_room": "Speelkamer",
-							"dining_room": "Eetkamer",
-							"downstairs": "Begane Grond",
-							"emergency": "Noodtoestand",
-							"fire": "Brand",
-							"front_door": "Voordeur",
-							"garage": "Garage",
-							"garage_door": "Garagedeur",
-							"guest_room": "Logeerkamer",
-							"hall": "Hal",
-							"kitchen": "Keuken",
-							"laundry_room": "Waskamer",
-							"living_room": "Woonkamer",
-							"master_bathroom": "Hoofdbadkamer",
-							"master_bedroom": "Hoofdslaapkamer",
-							"office": "Kantoor",
-							"upstairs": "Bovenverdieping",
-							"utility_room": "Bijkeuken",
-							"yard": "Tuin",
-							"custom_1": "Aangepast 1",
-							"custom_2": "Aangepast 2",
-							"custom_3": "Aangepast 3",
-							"custom_4": "Aangepast 4",
-							"custom_5": "Aangepast 5",
-							"not_installed": "Niet Geïnstalleerd"
-						}
-					},
-					"zone_type": {
-						"name": "Zone type",
-						"state": {
-							"non-alarm": "Geen Alarm",
-							"emergency": "Noodtoestand",
-							"flood": "Water",
-							"gas": "Gas",
-							"delay_1": "Vertraagd 1",
-							"delay_2": "Vertraagd 2",
-							"interior_follow": "Interieur Volg",
-							"perimeter": "Omtrek",
-							"perimeter_follow": "Omtrek Volg",
-							"24_hours_silent": "24 Uurs Stil",
-							"24_hours_audible": "24 Uurs Luid",
-							"fire": "Brand",
-							"interior": "Interieur",
-							"home_delay": "Thuis Vertraagd",
-							"temperature": "Temperatuur",
-							"outdoor": "Buiten",
-							"undefined": "Ongedefinieerd"
-						}
-					},
-					"zone_missing": {
-						"name": "Zone Missing (Radio)",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"zone_oneway": {
-						"name": "Zone One-Way (Radio)",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"zone_inactive": {
-						"name": "Zone Inactive (Radio)",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"zone_trouble": {
-						"name": "Zone Problem",
-						"state": {
-							"none": "Geen",
-							"tamper": "Sabotage",
-							"jamming": "RF Verstoring",
-							"comm_failure": "Communicatie probleem",
-							"line_failure": "Lijnfout",
-							"fuse": "Zekering",
-							"not_active": "Niet actief",
-							"ac_failure": "AC Probleem"
-						}
-					},
-					"zone_chime": {
-						"name": "Zone Chime",
-						"state": {
-							"chime_off": "Uit",
-							"melody_chime": "Muziek",
-							"zone_name_chime": "Zone Naam Muziek"
-						}
-					},
-					"zone_motion_off_time": {
-						"name": "Zone Bewegingsuitschakeltijd"
-					},
-					"zone_temperature": {
-						"name": "Zone Temperatuur"
-					},
-					"zone_lux": {
-						"name": "Zone Lichtsterkte"
-					},
-					"visonic_device": {
-						"name": "Zone Apparaat-ID"
-					},
-					"battery_level": {
-						"name": "Batterijniveau"
-					},
-					"last_tripped_time": {
-						"name": "Laatste Zone Activeringstijd",
-						"state": {
-							"unknown": "Nog Niet Geactiveerd"
-						}
-					},
-					"panel": {
-						"name": "Paneel-ID"
-					},
-					"device_tamper": {
-						"name": "Apparaat Sabotage",
-						"state": {
-							"false": "Goed",
-							"true": "Waarschuwing",
-							"undefined": "Ongedefinieerd"
-						}
-					},
-					"device_tripped": {
-						"name": "Apparaat Geactiveerd",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"device_armed": {
-						"name": "Apparaat Ingeschakeld",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"sensor_type": {
-						"name": "Sensortype",
-						"state": {
-							"magnet": "Magneet",
-							"motion": "Beweging PIR",
-							"camera": "Camera PIR",
-							"wired": "Bedraad",
-							"smoke": "Rook",
-							"flood": "Overstroming",
-							"gas": "Gas",
-							"vibration": "Trilling",
-							"shock": "Schok",
-							"temperature": "Temperatuur",
-							"sound": "Geluid",
-							"unknown": "Onbekend"
-						}
-					},
-					"zone_open": {
-						"name": "Zone Open",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"zone_tamper": {
-						"name": "Zone Sabotage",
-						"state": {
-							"false": "Goed",
-							"true": "Waarschuwing",
-							"undefined": "Ongedefinieerd"
-						}
-					},
-					"lasteventname": {
-						"name": "Naam laatste gebeurtenis"
-					},
-					"lasteventaction": {
-						"name": "Actie laatste gebeurtenis"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event Partition"
-					},
-					"lasteventtime": {
-						"name": "Tijd laatste gebeurtenis"
-					}
-				}
-			}
-		},
-		"siren": {
-			"alarm_panel_key": {
-				"state_attributes": {
-					"alarm": {
-						"name": "Alarm",
-						"state": {
-							"none": "Geen Alarm",
-							"intruder": "Indringer",
-							"tamper": "Sabotage",
-							"panic": "Paniek",
-							"fire": "Vuur",
-							"emergency": "Noodtoestand",
-							"gas": "Gas",
-							"flood": "Overstroming",
-							"external": "HomeAssistant"
-						}
-					}
-				}
-			}
-		},
-		"alarm_control_panel": {
-			"alarm_panel_key": {
-				"state_attributes": {
-					"code_format": {
-						"name": "Code format",
-						"state": {
-							"text": "Tekst",
-							"number": "Nummer"
-						}
-					},
-					"changed_by": {
-						"name": "Aangepast door"
-					},
-					"code_arm_required": {
-						"name": "Code voor inschakelen",
-						"state": {
-							"true": "Verplicht",
-							"false": "Niet verplicht"
-						}
-					},
-					"emulationmode": {
-						"name": "Emulatiemodus",
-						"state": {
-							"unknown": "Onbekend",
-							"cloud": "Visonic Cloud Server",
-							"problem": "Probleem",
-							"starting": "Starten",
-							"standard": "Standaard",
-							"standard_plus": "Standaard Plus",
-							"powerlink": "Powerlink",
-							"powerlink_bridged": "Powerlink (Overbrugd)",
-							"download": "Download EPROM",
-							"stopped": "Integratie gestopt",
-							"minimal_only": "Minimale Panneel Verbinding"
-						}
-					},
-					"state": {
-						"name": "Panel Status",
-						"state": {
-							"unknown": "Onbekend",
-							"disarmed": "Uitgeschakeld",
-							"arming_home": "Inschakelen Thuis",
-							"arming_away": "Inschakelen Afwezig",
-							"entry_delay": "Inloopvertraging",
-							"armed_home": "Ingeschakeld Thuis",
-							"armed_away": "Ingeschakeld Afwezig",
-							"armed_home_bypass": "Ingeschakeld Thuis (Omzeilen)",
-							"armed_away_bypass": "Ingeschakeld Afwezig (Omzeilen)",
-							"armed_home_instant": "Ingeschakeld Thuis (Direct)",
-							"armed_away_instant": "Ingeschakeld Afwezig (Direct)",
-							"entry_delay_instant": "Inloopvertraging (Direct)",
-							"user_test": "Gebruikerstest",
-							"downloading": "Downloaden EPROM",
-							"installer": "Installateur",
-							"triggered": "Geactiveerd"
-						}
-					},
-					"ready": {
-						"name": "Paneel Gereed",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"tamper": {
-						"name": "Paneel Sabotage alarm",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"battery_level": {
-						"name": "Batterijniveau"
-					},
-					"memory": {
-						"name": "Paneel Alarm in geheugen",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"bypass": {
-						"name": "Paneel Omzeilen",
-						"state": {
-							"false": "Nee",
-							"true": "Ja"
-						}
-					},
-					"alarm": {
-						"name": "Alarm",
-						"state": {
-							"none": "Geen Alarm",
-							"intruder": "Indringer",
-							"tamper": "Sabotage",
-							"panic": "Paniek",
-							"fire": "Vuur",
-							"emergency": "Noodtoestand",
-							"gas": "Gas",
-							"flood": "Overstroming"
-						}
-					},
-					"trouble": {
-						"name": "Probleem",
-						"state": {
-							"none": "Geen Problemen",
-							"general": "Algemeen",
-							"communication": "Communicatie probleem",
-							"battery": "Batterij",
-							"power": "Stroom",
-							"jamming": "Verstoring",
-							"telephone": "Telefoonlijn fout"
-						}
-					},
-					"lasteventname": {
-						"name": "Naam laatste gebeurtenis"
-					},
-					"lasteventaction": {
-						"name": "Actie laatste gebeurtenis"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event Partition"
-					},
-					"lasteventtime": {
-						"name": "Tijd laatste gebeurtenis"
-					}
-				}
-			}
-		}
-	},
-	"selector": {
-		"alarm_command": {
-			"options": {
-				"disarm": "Uitschakelen",
-				"arm_home": "Inschakelen Thuis",
-				"arm_home_instant": "Direct Inschakelen Thuis",
-				"arm_home_bypass": "Inschakelen Thuis (Omzeilen)",
-				"arm_away": "Inschakelen Afwezig",
-				"arm_away_instant": "Direct Inschakelen Afwezig",
-				"arm_away_bypass": "Inschakelen Afwezig (Omzeilen)",
-				"mute": "Dempen Sirene",
-				"trigger": "Activeer Sirene",
-				"fire": "Brandalarm",
-				"emergency": "Noodalarm",
-				"panic": "Paniekalarm"
-			}
-		},
-		"bypass_command": {
-			"options": {
-				"off": "Actief",
-				"on": "Omzeilen"
-			}
-		},
-		"switch_command": {
-			"options": {
-				"off": "Uit",
-				"on": "Aan",
-				"dimmer": "Helderheid Verlagen",
-				"brighten": "Helderheid Verhogen"
-			}
-		},
-		"siren_sounding": {
-			"options": {
-				"intruder": "Indringer",
-				"tamper": "Sabotage",
-				"fire": "Brand",
-				"emergency": "Noodtoestand",
-				"gas": "Gas",
-				"flood": "Water",
-				"switch": "Switch",
-				"panic": "Paniek"
-			}
-		},
-		"panel_state_notifications": {
-			"options": {
-				"siren_sounding": "Sirene Actief",
-				"panel_reset": "Paneelsysteem Herstart",
-				"invalid_pin": "Code Geweigerd Door Paneel",
-				"panel_operation": "Paneelbewerking",
-				"connection_problem": "Verbindingsproblemen",
-				"bypass_problem": "Sensor Omzeilproblemen",
-				"image_problem": "Problemen Bij Afbeelding Ophalen",
-				"eventlog_problem": "Problemen Met Gebeurtenislog",
-				"command_not_sent": "Commando Niet Verzonden Naar Paneel",
-				"switch_problem": "Switch Probleem"
-			}
-		}
-	},
-	"exceptions": {
-		"no_panel_connection": {
-			"message": "Visonic-integratie voor {myname} is niet verbonden met het paneel."
-		},
-		"invalid_arm_state": {
-			"message": "Ongeldig: Kan de ingeschakelde status niet instellen op {option}. Toegestane statussen zijn: {options}"
-		},
-		"invalid_arm_state_no_option": {
-			"message": "Ingeschakelde status niet gedefinieerd. Toegestane statussen zijn: {options}"
-		},
-        "invalid_disarm_state_code": {
-            "message": "Disarm Commanded without a valid user code: {entity}"
-        },
-        "number_in_config_not_unique": {
-            "message": "Visonic configuration has a {ident} number {ref} that is not unique, cannot continue as it is invalid."
-        },
-        "panel_initial_connection_failure": {
-            "message": "Initial Visonic connection to panel number {panel_id} failure."
-        },
-        "panel_authorisation_failure": {
-            "message": "Cloud Login Authorisation Failure for panel number {panel_id}."
-        },
-        "no_unique_number_in_config": {
-            "message": "Visonic configuration does not include a {ident} number, cannot continue as it is invalid."
-        },
-        "invalid_config_entry": {
-            "message": "De Visonic-configuratie mist een verbindingstype of bevat een niet-ondersteund type."
-        },
-        "panel_coordinator_missing": {
-            "message": "De Visonic-paneelcoördinator voor deze configuratie kon niet worden gevonden tijdens het ontladen."
-        },
-        "no_entity_specified_in_service": {
-            "message": "Visonic service {service}, entity is invalid."
-        },
-        "entity_not_attached_to_device": {
-            "message": "Visonic service {service}, entity is not attached to a device {entity_id}"
-        },
-        "entity_not_in_registry": {
-            "message": "Visonic service {service}, entity not found in registry {entity_id}"
-        },
-        "invalid_device_for_entity": {
-            "message": "Visonic service {service}, invalid device for entity {entity_id}"
-        },
-        "device_not_linked_to_configuration": {
-            "message": "Visonic service {service}, device not linked to a config entity: {entity_id}"
-        },
-        "service_operation_failed": {
-            "message": "Visonic service {service} failed, {reason}"
-        },
-        "config_entry_not_found": {
-            "message": "Visonic service {service}, config Entry not found for entity {entity_id}"
+  "title": "Visonic Alarmpaneel",
+  "config": {
+    "abort": {
+      "already_configured": "Alarmpaneelverbinding al geconfigureerd",
+      "device_error": "Apparaat moet Ethernet, Serial of Cloud zijn",
+      "emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
+      "settings_missing": "Instellingen importeren uit yaml-bestand, maar essentiële instellingen ontbreken",
+      "email_invalid": "Het e-mailadres is ongeldig",
+      "settings_invalid": "Er zijn ongeldige instellingen",
+      "unknown": "Onverwachte fout",
+      "reconfigure_successful": "Opnieuw configureren gelukt",
+      "reauth_successful": "Opnieuw aanmelden gelukt",
+      "already_in_progress": "Paneelconfiguratie is al bezig",
+      "exclusion_list_invalid": "De uitsluitingslijst voor sensoren of schakelaars is ongeldig",
+      "download_code_invalid": "De downloadcode is ongeldig",
+      "select_entity_invalid": "De baudratekeuze-entiteit is ongeldig."
+    },
+    "error": {
+      "connection_type_invalid": "Moet Ethernet, Serial of Cloud zijn",
+      "emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
+      "cannot_connect_timeout": "Verbinding verlopen. Controleer of het apparaat online is.",
+      "cannot_connect_refused": "Verbinding geweigerd",
+      "already_in_progress": "Paneelconfiguratie is al bezig",
+      "settings_missing": "Essentiële instellingen ontbreken",
+      "email_invalid": "Het e-mailadres is ongeldig",
+      "settings_invalid": "Er zijn ongeldige instellingen",
+      "exclusion_list_invalid": "De uitsluitingslijst voor sensoren of schakelaars is ongeldig",
+      "download_code_invalid": "De downloadcode is ongeldig",
+      "select_entity_invalid": "De baudratekeuze-entiteit is ongeldig"
+    },
+    "step": {
+      "device": {
+        "description": "Voer uw apparaattype en paneelnummer in",
+        "title": "Verbinding",
+        "data": {
+          "type": "Ethernet, Serial of Cloud",
+          "panel_number": "Paneelnummer (als u maar 1 paneel heeft, laat u deze op 0 staan)"
         }
-	},
-	"entity_component": {
-		"event_name": {
-			"state": {
-				"startup": "Opstarten",
-				"system": "Systeem",
-				"zone": "Zone",
-				"fob": "Fob",
-				"user": "Gebruiker",
-				"pad": "Toetsenblok",
-				"siren": "Sirene",
-				"2pad": "2Toetsenblok",
-				"switch": "Switch",
-				"pgm": "PGM",
-				"gsm": "GSM",
-				"powerlink": "P-LINK",
-				"ptag": "PTag",
-				"repeater": "Repeater",
-				"undefined": "Onbekend"
-			}
-		},
-		"event_action": {
-			"state": {
-				"000": "Normaal",
-				"001": "Interieur Alarm",
-				"002": "Omtrek Alarm",
-				"003": "Vertraging Alarm",
-				"004": "24uur Stil Alarm",
-				"005": "24uur Hoorbaar Alarm",
-				"006": "Sabotage",
-				"007": "Sabotage Bedieningspaneel",
-				"008": "Sabotage Alarm",
-				"009": "Sabotage Alarm",
-				"010": "Communicatieverlies",
-				"011": "Paniek Vanaf Sleutelhanger",
-				"012": "Paniek Vanaf Bedieningspaneel",
-				"013": "Dwang",
-				"014": "Bevestig Alarm",
-				"015": "Algemeen Probleem",
-				"016": "Algemeen Probleem Herstel",
-				"017": "Interieur Herstel",
-				"018": "Omtrek Herstel",
-				"019": "Vertraging Herstel",
-				"020": "24uur Stil Herstel",
-				"021": "24u Hoorbaar Herstel",
-				"022": "Sabotage Herstel",
-				"023": "Sabotage Bedieningspaneel Herstel",
-				"024": "Sabotage Herstel",
-				"025": "Sabotage Herstel",
-				"026": "Communicatie Herstel",
-				"027": "Algemeen Herstel",
-				"028": "Annuleer Alarm",
-				"029": "Probleem Herstel",
-				"030": "Niet Gebruikt",
-				"031": "Recent Gesloten",
-				"032": "Brand",
-				"033": "Brand Herstel",
-				"034": "Niet Actief",
-				"035": "Noodoproep",
-				"036": "Gebruiker Verwijderen",
-				"037": "Uitschakelen Latchkey",
-				"038": "Bevestig Noodalarm",
-				"039": "Supervisie (Inactief)",
-				"040": "Supervisie Herstel (Actief)",
-				"041": "Batterij Laag",
-				"042": "Batterij Herstel",
-				"043": "AC Uitval",
-				"044": "AC Herstel",
-				"045": "Batterij Bedieningspaneel Laag",
-				"046": "Batterij Bedieningspaneel Herstel",
-				"047": "RF Verstoring",
-				"048": "RF Verstoring Herstel",
-				"049": "Communicatie Fout",
-				"050": "Communicatie Herstel",
-				"051": "Telefoonlijn Fout",
-				"052": "Telefoonlijn Herstel",
-				"053": "Automatische Test",
-				"054": "Zekeringsfout",
-				"055": "Zekering Herstel",
-				"056": "Sleutelhanger Batterij Laag",
-				"057": "Sleutelhanger Batterij Herstel",
-				"058": "Technicus Reset",
-				"059": "Batterij Ontkoppeld",
-				"060": "Eénrichtingspaneel Batterij Laag",
-				"061": "Eénrichtingspaneel Batterij Herstel",
-				"062": "Eénrichtingspaneel Inactief",
-				"063": "Eénrichtingspaneel Actief",
-				"064": "Lage Batterij Bevestiging",
-				"065": "Reinig Mij",
-				"066": "Brand Probleem",
-				"067": "Batterij Laag",
-				"068": "Batterij Herstel",
-				"069": "AC Uitval",
-				"070": "AC Herstel",
-				"071": "Supervisie (Inactief)",
-				"072": "Supervisie Herstel (Actief)",
-				"073": "Gas Alarm",
-				"074": "Gas Alarm Herstel",
-				"075": "Gas Probleem",
-				"076": "Gas Probleem Herstel",
-				"077": "Overstroming Alarm",
-				"078": "Overstroming Alarm Herstel",
-				"079": "X-10 Probleem",
-				"080": "X-10 Probleem Herstel",
-				"081": "Ingeschakeld Thuis",
-				"082": "Ingeschakeld Afwezig",
-				"083": "Snel Inschakelen Thuis",
-				"084": "Snel Inschakelen Afwezig",
-				"085": "Uitgeschakeld",
-				"086": "Automatisch Inschakelen Mislukt",
-				"087": "Testmodus Activeren",
-				"088": "Testmodus Verlaten",
-				"089": "Geforceerd Inschakelen",
-				"090": "Automatisch Inschakelen",
-				"091": "Direct Inschakelen",
-				"092": "Omzeilen",
-				"093": "Inschakelen Mislukt",
-				"094": "Deur Open",
-				"095": "Communicatie Opgezet Door Bedieningspaneel",
-				"096": "Systeem Reset",
-				"097": "Installateur Programmeren",
-				"098": "Foutief Wachtwoord",
-				"099": "Geen Systeemgebeurtenis",
-				"100": "Geen Systeemgebeurtenis",
-				"101": "Extreme Hitte Alarm",
-				"102": "Extreme Hitte Alarm Herstel",
-				"103": "Vriesalarm",
-				"104": "Vriesalarm Herstel",
-				"105": "Koude Waarschuwing",
-				"106": "Koude Waarschuwing Herstel",
-				"107": "Hitte Waarschuwing",
-				"108": "Hitte Waarschuwing Herstel",
-				"109": "Temperatuursensor Probleem",
-				"110": "Temperatuursensor Probleem Herstel",
-				"111": "PIR Masker",
-				"112": "PIR Masker Herstel",
-				"113": "Repeater Batterij Laag",
-				"114": "Repeater Batterij Herstel",
-				"115": "Repeater Inactief",
-				"116": "Repeater Actief Herstel",
-				"117": "Repeater Sabotage",
-				"118": "Repeater Sabotage Herstel",
-				"119": "Sirene Test Einde",
-				"120": "Apparaten Test Einde",
-				"121": "Eénrichtingscommunicatie Fout",
-				"122": "Eénrichtingscommunicatie Herstel",
-				"123": "Sensor Buiten Alarm",
-				"124": "Sensor Buiten Herstel",
-				"125": "Bewakingssensor Alarm",
-				"126": "Bewakingssensor Herstel",
-				"127": "Datum-/Tijdwijziging",
-				"128": "Systeem Uitschakeling",
-				"129": "Systeem Aanzetten",
-				"130": "Gemiste Herinnering",
-				"131": "Sleutelhanger Test Mislukt",
-				"132": "Eenvoudig Bedieningspaneel Inactief",
-				"133": "Eenvoudig Bedieningspaneel Actief",
-				"134": "Eenvoudig Bedieningspaneel Sabotage",
-				"135": "Eenvoudig Bedieningspaneel Sabotage Herstel",
-				"136": "Warmte",
-				"137": "Warmte Herstel",
-				"138": "LE Warmte Probleem",
-				"139": "CO Alarm",
-				"140": "CO Alarm Herstel",
-				"141": "CO Probleem",
-				"142": "CO Probleem Herstel",
-				"143": "Verlaat Installateurmodus",
-				"144": "Ga Naar Installateurmodus",
-				"145": "Zelftest Probleem",
-				"146": "Zelftest Herstel",
-				"147": "Bevestig Paniekevent",
-				"148": "n.v.t.",
-				"149": "Inweektijd Test Mislukt",
-				"150": "Brand Inweektijd Test Mislukt",
-				"151": "Gas Inweektijd Test Mislukt"
-			}
-		}
-	}
+      },
+      "device_no_panel": {
+        "description": "Voer uw apparaattype en paneelnummer in",
+        "title": "Verbinding",
+        "data": {
+          "type": "Ethernet, Serial of Cloud"
+        }
+      },
+      "form_ethernet": {
+        "description": "Voer uw Ethernet-instellingen in",
+        "title": "Ethernetconfiguratie",
+        "data": {
+          "host": "Hostadres",
+          "port": "Poort",
+          "esphome_entity_select": "ESPHome-baudrate-entiteit (alleen PowerMaster)",
+          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
+          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
+          "emulation_mode": "Emulatiemodus"
+        }
+      },
+      "form_serial": {
+        "description": "Voer uw Serial-instellingen in",
+        "title": "Serial-configuratie",
+        "data": {
+          "path": "Serial bestandspad",
+          "baud": "Baudsnelheid",
+          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
+          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
+          "emulation_mode": "Emulatiemodus"
+        }
+      },
+      "form_cloud": {
+        "description": "Voer de instellingen van uw Visonic-cloudserver in",
+        "title": "Visonic-cloudserverconfiguratie",
+        "data": {
+          "external_url": "Serveradres (bijv. visonic.tycomonitor.com)",
+          "email": "E-mailadres voor aanmelden",
+          "password": "Wachtwoord voor aanmelden",
+          "code": "Gebruikerscode van het paneel",
+          "panel_serial": "Serienummer van het paneel (6 tekens; laat leeg voor het eerste paneel)",
+          "scan_interval": "Tijdsinterval tussen het opvragen van de cloudserver (seconden)",
+          "enable_keypad_alarm_entity": "Extra alarmpaneel-entiteiten met toetsenborden aanmaken",
+          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
+          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Powerlink-instellingen.",
+        "title": "Visonic-beveiligingssysteem",
+        "data": {
+          "show_eeprom_attributes": "Toon de EPROM-gegevens in de alarmattributen",
+          "user_code_slot": "Gebruikerscode van het paneel voor opdrachten",
+          "enable_keypad_alarm_entity": "Extra alarmpaneel-entiteiten met toetsenborden aanmaken",
+          "download_code": "EPROM Downloadcode"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Wilt u het Visonic-alarmpaneel ({name}) toevoegen aan Home Assistant?\n\nHet wordt toegevoegd met een configuratie voor volledig gebruik.",
+        "title": "Visonic-beveiligingssysteem"
+      },
+      "zeroconf_confirm": {
+        "description": "Wilt u het Visonic-alarmpaneel ({name}) toevoegen aan Home Assistant?\n\nHet wordt toegevoegd met een configuratie voor {usage}.",
+        "title": "Visonic-beveiligingssysteem"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Instellingen voor alarmpaneel",
+        "data": {
+          "siren_sounding": "Lijst met triggers voor de sirene",
+          "panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen",
+          "retry_connection_delay": "Tijdvertraging (seconden) tussen herverbindingpogingen"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Alarm Paneel Zone/Sensor Instellingen",
+        "data": {
+          "motion_off_delay": "Vertragingstijd bij uitschakelen beweging/camera (seconden)",
+          "magnet_closed_delay": "Vertragingstijd bij sluiten magneet/bedrade verbinding (seconden)",
+          "emergency_off_delay": "Vertragingstijd bij uitschakelen rook/brand (seconden)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Alarm Paneel In/Uit-schakel Instellingen",
+        "data": {
+          "arm_without_usercode": "Inschakelen zonder gebruikerscode (niet ondersteund door alle panelen)",
+          "arm_without_usercode_alarm_keypad": "Alarm inschakelen met het toetsenbord zonder gebruikerscode (niet door alle panelen ondersteund)",
+          "arm_home_enabled": "Inschakelen voor Thuis ingeschakeld",
+          "arm_night_enabled": "Inschakelen voor Nacht ingeschakeld",
+          "arm_away_instant": "Inschakelen voor Afwezigheid voert een directe inschakeling uit",
+          "arm_home_instant": "Inschakelen voor Thuis voert een directe inschakeling uit",
+          "allow_remote_arm": "Sta inschakeling van het paneel toe via Home Assistant",
+          "allow_remote_disarm": "Sta uitschakeling van het paneel toe via Home Assistant",
+          "allow_sensor_bypass": "Sta toe dat elke sensor wordt omzeild"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Alarm Paneel Log Bestand Instellingen",
+        "data": {
+          "panellog_complete_event": "Genereer een Home Assistant-gebeurtenis bij voltooiing",
+          "panellog_logentry_event": "Genereer een Home Assistant-gebeurtenis voor elke logboekvermelding",
+          "panellog_csv_add_title_row": "Voeg een titelrij toe aan het gegenereerde CSV-bestand",
+          "panellog_xml_filename": "De XML-bestandsnaam (en bestandspad)",
+          "panellog_csv_filename": "De CSV-bestandsnaam (en bestandspad)",
+          "panellog_reverse_order": "Keer de uitvoervolgorde om",
+          "panellog_max_entries": "Geef alleen de meest recente X logboekvermeldingen weer"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Instellingen voor alarmpaneel",
+        "data": {
+          "siren_sounding": "Lijst met triggers voor de sirene",
+          "panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen"
+        }
+      },
+      "parameters15": {
+        "description": "Als er PIR-camerasensoren beschikbaar zijn, bepalen deze instellingen hoe de opgehaalde afbeeldingen worden verwerkt",
+        "title": "Video-/afbeeldingsinstellingen van de sensorcamera",
+        "data": {
+          "image_media_path": "Mediapad voor het opslaan van video’s, audio en afbeeldingen (een relatief pad wordt geplaatst in /config/media)",
+          "image_single_frame": "Maak geen mp4-video’s; bewaar alle afbeeldingen afzonderlijk"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Alarmpaneelverbinding al geconfigureerd",
+      "emulation_mode_error": "Onjuiste instelling voor emulatiemodus",
+      "device_error": "Apparaat moet Ethernet, Serial of Cloud zijn",
+      "reconfigure_successful": "Opnieuw configureren gelukt",
+      "reauth_successful": "Opnieuw aanmelden gelukt",
+      "unknown": "Onverwachte fout"
+    },
+    "error": {
+      "connection_type_invalid": "Moet Ethernet, Serial of Cloud zijn",
+      "settings_missing": "Instellingen importeren uit yaml-bestand, maar essentiële instellingen ontbreken",
+      "email_invalid": "Het e-mailadres is ongeldig",
+      "settings_invalid": "Er zijn ongeldige instellingen",
+      "emulation_mode_error": "Onjuiste instelling voor emulatiemodus"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Instellingen voor alarmpaneel",
+        "data": {
+          "siren_sounding": "Lijst met triggers voor de sirene",
+          "panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen",
+          "retry_connection_delay": "Tijdvertraging (seconden) tussen herverbindingpogingen"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Alarm Paneel Zone/Sensor Instellingen",
+        "data": {
+          "motion_off_delay": "Vertragingstijd bij uitschakelen beweging/camera (seconden)",
+          "magnet_closed_delay": "Vertragingstijd bij sluiten magneet/bedrade verbinding (seconden)",
+          "emergency_off_delay": "Vertragingstijd bij uitschakelen rook/brand (seconden)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Alarm Paneel In/Uit-schakel Instellingen",
+        "data": {
+          "arm_without_usercode": "Inschakelen zonder gebruikerscode (niet ondersteund door alle panelen)",
+          "arm_without_usercode_alarm_keypad": "Alarm inschakelen met het toetsenbord zonder gebruikerscode (niet door alle panelen ondersteund)",
+          "arm_home_enabled": "Inschakelen voor Thuis ingeschakeld",
+          "arm_night_enabled": "Inschakelen voor Nacht ingeschakeld",
+          "arm_away_instant": "Inschakelen voor Afwezigheid voert een directe inschakeling uit",
+          "arm_home_instant": "Inschakelen voor Thuis voert een directe inschakeling uit",
+          "allow_remote_arm": "Sta inschakeling van het paneel toe via Home Assistant",
+          "allow_remote_disarm": "Sta uitschakeling van het paneel toe via Home Assistant",
+          "allow_sensor_bypass": "Sta toe dat elke sensor wordt omzeild"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Alarm Paneel Log Bestand Instellingen",
+        "data": {
+          "panellog_complete_event": "Genereer een Home Assistant-gebeurtenis bij voltooiing",
+          "panellog_logentry_event": "Genereer een Home Assistant-gebeurtenis voor elke logboekvermelding",
+          "panellog_csv_add_title_row": "Voeg een titelrij toe aan het gegenereerde CSV-bestand",
+          "panellog_xml_filename": "De XML-bestandsnaam (en bestandspad)",
+          "panellog_csv_filename": "De CSV-bestandsnaam (en bestandspad)",
+          "panellog_reverse_order": "Keer de uitvoervolgorde om",
+          "panellog_max_entries": "Geef alleen de meest recente X logboekvermeldingen weer"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Instellingen voor alarmpaneel",
+        "data": {
+          "siren_sounding": "Lijst met triggers voor de sirene",
+          "panel_state_notifications": "Lijst met triggers voor Home Assistant-meldingen"
+        }
+      },
+      "parameters15": {
+        "description": "Als er PIR-camerasensoren beschikbaar zijn, bepalen deze instellingen hoe de opgehaalde afbeeldingen worden verwerkt",
+        "title": "Video-/afbeeldingsinstellingen van de sensorcamera",
+        "data": {
+          "image_media_path": "Mediapad voor het opslaan van video’s, audio en afbeeldingen (een relatief pad wordt geplaatst in /config/media)",
+          "image_single_frame": "Maak geen mp4-video’s; bewaar alle afbeeldingen afzonderlijk"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Schakel {entity_name} in voor Afwezigheid",
+      "arm_home": "Schakel {entity_name} in voor Thuis",
+      "arm_night": "Schakel {entity_name} in voor Nacht",
+      "arm_vacation": "Schakel {entity_name} in voor Vakantie",
+      "disarm": "Uitschakelen {entity_name}",
+      "trigger": "Activeer {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} is Geactiveerd",
+      "is_disarmed": "{entity_name} is Uitgeschakeld",
+      "is_armed_home": "{entity_name} is Ingeschakeld voor Thuis",
+      "is_armed_away": "{entity_name} is Ingeschakeld voor Afwezig",
+      "is_armed_night": "{entity_name} is Ingeschakeld voor Nacht",
+      "is_armed_vacation": "{entity_name} is Ingeschakeld voor Vakantie"
+    },
+    "extra_fields": {
+      "code": "Code",
+      "for": "[%key:common::device_automation::extra_fields::for%]"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} Geactiveerd",
+      "disarmed": "{entity_name} Uitgeschakeld",
+      "armed_home": "{entity_name} Ingeschakeld voor Thuis",
+      "armed_away": "{entity_name} Ingeschakeld voor Afwezig",
+      "armed_night": "{entity_name} Ingeschakeld voor Nacht",
+      "armed_vacation": "{entity_name} Ingeschakeld voor Vakantie"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Haal Gebeurtenislog op",
+      "description": "Haal de gebeurtenislog van het alarmpaneel op.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Paneel",
+          "description": "Naam van het Visonic-paneel."
+        },
+        "code": {
+          "name": "Gebruikerscode",
+          "description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Stuur Commando",
+      "description": "Stuur een commando naar het alarmpaneel.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Paneel",
+          "description": "Naam (Entiteit ID) van het Visonic-paneel."
+        },
+        "command": {
+          "name": "Paneel Commando",
+          "description": "Het commando om naar het paneel te sturen ('Inschakelen Afwezig', 'Direct Inschakelen Afwezig', 'Inschakelen Thuis', 'Direct Inschakelen Thuis', 'Uitschakelen', 'Activeren', 'Dempen', 'Noodoproep', 'Paniek', 'Brand')."
+        },
+        "code": {
+          "name": "Gebruikerscode",
+          "description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Stuur Switch Commando",
+      "description": "Stuur een Switch-commando naar een Switch-apparaat.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Switch Schakelaar",
+          "description": "Naam van de Visonic Switch-schakelaar. Dit is hoofdlettergevoelig en een verplichte instelling. De 'switch.' tekst is optioneel."
+        },
+        "switch_command": {
+          "name": "Switch Commando",
+          "description": "Switch Commando: Uit, Aan, Dimmen, Verhelderen."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Herverbinden Paneel",
+      "description": "Herverbinden met het alarmpaneel na een eerder probleem.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Paneel",
+          "description": "Naam van het Visonic-paneel."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Informatie over paneelsensoren en -schakelaars",
+      "description": "Haal de sensor- en schakellijst op, evenals de open, bijna lege en overbrugde sensoren van het alarmpaneel.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Paneel",
+          "description": "Naam van het Visonic-paneel."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Haal Afbeelding op van Sensor",
+      "description": "Haal een afbeelding op van de sensor, dit werkt alleen als de sensor een Camera PIR is.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Naam van de Visonic-sensor."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Duur (lengte van de opgenomen video) in seconden; stel in op 0 voor een stilstaande afbeelding."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Sensor Omzeilen",
+      "description": "Omzeil en herinschakel een Visonic-sensor.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Naam van de Visonic-sensor die moet worden omzeild. Dit is hoofdlettergevoelig en een verplichte instelling. De 'binary_sensor.' tekst is optioneel."
+        },
+        "bypass": {
+          "name": "Omzeil Commando",
+          "description": "Om een sensor te omzeilen of opnieuw in te schakelen."
+        },
+        "code": {
+          "name": "Gebruikerscode",
+          "description": "Een optionele gebruikerscode voor het alarm (afhankelijk van uw instellingen) om naar het paneel te sturen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel-ID"
+          },
+          "name": {
+            "name": "Naam"
+          },
+          "type": {
+            "name": "Type",
+            "state": {
+              "dimmer": "Dimmer Schakelaar",
+              "onoff": "Aan/uit Schakelaar"
+            }
+          },
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "location": {
+            "name": "Locatie",
+            "state": {
+              "attic": "Zolder",
+              "back_door": "Achterdeur",
+              "basement": "Kelder",
+              "bathroom": "Badkamer",
+              "bedroom": "Slaapkamer",
+              "child_room": "Kinderkamer",
+              "conservatory": "Serre",
+              "play_room": "Speelkamer",
+              "dining_room": "Eetkamer",
+              "downstairs": "Begane Grond",
+              "emergency": "Noodtoestand",
+              "fire": "Brand",
+              "front_door": "Voordeur",
+              "garage": "Garage",
+              "garage_door": "Garagedeur",
+              "guest_room": "Logeerkamer",
+              "hall": "Hal",
+              "kitchen": "Keuken",
+              "laundry_room": "Waskamer",
+              "living_room": "Woonkamer",
+              "master_bathroom": "Hoofdbadkamer",
+              "master_bedroom": "Hoofdslaapkamer",
+              "office": "Kantoor",
+              "upstairs": "Bovenverdieping",
+              "utility_room": "Bijkeuken",
+              "yard": "Tuin",
+              "custom_1": "Aangepast 1",
+              "custom_2": "Aangepast 2",
+              "custom_3": "Aangepast 3",
+              "custom_4": "Aangepast 4",
+              "custom_5": "Aangepast 5",
+              "not_installed": "Niet Geïnstalleerd"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Inheschakeld",
+          "bypass": "Omzeilen"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel ID"
+          },
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel ID"
+          },
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel ID"
+          },
+          "emulationmode": {
+            "name": "Emulatiemodus",
+            "state": {
+              "unknown": "Onbekend",
+              "cloud": "Visonic-cloudserver",
+              "problem": "Probleem",
+              "starting": "Starten",
+              "standard": "Standaard",
+              "standard_plus": "Standaard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (Overbrugd)",
+              "download": "EPROM downloaden",
+              "stopped": "Integratie gestopt",
+              "minimal_only": "Minimale Panneel Verbinding"
+            }
+          },
+          "state": {
+            "name": "Panel status",
+            "state": {
+              "unknown": "Onbekend",
+              "disarmed": "Uitgeschakeld",
+              "arming_home": "Inschakelen Thuis",
+              "arming_away": "Inschakelen Afwezig",
+              "entry_delay": "Inloopvertraging",
+              "armed_home": "Ingeschakeld Thuis",
+              "armed_away": "Ingeschakeld Afwezig",
+              "armed_home_bypass": "Ingeschakeld Thuis (Omzeilen)",
+              "armed_away_bypass": "Ingeschakeld Afwezig (Omzeilen)",
+              "armed_home_instant": "Ingeschakeld Thuis (Direct)",
+              "armed_away_instant": "Ingeschakeld Afwezig (Direct)",
+              "entry_delay_instant": "Inloopvertraging (Direct)",
+              "user_test": "Gebruikerstest",
+              "downloading": "Downloaden EPROM",
+              "installer": "Installateur",
+              "triggered": "Geactiveerd"
+            }
+          },
+          "ready": {
+            "name": "Paneel gereed",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Paneel sabotage alarm",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "memory": {
+            "name": "Paneel alarm in geheugen",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Paneel omzeilen",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Geen Alarm",
+              "intruder": "Indringer",
+              "tamper": "Sabotage",
+              "panic": "Paniek",
+              "fire": "Vuur",
+              "emergency": "Noodtoestand",
+              "gas": "Gas",
+              "flood": "Overstroming"
+            }
+          },
+          "trouble": {
+            "name": "Probleem",
+            "state": {
+              "none": "Geen Problemen",
+              "general": "Algemeen",
+              "communication": "Communicatie probleem",
+              "battery": "Batterij",
+              "power": "Stroom",
+              "jamming": "Verstoring",
+              "telephone": "Telefoonlijn fout"
+            }
+          },
+          "lasteventname": {
+            "name": "Naam laatste gebeurtenis"
+          },
+          "lasteventaction": {
+            "name": "Actie laatste gebeurtenis"
+          },
+          "lasteventpartition": {
+            "name": "Partitie van laatste gebeurtenis"
+          },
+          "lasteventtime": {
+            "name": "Tijd laatste gebeurtenis"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Verbinding",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Aantal verbrekingen"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "Opeenvolgende mislukte herverbindingen"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Reden van laatste mislukte herverbinding"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel ID"
+          },
+          "trouble": {
+            "name": "Probleem",
+            "state": {
+              "none": "Geen Problemen",
+              "general": "Algemeen",
+              "communication": "Communicatie probleem",
+              "battery": "Batterij",
+              "power": "Stroom",
+              "jamming": "Verstoring",
+              "telephone": "Telefoonlijn fout"
+            }
+          },
+          "lasteventname": {
+            "name": "Naam laatste gebeurtenis"
+          },
+          "lasteventaction": {
+            "name": "Actie laatste gebeurtenis"
+          },
+          "lasteventpartition": {
+            "name": "Partitie van laatste gebeurtenis"
+          },
+          "lasteventtime": {
+            "name": "Tijd laatste gebeurtenis"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "Paneel ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "panel": {
+            "name": "Paneel ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "panel": {
+            "name": "Paneel ID"
+          },
+          "zone_trouble": {
+            "name": "Zoneprobleem",
+            "state": {
+              "none": "Geen",
+              "tamper": "Sabotage",
+              "jamming": "RF Verstoring",
+              "comm_failure": "Communicatie probleem",
+              "line_failure": "Lijnfout",
+              "fuse": "Zekering",
+              "not_active": "Niet actief",
+              "ac_failure": "AC Probleem"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "panel": {
+            "name": "Paneel ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "panel": {
+            "name": "Paneel ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zone apparaat ID"
+          },
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "panel": {
+            "name": "Paneel ID"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Apparaat naam"
+          },
+          "zone_name_panel": {
+            "name": "Zone Naam (Paneel)"
+          },
+          "zone_name": {
+            "name": "Zone Naam",
+            "state": {
+              "attic": "Zolder",
+              "back_door": "Achterdeur",
+              "basement": "Kelder",
+              "bathroom": "Badkamer",
+              "bedroom": "Slaapkamer",
+              "child_room": "Kinderkamer",
+              "conservatory": "Serre",
+              "play_room": "Speelkamer",
+              "dining_room": "Eetkamer",
+              "downstairs": "Begane Grond",
+              "emergency": "Noodtoestand",
+              "fire": "Brand",
+              "front_door": "Voordeur",
+              "garage": "Garage",
+              "garage_door": "Garagedeur",
+              "guest_room": "Logeerkamer",
+              "hall": "Hal",
+              "kitchen": "Keuken",
+              "laundry_room": "Waskamer",
+              "living_room": "Woonkamer",
+              "master_bathroom": "Hoofdbadkamer",
+              "master_bedroom": "Hoofdslaapkamer",
+              "office": "Kantoor",
+              "upstairs": "Bovenverdieping",
+              "utility_room": "Bijkeuken",
+              "yard": "Tuin",
+              "custom_1": "Aangepast 1",
+              "custom_2": "Aangepast 2",
+              "custom_3": "Aangepast 3",
+              "custom_4": "Aangepast 4",
+              "custom_5": "Aangepast 5",
+              "not_installed": "Niet Geïnstalleerd"
+            }
+          },
+          "zone_type": {
+            "name": "Zonetype",
+            "state": {
+              "non-alarm": "Geen Alarm",
+              "emergency": "Noodtoestand",
+              "flood": "Water",
+              "gas": "Gas",
+              "delay_1": "Vertraagd 1",
+              "delay_2": "Vertraagd 2",
+              "interior_follow": "Interieur Volg",
+              "perimeter": "Omtrek",
+              "perimeter_follow": "Omtrek Volg",
+              "24_hours_silent": "24 Uurs Stil",
+              "24_hours_audible": "24 Uurs Luid",
+              "fire": "Brand",
+              "interior": "Interieur",
+              "home_delay": "Thuis Vertraagd",
+              "temperature": "Temperatuur",
+              "outdoor": "Buiten",
+              "undefined": "Ongedefinieerd"
+            }
+          },
+          "zone_missing": {
+            "name": "Zone Missing (Radio)",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "zone_oneway": {
+            "name": "Eenrichtingszone (radio)",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "zone_inactive": {
+            "name": "Zone Inactive (Radio)",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "zone_trouble": {
+            "name": "Zone Problem",
+            "state": {
+              "none": "Geen",
+              "tamper": "Sabotage",
+              "jamming": "RF Verstoring",
+              "comm_failure": "Communicatie probleem",
+              "line_failure": "Lijnfout",
+              "fuse": "Zekering",
+              "not_active": "Niet actief",
+              "ac_failure": "AC Probleem"
+            }
+          },
+          "zone_chime": {
+            "name": "Zone Chime",
+            "state": {
+              "chime_off": "Uit",
+              "melody_chime": "Muziek",
+              "zone_name_chime": "Zone Naam Muziek"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Zone Bewegingsuitschakeltijd"
+          },
+          "zone_temperature": {
+            "name": "Zone Temperatuur"
+          },
+          "zone_lux": {
+            "name": "Zone Lichtsterkte"
+          },
+          "visonic_device": {
+            "name": "Zone Apparaat-ID"
+          },
+          "battery_level": {
+            "name": "Batterijniveau"
+          },
+          "last_tripped_time": {
+            "name": "Laatste Zone Activeringstijd",
+            "state": {
+              "unknown": "Nog Niet Geactiveerd"
+            }
+          },
+          "panel": {
+            "name": "Paneel-ID"
+          },
+          "device_tamper": {
+            "name": "Apparaat Sabotage",
+            "state": {
+              "false": "Goed",
+              "true": "Waarschuwing",
+              "undefined": "Ongedefinieerd"
+            }
+          },
+          "device_tripped": {
+            "name": "Apparaat Geactiveerd",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "device_armed": {
+            "name": "Apparaat Ingeschakeld",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "sensor_type": {
+            "name": "Sensortype",
+            "state": {
+              "magnet": "Magneet",
+              "motion": "Beweging PIR",
+              "camera": "PIR-camera",
+              "wired": "Bedraad",
+              "smoke": "Rook",
+              "flood": "Overstroming",
+              "gas": "Gas",
+              "vibration": "Trilling",
+              "shock": "Schok",
+              "temperature": "Temperatuur",
+              "sound": "Geluid",
+              "unknown": "Onbekend"
+            }
+          },
+          "zone_open": {
+            "name": "Zone Open",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "zone_tamper": {
+            "name": "Zone Sabotage",
+            "state": {
+              "false": "Goed",
+              "true": "Waarschuwing",
+              "undefined": "Ongedefinieerd"
+            }
+          },
+          "lasteventname": {
+            "name": "Naam laatste gebeurtenis"
+          },
+          "lasteventaction": {
+            "name": "Actie laatste gebeurtenis"
+          },
+          "lasteventpartition": {
+            "name": "Partitie van laatste gebeurtenis"
+          },
+          "lasteventtime": {
+            "name": "Tijd laatste gebeurtenis"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Geen Alarm",
+              "intruder": "Indringer",
+              "tamper": "Sabotage",
+              "panic": "Paniek",
+              "fire": "Vuur",
+              "emergency": "Noodtoestand",
+              "gas": "Gas",
+              "flood": "Overstroming",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Codeformaat",
+            "state": {
+              "text": "Tekst",
+              "number": "Nummer"
+            }
+          },
+          "changed_by": {
+            "name": "Aangepast door"
+          },
+          "code_arm_required": {
+            "name": "Code voor inschakelen",
+            "state": {
+              "true": "Verplicht",
+              "false": "Niet verplicht"
+            }
+          },
+          "emulationmode": {
+            "name": "Emulatiemodus",
+            "state": {
+              "unknown": "Onbekend",
+              "cloud": "Visonic-cloudserver",
+              "problem": "Probleem",
+              "starting": "Starten",
+              "standard": "Standaard",
+              "standard_plus": "Standaard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (Overbrugd)",
+              "download": "EPROM downloaden",
+              "stopped": "Integratie gestopt",
+              "minimal_only": "Minimale Panneel Verbinding"
+            }
+          },
+          "state": {
+            "name": "Panel Status",
+            "state": {
+              "unknown": "Onbekend",
+              "disarmed": "Uitgeschakeld",
+              "arming_home": "Inschakelen Thuis",
+              "arming_away": "Inschakelen Afwezig",
+              "entry_delay": "Inloopvertraging",
+              "armed_home": "Ingeschakeld Thuis",
+              "armed_away": "Ingeschakeld Afwezig",
+              "armed_home_bypass": "Ingeschakeld Thuis (Omzeilen)",
+              "armed_away_bypass": "Ingeschakeld Afwezig (Omzeilen)",
+              "armed_home_instant": "Ingeschakeld Thuis (Direct)",
+              "armed_away_instant": "Ingeschakeld Afwezig (Direct)",
+              "entry_delay_instant": "Inloopvertraging (Direct)",
+              "user_test": "Gebruikerstest",
+              "downloading": "Downloaden EPROM",
+              "installer": "Installateur",
+              "triggered": "Geactiveerd"
+            }
+          },
+          "ready": {
+            "name": "Paneel Gereed",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Paneel Sabotage alarm",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "battery_level": {
+            "name": "Batterijniveau"
+          },
+          "memory": {
+            "name": "Paneel Alarm in geheugen",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Paneel Omzeilen",
+            "state": {
+              "false": "Nee",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Geen Alarm",
+              "intruder": "Indringer",
+              "tamper": "Sabotage",
+              "panic": "Paniek",
+              "fire": "Vuur",
+              "emergency": "Noodtoestand",
+              "gas": "Gas",
+              "flood": "Overstroming"
+            }
+          },
+          "trouble": {
+            "name": "Probleem",
+            "state": {
+              "none": "Geen Problemen",
+              "general": "Algemeen",
+              "communication": "Communicatie probleem",
+              "battery": "Batterij",
+              "power": "Stroom",
+              "jamming": "Verstoring",
+              "telephone": "Telefoonlijn fout"
+            }
+          },
+          "lasteventname": {
+            "name": "Naam laatste gebeurtenis"
+          },
+          "lasteventaction": {
+            "name": "Actie laatste gebeurtenis"
+          },
+          "lasteventpartition": {
+            "name": "Partitie van laatste gebeurtenis"
+          },
+          "lasteventtime": {
+            "name": "Tijd laatste gebeurtenis"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Uitschakelen",
+        "arm_home": "Inschakelen Thuis",
+        "arm_home_instant": "Direct Inschakelen Thuis",
+        "arm_home_bypass": "Inschakelen Thuis (Omzeilen)",
+        "arm_away": "Inschakelen Afwezig",
+        "arm_away_instant": "Direct Inschakelen Afwezig",
+        "arm_away_bypass": "Inschakelen Afwezig (Omzeilen)",
+        "mute": "Dempen Sirene",
+        "trigger": "Activeer Sirene",
+        "fire": "Brandalarm",
+        "emergency": "Noodalarm",
+        "panic": "Paniekalarm"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Actief",
+        "on": "Omzeilen"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Uit",
+        "on": "Aan",
+        "dimmer": "Helderheid Verlagen",
+        "brighten": "Helderheid Verhogen"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Indringer",
+        "tamper": "Sabotage",
+        "fire": "Brand",
+        "emergency": "Noodtoestand",
+        "gas": "Gas",
+        "flood": "Water",
+        "switch": "Schakelaar",
+        "panic": "Paniek"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Sirene Actief",
+        "panel_reset": "Paneelsysteem Herstart",
+        "invalid_pin": "Code Geweigerd Door Paneel",
+        "panel_operation": "Paneelbewerking",
+        "connection_problem": "Verbindingsproblemen",
+        "bypass_problem": "Sensor Omzeilproblemen",
+        "image_problem": "Problemen Bij Afbeelding Ophalen",
+        "eventlog_problem": "Problemen Met Gebeurtenislog",
+        "command_not_sent": "Commando Niet Verzonden Naar Paneel",
+        "switch_problem": "Switch Probleem"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "Visonic-integratie voor {myname} is niet verbonden met het paneel."
+    },
+    "invalid_arm_state": {
+      "message": "Ongeldig: Kan de ingeschakelde status niet instellen op {option}. Toegestane statussen zijn: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Ingeschakelde status niet gedefinieerd. Toegestane statussen zijn: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Uitschakelen aangevraagd zonder geldige gebruikerscode: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "De Visonic-configuratie bevat een niet-uniek nummer voor {ident}: {ref}; kan niet doorgaan omdat de configuratie ongeldig is."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Eerste Visonic-verbinding met paneelnummer {panel_id} mislukt."
+    },
+    "panel_authorisation_failure": {
+      "message": "Aanmeldingsfout bij de cloud voor paneelnummer {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "De Visonic-configuratie bevat geen nummer voor {ident}; kan niet doorgaan omdat de configuratie ongeldig is."
+    },
+    "invalid_config_entry": {
+      "message": "De Visonic-configuratie mist een verbindingstype of bevat een niet-ondersteund type."
+    },
+    "panel_coordinator_missing": {
+      "message": "De Visonic-paneelcoördinator voor deze configuratie kon niet worden gevonden tijdens het ontladen."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Visonic-service {service}: entiteit is ongeldig."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Visonic-service {service}: entiteit is niet gekoppeld aan apparaat {entity_id}"
+    },
+    "entity_not_in_registry": {
+      "message": "Visonic-service {service}: entiteit {entity_id} niet gevonden in het register"
+    },
+    "invalid_device_for_entity": {
+      "message": "Visonic-service {service}: ongeldig apparaat voor entiteit {entity_id}"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Visonic-service {service}: apparaat {entity_id} is niet gekoppeld aan een configuratie-item"
+    },
+    "service_operation_failed": {
+      "message": "Visonic-service {service} is mislukt: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Visonic-service {service}: configuratie-item voor entiteit {entity_id} niet gevonden"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Opstarten",
+        "system": "Systeem",
+        "zone": "Zone",
+        "fob": "Sleutelhanger",
+        "user": "Gebruiker",
+        "pad": "Toetsenblok",
+        "siren": "Sirene",
+        "2pad": "2Toetsenblok",
+        "switch": "Schakelaar",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Repeater",
+        "undefined": "Onbekend"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normaal",
+        "001": "Interieur Alarm",
+        "002": "Omtrek Alarm",
+        "003": "Vertraging Alarm",
+        "004": "24uur Stil Alarm",
+        "005": "24uur Hoorbaar Alarm",
+        "006": "Sabotage",
+        "007": "Sabotage Bedieningspaneel",
+        "008": "Sabotage Alarm",
+        "009": "Sabotage Alarm",
+        "010": "Communicatieverlies",
+        "011": "Paniek Vanaf Sleutelhanger",
+        "012": "Paniek Vanaf Bedieningspaneel",
+        "013": "Dwang",
+        "014": "Bevestig Alarm",
+        "015": "Algemeen Probleem",
+        "016": "Algemeen Probleem Herstel",
+        "017": "Interieur Herstel",
+        "018": "Omtrek Herstel",
+        "019": "Vertraging Herstel",
+        "020": "24uur Stil Herstel",
+        "021": "24u Hoorbaar Herstel",
+        "022": "Sabotage Herstel",
+        "023": "Sabotage Bedieningspaneel Herstel",
+        "024": "Sabotage Herstel",
+        "025": "Sabotage Herstel",
+        "026": "Communicatie Herstel",
+        "027": "Algemeen Herstel",
+        "028": "Annuleer Alarm",
+        "029": "Probleem Herstel",
+        "030": "Niet Gebruikt",
+        "031": "Recent Gesloten",
+        "032": "Brand",
+        "033": "Brand Herstel",
+        "034": "Niet Actief",
+        "035": "Noodoproep",
+        "036": "Gebruiker Verwijderen",
+        "037": "Uitschakelen Latchkey",
+        "038": "Bevestig Noodalarm",
+        "039": "Supervisie (Inactief)",
+        "040": "Supervisie Herstel (Actief)",
+        "041": "Batterij Laag",
+        "042": "Batterij Herstel",
+        "043": "AC Uitval",
+        "044": "AC Herstel",
+        "045": "Batterij Bedieningspaneel Laag",
+        "046": "Batterij Bedieningspaneel Herstel",
+        "047": "RF Verstoring",
+        "048": "RF Verstoring Herstel",
+        "049": "Communicatie Fout",
+        "050": "Communicatie Herstel",
+        "051": "Telefoonlijn Fout",
+        "052": "Telefoonlijn Herstel",
+        "053": "Automatische Test",
+        "054": "Zekeringsfout",
+        "055": "Zekering Herstel",
+        "056": "Sleutelhanger Batterij Laag",
+        "057": "Sleutelhanger Batterij Herstel",
+        "058": "Technicus Reset",
+        "059": "Batterij Ontkoppeld",
+        "060": "Eénrichtingspaneel Batterij Laag",
+        "061": "Eénrichtingspaneel Batterij Herstel",
+        "062": "Eénrichtingspaneel Inactief",
+        "063": "Eénrichtingspaneel Actief",
+        "064": "Lage Batterij Bevestiging",
+        "065": "Reinig Mij",
+        "066": "Brand Probleem",
+        "067": "Batterij Laag",
+        "068": "Batterij Herstel",
+        "069": "AC Uitval",
+        "070": "AC Herstel",
+        "071": "Supervisie (Inactief)",
+        "072": "Supervisie Herstel (Actief)",
+        "073": "Gas Alarm",
+        "074": "Gas Alarm Herstel",
+        "075": "Gas Probleem",
+        "076": "Gas Probleem Herstel",
+        "077": "Overstroming Alarm",
+        "078": "Overstroming Alarm Herstel",
+        "079": "X-10 Probleem",
+        "080": "X-10 Probleem Herstel",
+        "081": "Ingeschakeld Thuis",
+        "082": "Ingeschakeld Afwezig",
+        "083": "Snel Inschakelen Thuis",
+        "084": "Snel Inschakelen Afwezig",
+        "085": "Uitgeschakeld",
+        "086": "Automatisch Inschakelen Mislukt",
+        "087": "Testmodus Activeren",
+        "088": "Testmodus Verlaten",
+        "089": "Geforceerd Inschakelen",
+        "090": "Automatisch Inschakelen",
+        "091": "Direct Inschakelen",
+        "092": "Omzeilen",
+        "093": "Inschakelen Mislukt",
+        "094": "Deur Open",
+        "095": "Communicatie Opgezet Door Bedieningspaneel",
+        "096": "Systeem Reset",
+        "097": "Installateur Programmeren",
+        "098": "Foutief Wachtwoord",
+        "099": "Geen Systeemgebeurtenis",
+        "100": "Geen Systeemgebeurtenis",
+        "101": "Extreme Hitte Alarm",
+        "102": "Extreme Hitte Alarm Herstel",
+        "103": "Vriesalarm",
+        "104": "Vriesalarm Herstel",
+        "105": "Koude Waarschuwing",
+        "106": "Koude Waarschuwing Herstel",
+        "107": "Hitte Waarschuwing",
+        "108": "Hitte Waarschuwing Herstel",
+        "109": "Temperatuursensor Probleem",
+        "110": "Temperatuursensor Probleem Herstel",
+        "111": "PIR Masker",
+        "112": "PIR Masker Herstel",
+        "113": "Repeater Batterij Laag",
+        "114": "Repeater Batterij Herstel",
+        "115": "Repeater Inactief",
+        "116": "Repeater Actief Herstel",
+        "117": "Repeater Sabotage",
+        "118": "Repeater Sabotage Herstel",
+        "119": "Sirene Test Einde",
+        "120": "Apparaten Test Einde",
+        "121": "Eénrichtingscommunicatie Fout",
+        "122": "Eénrichtingscommunicatie Herstel",
+        "123": "Sensor Buiten Alarm",
+        "124": "Sensor Buiten Herstel",
+        "125": "Bewakingssensor Alarm",
+        "126": "Bewakingssensor Herstel",
+        "127": "Datum-/Tijdwijziging",
+        "128": "Systeem Uitschakeling",
+        "129": "Systeem Aanzetten",
+        "130": "Gemiste Herinnering",
+        "131": "Sleutelhanger Test Mislukt",
+        "132": "Eenvoudig Bedieningspaneel Inactief",
+        "133": "Eenvoudig Bedieningspaneel Actief",
+        "134": "Eenvoudig Bedieningspaneel Sabotage",
+        "135": "Eenvoudig Bedieningspaneel Sabotage Herstel",
+        "136": "Warmte",
+        "137": "Warmte Herstel",
+        "138": "LE Warmte Probleem",
+        "139": "CO Alarm",
+        "140": "CO Alarm Herstel",
+        "141": "CO Probleem",
+        "142": "CO Probleem Herstel",
+        "143": "Verlaat Installateurmodus",
+        "144": "Ga Naar Installateurmodus",
+        "145": "Zelftest Probleem",
+        "146": "Zelftest Herstel",
+        "147": "Bevestig Paniekevent",
+        "148": "n.v.t.",
+        "149": "Inweektijd Test Mislukt",
+        "150": "Brand Inweektijd Test Mislukt",
+        "151": "Gas Inweektijd Test Mislukt"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Geconfigureerde panelen",
+      "connection_types": "Verbindingstypen",
+      "cloud_api_connection": "PowerManage-verbinding",
+      "panel_reporting": "Paneelcommunicatie",
+      "direct_panel_connection": "Directe paneelverbinding"
+    }
+  }
 }

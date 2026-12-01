@@ -1,0 +1,1357 @@
+{
+  "title": "System bezpieczeństwa Visonic",
+  "config": {
+    "abort": {
+      "already_configured": "Połączenie alarmu jest już skonfigurowane",
+      "device_error": "Połączenie musi być typu Ethernet, szeregowe lub chmurowe",
+      "emulation_mode_error": "Nieprawidłowe ustawienie trybu emulacji",
+      "settings_missing": "Brakuje wymaganych ustawień",
+      "email_invalid": "Adres e-mail jest nieprawidłowy",
+      "settings_invalid": "Nieprawidłowe ustawienia",
+      "unknown": "Nieoczekiwany lub nieznany błąd",
+      "reconfigure_successful": "Ponowna konfiguracja powiodła się",
+      "reauth_successful": "Ponowna autoryzacja powiodła się",
+      "already_in_progress": "Konfiguracja centrali jest już w toku",
+      "exclusion_list_invalid": "Lista wykluczeń czujników lub przełączników jest nieprawidłowa",
+      "download_code_invalid": "Kod pobierania jest nieprawidłowy",
+      "select_entity_invalid": "Encja wyboru szybkości transmisji jest nieprawidłowa"
+    },
+    "error": {
+      "connection_type_invalid": "Musi być Ethernet, połączenie szeregowe lub chmurowe",
+      "emulation_mode_error": "Nieprawidłowe ustawienie trybu emulacji",
+      "cannot_connect_timeout": "Przekroczono limit czasu połączenia. Upewnij się, że urządzenie jest online.",
+      "cannot_connect_refused": "Odmowa połączenia",
+      "already_in_progress": "Konfiguracja centrali jest już w toku",
+      "settings_missing": "Brakuje wymaganych ustawień",
+      "email_invalid": "Adres e-mail jest nieprawidłowy",
+      "settings_invalid": "Nieprawidłowe ustawienia",
+      "exclusion_list_invalid": "Lista wykluczeń czujników lub przełączników jest nieprawidłowa",
+      "download_code_invalid": "Kod pobierania jest nieprawidłowy",
+      "select_entity_invalid": "Encja wyboru szybkości transmisji jest nieprawidłowa"
+    },
+    "step": {
+      "device": {
+        "description": "Wprowadź typ połączenia i numer centrali",
+        "title": "Połączenie",
+        "data": {
+          "type": "Ethernet, szeregowe lub chmurowe",
+          "panel_number": "Numer centrali (jeśli masz tylko jedną, pozostaw wartość 0)"
+        }
+      },
+      "device_no_panel": {
+        "description": "Zmień typ połączenia (nie można zmienić numeru centrali)",
+        "title": "Skonfiguruj połączenie ponownie",
+        "data": {
+          "type": "Ethernet, szeregowe lub chmurowe"
+        }
+      },
+      "form_ethernet": {
+        "description": "Wprowadź ustawienia Ethernet",
+        "title": "Konfiguracja Ethernet",
+        "data": {
+          "host": "Adres hosta",
+          "port": "Port",
+          "esphome_entity_select": "Encja szybkości transmisji ESPHome (tylko PowerMaster)",
+          "exclude_switch": "Urządzenia przełączające do wykluczenia (oddzielone przecinkami, np. 2,4,5,6)",
+          "exclude_sensor": "Lista czujników do wykluczenia (oddzielonych przecinkami, np. 2,3,4,5)",
+          "emulation_mode": "Tryb emulacji"
+        }
+      },
+      "form_serial": {
+        "description": "Wprowadź ustawienia połączenia szeregowego",
+        "title": "Konfiguracja połączenia szeregowego",
+        "data": {
+          "path": "Ścieżka portu szeregowego",
+          "baud": "Szybkość transmisji",
+          "exclude_switch": "Urządzenia przełączające do wykluczenia (oddzielone przecinkami, np. 2,4,5,6)",
+          "exclude_sensor": "Lista czujników do wykluczenia (oddzielonych przecinkami, np. 2,3,4,5)",
+          "emulation_mode": "Tryb emulacji"
+        }
+      },
+      "form_cloud": {
+        "description": "Wprowadź ustawienia serwera chmurowego Visonic",
+        "title": "Konfiguracja serwera chmurowego Visonic",
+        "data": {
+          "external_url": "Adres URL serwera (np. visonic.tycomonitor.com)",
+          "email": "E-mail do logowania",
+          "password": "Hasło logowania",
+          "code": "Kod użytkownika centrali",
+          "panel_serial": "Identyfikator seryjny centrali (6 znaków; pozostaw pusty dla pierwszej centrali)",
+          "scan_interval": "Odstęp czasu między odpytywaniem serwera chmurowego (sekundy)",
+          "enable_keypad_alarm_entity": "Utwórz dodatkowe encje centrali alarmowej dla klawiatur",
+          "exclude_switch": "Urządzenia przełączające do wykluczenia (oddzielone przecinkami, np. 2,4,5,6)",
+          "exclude_sensor": "Lista czujników do wykluczenia (oddzielonych przecinkami, np. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Ustawienia Powerlink.",
+        "title": "System bezpieczeństwa Visonic",
+        "data": {
+          "show_eeprom_attributes": "Pokaż dane EPROM w atrybutach alarmu",
+          "user_code_slot": "Kod użytkownika centrali do poleceń",
+          "enable_keypad_alarm_entity": "Utwórz dodatkowe encje centrali alarmowej dla klawiatur",
+          "download_code": "Kod pobierania EPROM"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Czy chcesz dodać centralę alarmową Visonic ({name}) do Home Assistant?\n\nZostanie dodana z pełną konfiguracją.",
+        "title": "System bezpieczeństwa Visonic"
+      },
+      "zeroconf_confirm": {
+        "description": "Czy chcesz dodać centralę alarmową Visonic ({name}) do Home Assistant?\n\nZostanie dodana z konfiguracją {usage}.",
+        "title": "System bezpieczeństwa Visonic"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Ustawienia centrali alarmowej",
+        "data": {
+          "siren_sounding": "Lista wyzwalaczy syreny",
+          "panel_state_notifications": "Lista wyzwalaczy powiadomień Home Assistant",
+          "retry_connection_delay": "Opóźnienie (sekundy) między próbami ponownego uruchomienia"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Ustawienia stref i czujników centrali alarmowej",
+        "data": {
+          "motion_off_delay": "Opóźnienie wyłączenia ruchu/kamery (sekundy)",
+          "magnet_closed_delay": "Opóźnienie zamknięcia czujnika magnetycznego/przewodowego (sekundy)",
+          "emergency_off_delay": "Opóźnienie wyłączenia dymu/pożaru (sekundy)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Ustawienia uzbrajania i rozbrajania centrali alarmowej",
+        "data": {
+          "arm_without_usercode": "Uzbrój alarm w trybie normalnym bez kodu użytkownika (nieobsługiwane przez wszystkie centrale)",
+          "arm_without_usercode_alarm_keypad": "Uzbrój alarm z klawiatury bez kodu użytkownika (nieobsługiwane przez wszystkie centrale)",
+          "arm_home_enabled": "Uzbrajanie w trybie domowym włączone",
+          "arm_night_enabled": "Uzbrajanie w trybie nocnym włączone",
+          "arm_away_instant": "Opcja „Uzbrój w trybie poza domem” uzbraja natychmiast",
+          "arm_home_instant": "Opcja „Uzbrój w trybie domowym” uzbraja natychmiast",
+          "allow_remote_arm": "Zezwól na uzbrajanie centrali z Home Assistant",
+          "allow_remote_disarm": "Zezwól na rozbrajanie centrali z Home Assistant",
+          "allow_sensor_bypass": "Zezwól na pomijanie każdego czujnika"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Ustawienia pliku dziennika centrali alarmowej",
+        "data": {
+          "panellog_complete_event": "Generuj zdarzenie HA po zakończeniu",
+          "panellog_logentry_event": "Generuj zdarzenie HA dla każdego wpisu dziennika",
+          "panellog_csv_add_title_row": "Dodaj wiersz tytułowy do wygenerowanego pliku CSV",
+          "panellog_xml_filename": "Nazwa pliku XML (i ścieżka)",
+          "panellog_csv_filename": "Nazwa pliku CSV (i ścieżka)",
+          "panellog_reverse_order": "Odwróć kolejność wyjściową",
+          "panellog_max_entries": "Wyświetl tylko ostatnie X wpisów dziennika"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Ustawienia centrali alarmowej",
+        "data": {
+          "siren_sounding": "Lista wyzwalaczy syreny",
+          "panel_state_notifications": "Lista wyzwalaczy powiadomień Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "Jeśli dostępne są czujniki z kamerą PIR, te ustawienia wpływają na sposób przetwarzania pobranych obrazów",
+        "title": "Ustawienia obrazu i filmu kamery czujnika",
+        "data": {
+          "image_media_path": "Ścieżka multimediów do zapisu filmów, dźwięku i obrazów (ścieżka względna zostanie umieszczona w /config/media)",
+          "image_single_frame": "Nie twórz filmów MP4; zachowaj wszystkie obrazy osobno"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Połączenie alarmu jest już skonfigurowane",
+      "emulation_mode_error": "Nieprawidłowe ustawienie trybu emulacji",
+      "device_error": "Połączenie musi być typu Ethernet, szeregowe lub chmurowe",
+      "reconfigure_successful": "Ponowna konfiguracja powiodła się",
+      "reauth_successful": "Ponowna autoryzacja powiodła się",
+      "unknown": "Nieoczekiwany lub nieznany błąd"
+    },
+    "error": {
+      "connection_type_invalid": "Musi być Ethernet, połączenie szeregowe lub chmurowe",
+      "settings_missing": "Brakuje wymaganych ustawień",
+      "email_invalid": "Adres e-mail jest nieprawidłowy",
+      "settings_invalid": "Nieprawidłowe ustawienia",
+      "emulation_mode_error": "Nieprawidłowe ustawienie trybu emulacji"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Ustawienia centrali alarmowej",
+        "data": {
+          "siren_sounding": "Lista wyzwalaczy syreny",
+          "panel_state_notifications": "Lista wyzwalaczy powiadomień Home Assistant",
+          "retry_connection_delay": "Opóźnienie (sekundy) między próbami ponownego uruchomienia"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Ustawienia stref i czujników centrali alarmowej",
+        "data": {
+          "motion_off_delay": "Opóźnienie wyłączenia ruchu/kamery (sekundy)",
+          "magnet_closed_delay": "Opóźnienie zamknięcia czujnika magnetycznego/przewodowego (sekundy)",
+          "emergency_off_delay": "Opóźnienie wyłączenia dymu/pożaru (sekundy)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Ustawienia uzbrajania i rozbrajania centrali alarmowej",
+        "data": {
+          "arm_without_usercode": "Uzbrój alarm w trybie normalnym bez kodu użytkownika (nieobsługiwane przez wszystkie centrale)",
+          "arm_without_usercode_alarm_keypad": "Uzbrój alarm z klawiatury bez kodu użytkownika (nieobsługiwane przez wszystkie centrale)",
+          "arm_home_enabled": "Uzbrajanie w trybie domowym włączone",
+          "arm_night_enabled": "Uzbrajanie w trybie nocnym włączone",
+          "arm_away_instant": "Opcja „Uzbrój w trybie poza domem” uzbraja natychmiast",
+          "arm_home_instant": "Opcja „Uzbrój w trybie domowym” uzbraja natychmiast",
+          "allow_remote_arm": "Zezwól na uzbrajanie centrali z Home Assistant",
+          "allow_remote_disarm": "Zezwól na rozbrajanie centrali z Home Assistant",
+          "allow_sensor_bypass": "Zezwól na pomijanie każdego czujnika"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Ustawienia pliku dziennika centrali alarmowej",
+        "data": {
+          "panellog_complete_event": "Generuj zdarzenie HA po zakończeniu",
+          "panellog_logentry_event": "Generuj zdarzenie HA dla każdego wpisu dziennika",
+          "panellog_csv_add_title_row": "Dodaj wiersz tytułowy do wygenerowanego pliku CSV",
+          "panellog_xml_filename": "Nazwa pliku XML (i ścieżka)",
+          "panellog_csv_filename": "Nazwa pliku CSV (i ścieżka)",
+          "panellog_reverse_order": "Odwróć kolejność wyjściową",
+          "panellog_max_entries": "Wyświetl tylko ostatnie X wpisów dziennika"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Ustawienia centrali alarmowej",
+        "data": {
+          "siren_sounding": "Lista wyzwalaczy syreny",
+          "panel_state_notifications": "Lista wyzwalaczy powiadomień Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "Jeśli dostępne są czujniki z kamerą PIR, te ustawienia wpływają na sposób przetwarzania pobranych obrazów",
+        "title": "Ustawienia obrazu i filmu kamery czujnika",
+        "data": {
+          "image_media_path": "Ścieżka multimediów do zapisu filmów, dźwięku i obrazów (ścieżka względna zostanie umieszczona w /config/media)",
+          "image_single_frame": "Nie twórz filmów MP4; zachowaj wszystkie obrazy osobno"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Uzbrój {entity_name} w trybie poza domem",
+      "arm_home": "Uzbrój {entity_name} w trybie domowym",
+      "arm_night": "Uzbrój {entity_name} w trybie nocnym",
+      "arm_vacation": "Uzbrój {entity_name} w trybie wakacyjnym",
+      "disarm": "Rozbrój {entity_name}",
+      "trigger": "Wyzwól {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} został wyzwolony",
+      "is_disarmed": "{entity_name} jest rozbrojony",
+      "is_armed_home": "{entity_name} jest uzbrojony w domu",
+      "is_armed_away": "{entity_name} jest uzbrojony poza domem",
+      "is_armed_night": "{entity_name} jest uzbrojony w trybie nocnym",
+      "is_armed_vacation": "{entity_name} jest uzbrojony w trybie wakacyjnym"
+    },
+    "extra_fields": {
+      "code": "Kod",
+      "for": "dla"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} wyzwolony",
+      "disarmed": "{entity_name} rozbrojony",
+      "armed_home": "{entity_name} uzbrojony w domu",
+      "armed_away": "{entity_name} uzbrojony poza domem",
+      "armed_night": "{entity_name} uzbrojony w trybie nocnym",
+      "armed_vacation": "{entity_name} uzbrojony w trybie wakacyjnym"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Pobierz dziennik zdarzeń",
+      "description": "Pobierz dziennik zdarzeń centrali alarmowej.",
+      "fields": {
+        "entity_id": {
+          "name": "Centrala Visonic",
+          "description": "Nazwa centrali Visonic."
+        },
+        "code": {
+          "name": "Kod użytkownika",
+          "description": "Opcjonalny kod użytkownika alarmu (zależnie od ustawień) wysyłany do centrali."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Wyślij polecenie",
+      "description": "Wyślij polecenie do centrali alarmowej.",
+      "fields": {
+        "entity_id": {
+          "name": "Centrala Visonic",
+          "description": "Nazwa (identyfikator encji) centrali Visonic."
+        },
+        "command": {
+          "name": "Polecenie centrali",
+          "description": "Polecenie do wysłania do centrali („Uzbrój poza domem”, „Uzbrój natychmiast poza domem”, „Uzbrój w domu”, „Uzbrój natychmiast w domu”, „Rozbrój”, „Wyzwól”, „Wycisz”, „Alarmowy”, „Panika”, „Pożar”)."
+        },
+        "code": {
+          "name": "Kod użytkownika",
+          "description": "Opcjonalny kod użytkownika alarmu (zależnie od ustawień) wysyłany do centrali."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Polecenie przełącznika",
+      "description": "Wyślij polecenie przełącznika do urządzenia przełączającego.",
+      "fields": {
+        "entity_id": {
+          "name": "Przełącznik Visonic",
+          "description": "Nazwa przełącznika Visonic. Wielkość liter ma znaczenie; ustawienie jest wymagane. Prefiks „switch.” jest opcjonalny."
+        },
+        "switch_command": {
+          "name": "Polecenie przełącznika",
+          "description": "Polecenie przełącznika: wyłącz, włącz, ściemnij, rozjaśnij."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Ponowne połączenie z centralą",
+      "description": "Połącz ponownie z centralą alarmową po wcześniejszym problemie.",
+      "fields": {
+        "entity_id": {
+          "name": "Centrala Visonic",
+          "description": "Nazwa centrali Visonic."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Informacje o czujnikach i przełącznikach centrali",
+      "description": "Pobierz listę czujników i przełączników centrali oraz czujniki otwarte, z niskim poziomem baterii i pominięte.",
+      "fields": {
+        "entity_id": {
+          "name": "Centrala Visonic",
+          "description": "Nazwa centrali Visonic."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Pobierz obraz/film z czujnika",
+      "description": "Pobierz obraz/film z czujnika; działa tylko w przypadku czujnika z kamerą PIR.",
+      "fields": {
+        "entity_id": {
+          "name": "Czujnik Visonic",
+          "description": "Nazwa czujnika Visonic."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Czas trwania (długość nagranego filmu) w sekundach; ustaw 0 dla pojedynczego obrazu."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Pomiń czujnik",
+      "description": "Pomiń czujnik Visonic i uzbrój go ponownie.",
+      "fields": {
+        "entity_id": {
+          "name": "Czujnik Visonic",
+          "description": "Nazwa czujnika Visonic do pominięcia. Wielkość liter ma znaczenie; ustawienie jest wymagane. Prefiks „binary_sensor.” jest opcjonalny."
+        },
+        "bypass": {
+          "name": "Polecenie pominięcia",
+          "description": "Aby pominąć czujnik lub uzbroić go ponownie."
+        },
+        "code": {
+          "name": "Kod użytkownika",
+          "description": "Opcjonalny kod użytkownika alarmu (zależnie od ustawień) wysyłany do centrali."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "name": {
+            "name": "Nazwa"
+          },
+          "type": {
+            "name": "Typ",
+            "state": {
+              "dimmer": "Ściemniacz",
+              "onoff": "Przełącznik wł./wył."
+            }
+          },
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "location": {
+            "name": "Lokalizacja",
+            "state": {
+              "attic": "Poddasze",
+              "back_door": "Tylne wejście",
+              "basement": "Piwnica",
+              "bathroom": "Łazienka",
+              "bedroom": "Sypialnia",
+              "child_room": "Pokój dziecięcy",
+              "conservatory": "Ogród zimowy",
+              "play_room": "Pokój zabaw",
+              "dining_room": "Jadalnia",
+              "downstairs": "Parter",
+              "emergency": "Alarmowy",
+              "fire": "Pożar",
+              "front_door": "Drzwi wejściowe",
+              "garage": "Garaż",
+              "garage_door": "Brama garażowa",
+              "guest_room": "Pokój gościnny",
+              "hall": "Korytarz",
+              "kitchen": "Kuchnia",
+              "laundry_room": "Pralnia",
+              "living_room": "Salon",
+              "master_bathroom": "Główna łazienka",
+              "master_bedroom": "Główna sypialnia",
+              "office": "Biuro",
+              "upstairs": "Piętro",
+              "utility_room": "Pomieszczenie gospodarcze",
+              "yard": "Ogród",
+              "custom_1": "Niestandardowe 1",
+              "custom_2": "Niestandardowe 2",
+              "custom_3": "Niestandardowe 3",
+              "custom_4": "Niestandardowe 4",
+              "custom_5": "Niestandardowe 5",
+              "not_installed": "Niezainstalowany"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Uzbrojony",
+          "bypass": "Pomiń"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "emulationmode": {
+            "name": "Tryb emulacji",
+            "state": {
+              "unknown": "Nieznany",
+              "cloud": "Serwer chmurowy Visonic",
+              "problem": "Problem",
+              "starting": "Uruchamianie",
+              "standard": "Standardowy",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (mostkowany)",
+              "download": "Pobierz EPROM",
+              "stopped": "Integracja zatrzymana",
+              "minimal_only": "Minimalne połączenie z centralą"
+            }
+          },
+          "state": {
+            "name": "Stan centrali",
+            "state": {
+              "unknown": "Nieznany",
+              "disarmed": "Rozbrojony",
+              "arming_home": "Uzbrajanie w trybie domowym",
+              "arming_away": "Uzbrajanie w trybie poza domem",
+              "entry_delay": "Opóźnienie wejścia",
+              "armed_home": "Uzbrojony, w domu",
+              "armed_away": "Uzbrojony, poza domem",
+              "armed_home_bypass": "Uzbrojony, w domu (pominięte strefy)",
+              "armed_away_bypass": "Uzbrojony, poza domem (pominięte strefy)",
+              "armed_home_instant": "Uzbrojony, w domu (natychmiast)",
+              "armed_away_instant": "Uzbrojony, poza domem (natychmiast)",
+              "entry_delay_instant": "Opóźnienie wejścia (natychmiastowe)",
+              "user_test": "Test użytkownika",
+              "downloading": "Pobieranie EPROM",
+              "installer": "Instalator",
+              "triggered": "Wyzwolony"
+            }
+          },
+          "ready": {
+            "name": "Centrala gotowa",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "tamper": {
+            "name": "Alarm sabotażowy centrali",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "memory": {
+            "name": "Alarm centrali zapisany w pamięci",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "bypass": {
+            "name": "Pominięcie centrali",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Brak alarmu",
+              "intruder": "Intruz",
+              "tamper": "Sabotaż",
+              "panic": "Panika",
+              "fire": "Pożar",
+              "emergency": "Alarmowy",
+              "gas": "Gaz",
+              "flood": "Zalanie"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Brak problemów",
+              "general": "Ogólny",
+              "communication": "Utrata komunikacji",
+              "battery": "Bateria",
+              "power": "Zasilanie",
+              "jamming": "Zagłuszanie",
+              "telephone": "Awaria linii telefonicznej"
+            }
+          },
+          "lasteventname": {
+            "name": "Nazwa ostatniego zdarzenia"
+          },
+          "lasteventaction": {
+            "name": "Akcja ostatniego zdarzenia"
+          },
+          "lasteventpartition": {
+            "name": "Partycja ostatniego zdarzenia"
+          },
+          "lasteventtime": {
+            "name": "Czas ostatniego zdarzenia"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Połączenie",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Liczba rozłączeń"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "Kolejne nieudane próby ponownego połączenia"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Przyczyna ostatniej nieudanej próby ponownego połączenia"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Brak problemów",
+              "general": "Ogólny",
+              "communication": "Utrata komunikacji",
+              "battery": "Bateria",
+              "power": "Zasilanie",
+              "jamming": "Zagłuszanie",
+              "telephone": "Awaria linii telefonicznej"
+            }
+          },
+          "lasteventname": {
+            "name": "Nazwa ostatniego zdarzenia"
+          },
+          "lasteventaction": {
+            "name": "Akcja ostatniego zdarzenia"
+          },
+          "lasteventpartition": {
+            "name": "Partycja ostatniego zdarzenia"
+          },
+          "lasteventtime": {
+            "name": "Czas ostatniego zdarzenia"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "Identyfikator centrali"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "zone_trouble": {
+            "name": "Problem ze strefą",
+            "state": {
+              "none": "Nie",
+              "tamper": "Sabotaż",
+              "jamming": "Zagłuszanie radiowe",
+              "comm_failure": "Błąd komunikacji",
+              "line_failure": "Awaria linii",
+              "fuse": "Problem z bezpiecznikiem",
+              "not_active": "Czujnik nieaktywny",
+              "ac_failure": "Awaria zasilania sieciowego"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Nazwa urządzenia"
+          },
+          "zone_name_panel": {
+            "name": "Nazwa strefy (centrala)"
+          },
+          "zone_name": {
+            "name": "Nazwa strefy",
+            "state": {
+              "attic": "Poddasze",
+              "back_door": "Tylne wejście",
+              "basement": "Piwnica",
+              "bathroom": "Łazienka",
+              "bedroom": "Sypialnia",
+              "child_room": "Pokój dziecięcy",
+              "conservatory": "Ogród zimowy",
+              "play_room": "Pokój zabaw",
+              "dining_room": "Jadalnia",
+              "downstairs": "Parter",
+              "emergency": "Alarmowy",
+              "fire": "Pożar",
+              "front_door": "Drzwi wejściowe",
+              "garage": "Garaż",
+              "garage_door": "Brama garażowa",
+              "guest_room": "Pokój gościnny",
+              "hall": "Korytarz",
+              "kitchen": "Kuchnia",
+              "laundry_room": "Pralnia",
+              "living_room": "Salon",
+              "master_bathroom": "Główna łazienka",
+              "master_bedroom": "Główna sypialnia",
+              "office": "Biuro",
+              "upstairs": "Piętro",
+              "utility_room": "Pomieszczenie gospodarcze",
+              "yard": "Ogród",
+              "custom_1": "Niestandardowe 1",
+              "custom_2": "Niestandardowe 2",
+              "custom_3": "Niestandardowe 3",
+              "custom_4": "Niestandardowe 4",
+              "custom_5": "Niestandardowe 5",
+              "not_installed": "Niezainstalowany"
+            }
+          },
+          "zone_type": {
+            "name": "Typ strefy",
+            "state": {
+              "non-alarm": "Brak alarmu",
+              "emergency": "Alarmowy",
+              "flood": "Zalanie",
+              "gas": "Gaz",
+              "delay_1": "Opóźnienie 1",
+              "delay_2": "Opóźnienie 2",
+              "interior_follow": "Wewnętrzny z opóźnieniem",
+              "perimeter": "Obwodowy",
+              "perimeter_follow": "Obwodowy z opóźnieniem",
+              "24_hours_silent": "24 godziny, cicho",
+              "24_hours_audible": "24 godziny, głośno",
+              "fire": "Pożar",
+              "interior": "Wnętrze",
+              "home_delay": "Opóźnienie w trybie domowym",
+              "temperature": "Temperatura",
+              "outdoor": "Na zewnątrz",
+              "undefined": "Niezdefiniowany"
+            }
+          },
+          "zone_missing": {
+            "name": "Brak strefy (radio)",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "zone_oneway": {
+            "name": "Strefa jednokierunkowa (radio)",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "zone_inactive": {
+            "name": "Strefa nieaktywna (radio)",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "zone_trouble": {
+            "name": "Problem ze strefą",
+            "state": {
+              "none": "Nie",
+              "tamper": "Sabotaż",
+              "jamming": "Zagłuszanie radiowe",
+              "comm_failure": "Błąd komunikacji",
+              "line_failure": "Awaria linii",
+              "fuse": "Problem z bezpiecznikiem",
+              "not_active": "Czujnik nieaktywny",
+              "ac_failure": "Awaria zasilania sieciowego"
+            }
+          },
+          "zone_chime": {
+            "name": "Sygnał dźwiękowy strefy",
+            "state": {
+              "chime_off": "Sygnał dźwiękowy wyłączony",
+              "melody_chime": "Melodia dzwonka",
+              "zone_name_chime": "Sygnał dźwiękowy nazwy strefy"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Czas wyłączenia ruchu w strefie"
+          },
+          "zone_temperature": {
+            "name": "Temperatura strefy"
+          },
+          "zone_lux": {
+            "name": "Jasność strefy"
+          },
+          "visonic_device": {
+            "name": "Identyfikator urządzenia strefy"
+          },
+          "battery_level": {
+            "name": "Poziom baterii"
+          },
+          "last_tripped_time": {
+            "name": "Czas wyzwolenia strefy",
+            "state": {
+              "unknown": "Jeszcze niewyzwolony"
+            }
+          },
+          "panel": {
+            "name": "Identyfikator centrali"
+          },
+          "device_tamper": {
+            "name": "Sabotaż urządzenia",
+            "state": {
+              "false": "Dobry",
+              "true": "Ostrzeżenie",
+              "undefined": "Niezdefiniowany"
+            }
+          },
+          "device_tripped": {
+            "name": "Urządzenie wyzwolone",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "device_armed": {
+            "name": "Urządzenie uzbrojone",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "sensor_type": {
+            "name": "Typ czujnika",
+            "state": {
+              "magnet": "Magnes",
+              "motion": "Czujnik ruchu PIR",
+              "camera": "Kamera PIR",
+              "wired": "Przewodowy",
+              "smoke": "Dym",
+              "flood": "Zalanie",
+              "gas": "Gaz",
+              "vibration": "Wibracja",
+              "shock": "Wstrząs",
+              "temperature": "Temperatura",
+              "sound": "Dźwięk",
+              "unknown": "Nieznany"
+            }
+          },
+          "zone_open": {
+            "name": "Strefa otwarta",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "zone_tamper": {
+            "name": "Sabotaż strefy",
+            "state": {
+              "false": "Dobry",
+              "true": "Ostrzeżenie",
+              "undefined": "Niezdefiniowany"
+            }
+          },
+          "lasteventname": {
+            "name": "Nazwa ostatniego zdarzenia"
+          },
+          "lasteventaction": {
+            "name": "Akcja ostatniego zdarzenia"
+          },
+          "lasteventpartition": {
+            "name": "Partycja ostatniego zdarzenia"
+          },
+          "lasteventtime": {
+            "name": "Czas ostatniego zdarzenia"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Brak alarmu",
+              "intruder": "Intruz",
+              "tamper": "Sabotaż",
+              "panic": "Panika",
+              "fire": "Pożar",
+              "emergency": "Alarmowy",
+              "gas": "Gaz",
+              "flood": "Zalanie",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Format kodu",
+            "state": {
+              "text": "Tekst",
+              "number": "Numer"
+            }
+          },
+          "changed_by": {
+            "name": "Zmienione przez"
+          },
+          "code_arm_required": {
+            "name": "Kod uzbrajania",
+            "state": {
+              "true": "Wymagane",
+              "false": "Niewymagane"
+            }
+          },
+          "emulationmode": {
+            "name": "Tryb emulacji",
+            "state": {
+              "unknown": "Nieznany",
+              "cloud": "Serwer chmurowy Visonic",
+              "problem": "Problem",
+              "starting": "Uruchamianie",
+              "standard": "Standardowy",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (mostkowany)",
+              "download": "Pobierz EPROM",
+              "stopped": "Integracja zatrzymana",
+              "minimal_only": "Minimalne połączenie z centralą"
+            }
+          },
+          "state": {
+            "name": "Stan centrali",
+            "state": {
+              "unknown": "Nieznany",
+              "disarmed": "Rozbrojony",
+              "arming_home": "Uzbrajanie w trybie domowym",
+              "arming_away": "Uzbrajanie w trybie poza domem",
+              "entry_delay": "Opóźnienie wejścia",
+              "armed_home": "Uzbrojony, w domu",
+              "armed_away": "Uzbrojony, poza domem",
+              "armed_home_bypass": "Uzbrojony, w domu (pominięte strefy)",
+              "armed_away_bypass": "Uzbrojony, poza domem (pominięte strefy)",
+              "armed_home_instant": "Uzbrojony, w domu (natychmiast)",
+              "armed_away_instant": "Uzbrojony, poza domem (natychmiast)",
+              "entry_delay_instant": "Opóźnienie wejścia (natychmiastowe)",
+              "user_test": "Test użytkownika",
+              "downloading": "Pobieranie EPROM",
+              "installer": "Instalator",
+              "triggered": "Wyzwolony"
+            }
+          },
+          "ready": {
+            "name": "Centrala gotowa",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "tamper": {
+            "name": "Alarm sabotażowy centrali",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "battery_level": {
+            "name": "Poziom baterii"
+          },
+          "memory": {
+            "name": "Alarm centrali zapisany w pamięci",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "bypass": {
+            "name": "Pominięcie centrali",
+            "state": {
+              "false": "Nie",
+              "true": "Tak"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Brak alarmu",
+              "intruder": "Intruz",
+              "tamper": "Sabotaż",
+              "panic": "Panika",
+              "fire": "Pożar",
+              "emergency": "Alarmowy",
+              "gas": "Gaz",
+              "flood": "Zalanie"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Brak problemów",
+              "general": "Ogólny",
+              "communication": "Utrata komunikacji",
+              "battery": "Bateria",
+              "power": "Zasilanie",
+              "jamming": "Zagłuszanie",
+              "telephone": "Awaria linii telefonicznej"
+            }
+          },
+          "lasteventname": {
+            "name": "Nazwa ostatniego zdarzenia"
+          },
+          "lasteventaction": {
+            "name": "Akcja ostatniego zdarzenia"
+          },
+          "lasteventpartition": {
+            "name": "Partycja ostatniego zdarzenia"
+          },
+          "lasteventtime": {
+            "name": "Czas ostatniego zdarzenia"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Rozbrój",
+        "arm_home": "Uzbrój w trybie domowym",
+        "arm_home_instant": "Uzbrój natychmiast w trybie domowym",
+        "arm_home_bypass": "Uzbrój w trybie domowym z pominięciem stref",
+        "arm_away": "Uzbrój w trybie poza domem",
+        "arm_away_instant": "Uzbrój natychmiast w trybie poza domem",
+        "arm_away_bypass": "Uzbrój w trybie poza domem z pominięciem stref",
+        "mute": "Wycisz syrenę",
+        "trigger": "Uruchom syrenę",
+        "fire": "Alarm pożarowy",
+        "emergency": "Alarm awaryjny",
+        "panic": "Alarm napadowy"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Aktywny",
+        "on": "Pomiń"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Wyłączone",
+        "on": "Włączone",
+        "dimmer": "Zmniejsz jasność",
+        "brighten": "Zwiększ jasność"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Intruz",
+        "tamper": "Sabotaż",
+        "fire": "Pożar",
+        "emergency": "Alarmowy",
+        "gas": "Gaz",
+        "flood": "Zalanie",
+        "switch": "Przełącznik",
+        "panic": "Panika"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Syrena wyje",
+        "panel_reset": "Reset systemu centrali",
+        "invalid_pin": "Centrala odrzuciła kod",
+        "panel_operation": "Obsługa centrali",
+        "connection_problem": "Problemy z połączeniem",
+        "bypass_problem": "Problemy z pominięciem czujnika",
+        "image_problem": "Problemy z pobieraniem obrazów",
+        "eventlog_problem": "Problemy z dziennikiem zdarzeń",
+        "command_not_sent": "Nie wysłano polecenia do centrali",
+        "switch_problem": "Problem z przełącznikiem"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "Integracja Visonic dla {myname} nie jest połączona z centralą."
+    },
+    "invalid_arm_state": {
+      "message": "Nieprawidłowe: nie można ustawić stanu uzbrojenia na {option}. Dozwolone stany: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Nie zdefiniowano stanu uzbrojenia. Dozwolone stany: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Zażądano rozbrojenia bez prawidłowego kodu użytkownika: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "Konfiguracja Visonic zawiera nieunikalny numer {ident} {ref}; nie można kontynuować, ponieważ jest nieprawidłowa."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Nieudane pierwsze połączenie Visonic z centralą o numerze {panel_id}."
+    },
+    "panel_authorisation_failure": {
+      "message": "Błąd logowania do chmury dla centrali o numerze {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "Konfiguracja Visonic nie zawiera numeru {ident}; nie można kontynuować, ponieważ jest nieprawidłowa."
+    },
+    "invalid_config_entry": {
+      "message": "Wpis konfiguracji Visonic nie zawiera typu połączenia lub zawiera nieobsługiwany typ."
+    },
+    "panel_coordinator_missing": {
+      "message": "Nie znaleziono koordynatora centrali Visonic dla tego wpisu konfiguracji podczas wyładowywania."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Usługa Visonic {service}: encja jest nieprawidłowa."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Usługa Visonic {service}: encja nie jest przypisana do urządzenia {entity_id}"
+    },
+    "entity_not_in_registry": {
+      "message": "Usługa Visonic {service}: nie znaleziono encji {entity_id} w rejestrze"
+    },
+    "invalid_device_for_entity": {
+      "message": "Usługa Visonic {service}: nieprawidłowe urządzenie dla encji {entity_id}"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Usługa Visonic {service}: urządzenie {entity_id} nie jest połączone z wpisem konfiguracji"
+    },
+    "service_operation_failed": {
+      "message": "Usługa Visonic {service} nie powiodła się: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Usługa Visonic {service}: nie znaleziono wpisu konfiguracji encji {entity_id}"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Uruchomienie",
+        "system": "System",
+        "zone": "Strefa",
+        "fob": "Pilot",
+        "user": "Użytkownik",
+        "pad": "Klawiatura",
+        "siren": "Syrena",
+        "2pad": "2Pad",
+        "switch": "Przełącznik",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Wzmacniacz",
+        "undefined": "Nieznany"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normalny",
+        "001": "Alarm wewnętrzny",
+        "002": "Alarm obwodowy",
+        "003": "Alarm z opóźnieniem",
+        "004": "Alarm 24-godzinny, cichy",
+        "005": "Alarm 24-godzinny, głośny",
+        "006": "Sabotaż",
+        "007": "Sabotaż centrali",
+        "008": "Alarm sabotażowy",
+        "009": "Alarm sabotażowy",
+        "010": "Utrata komunikacji",
+        "011": "Alarm napadowy z pilota",
+        "012": "Alarm napadowy z centrali sterującej",
+        "013": "Przymus",
+        "014": "Potwierdź alarm",
+        "015": "Problem ogólny",
+        "016": "Usunięto problem ogólny",
+        "017": "Przywrócono alarm wewnętrzny",
+        "018": "Przywrócono alarm obwodowy",
+        "019": "Przywrócono opóźnienie",
+        "020": "Przywrócono cichy alarm 24-godzinny",
+        "021": "Przywrócono głośny alarm 24-godzinny",
+        "022": "Przywrócono stan po sabotażu",
+        "023": "Przywrócono stan centrali po sabotażu",
+        "024": "Przywrócono stan po sabotażu",
+        "025": "Przywrócono stan po sabotażu",
+        "026": "Przywrócono komunikację",
+        "027": "Przywrócono stan ogólny",
+        "028": "Anuluj alarm",
+        "029": "Usunięto problem",
+        "030": "Nieużywane",
+        "031": "Niedawne zamknięcie",
+        "032": "Pożar",
+        "033": "Przywrócono alarm pożarowy",
+        "034": "Nieaktywny",
+        "035": "Alarmowy",
+        "036": "Usuń użytkownika",
+        "037": "Rozbrojenie w trybie Latchkey",
+        "038": "Potwierdź alarm awaryjny",
+        "039": "Nadzór (nieaktywny)",
+        "040": "Przywrócono nadzór (aktywny)",
+        "041": "Niski poziom baterii",
+        "042": "Przywrócono poziom baterii",
+        "043": "Awaria zasilania sieciowego",
+        "044": "Przywrócono zasilanie sieciowe",
+        "045": "Niski poziom baterii centrali",
+        "046": "Przywrócono stan baterii centrali",
+        "047": "Zagłuszanie radiowe",
+        "048": "Przywrócono łączność po zagłuszaniu radiowym",
+        "049": "Błąd komunikacji",
+        "050": "Przywrócono komunikację",
+        "051": "Awaria linii telefonicznej",
+        "052": "Przywrócono linię telefoniczną",
+        "053": "Test automatyczny",
+        "054": "Awaria bezpiecznika",
+        "055": "Przywrócono bezpiecznik",
+        "056": "Niski poziom baterii pilota",
+        "057": "Przywrócono stan baterii pilota",
+        "058": "Reset instalatora",
+        "059": "Odłączono baterię",
+        "060": "Niski poziom baterii klawiatury jednokierunkowej",
+        "061": "Bateria klawiatury jednokierunkowej przywrócona",
+        "062": "Klawiatura jednokierunkowa nieaktywna",
+        "063": "Klawiatura jednokierunkowa aktywna",
+        "064": "Potwierdzenie niskiego poziomu baterii",
+        "065": "Wyczyść mnie",
+        "066": "Problem z pożarem",
+        "067": "Niski poziom baterii",
+        "068": "Przywrócono baterię",
+        "069": "Awaria zasilania sieciowego",
+        "070": "Przywrócono zasilanie sieciowe",
+        "071": "Nadzór (nieaktywny)",
+        "072": "Przywrócono nadzór (aktywny)",
+        "073": "Ostrzeżenie o gazie",
+        "074": "Przywrócono ostrzeżenie o gazie",
+        "075": "Problem z gazem",
+        "076": "Usunięto problem z gazem",
+        "077": "Ostrzeżenie o zalaniu",
+        "078": "Przywrócono ostrzeżenie o zalaniu",
+        "079": "Problem X-10",
+        "080": "Usunięto problem X-10",
+        "081": "Uzbrojony, w domu",
+        "082": "Uzbrojony, poza domem",
+        "083": "Szybkie uzbrojenie w domu",
+        "084": "Szybkie uzbrojenie poza domem",
+        "085": "Rozbrojony",
+        "086": "Nie udało się uzbroić automatycznie",
+        "087": "Wejdź do trybu testowego",
+        "088": "Wyjdź z trybu testowego",
+        "089": "Wymuś uzbrojenie",
+        "090": "Automatyczne uzbrajanie",
+        "091": "Uzbrój natychmiast",
+        "092": "Pomiń",
+        "093": "Nie udało się uzbroić",
+        "094": "Otwarte drzwi",
+        "095": "Centrala nawiązała komunikację",
+        "096": "Reset systemu",
+        "097": "Programowanie instalatora",
+        "098": "Nieprawidłowe hasło",
+        "099": "To nie jest zdarzenie systemowe",
+        "100": "To nie jest zdarzenie systemowe",
+        "101": "Ostrzeżenie o ekstremalnym upale",
+        "102": "Przywrócono ostrzeżenie o ekstremalnym upale",
+        "103": "Ostrzeżenie o mrozie",
+        "104": "Przywrócono ostrzeżenie o mrozie",
+        "105": "Ostrzeżenie o niskiej temperaturze dla człowieka",
+        "106": "Przywrócono ostrzeżenie o niskiej temperaturze dla człowieka",
+        "107": "Ostrzeżenie o wysokiej temperaturze dla człowieka",
+        "108": "Przywrócono ostrzeżenie o wysokiej temperaturze dla człowieka",
+        "109": "Problem z czujnikiem temperatury",
+        "110": "Usunięto problem z czujnikiem temperatury",
+        "111": "Maskowanie PIR",
+        "112": "Przywrócono maskowanie PIR",
+        "113": "Niski poziom baterii wzmacniacza",
+        "114": "Przywrócono poziom baterii wzmacniacza",
+        "115": "Wzmacniacz nieaktywny",
+        "116": "Wzmacniacz ponownie aktywny",
+        "117": "Sabotaż wzmacniacza",
+        "118": "Przywrócono stan wzmacniacza po sabotażu",
+        "119": "Koniec testu syreny",
+        "120": "Koniec testu urządzeń",
+        "121": "Problem z komunikacją jednokierunkową",
+        "122": "Usunięto problem z komunikacją jednokierunkową",
+        "123": "Alarm czujnika zewnętrznego",
+        "124": "Przywrócono alarm czujnika zewnętrznego",
+        "125": "Czujnik ochronny wywołał alarm",
+        "126": "Przywrócono stan czujnika ochronnego po alarmie",
+        "127": "Zmiana daty i godziny",
+        "128": "Zamknięcie systemu",
+        "129": "Uruchomienie systemu",
+        "130": "Pominięte przypomnienie",
+        "131": "Nieudany test nadajnika osobistego",
+        "132": "Podstawowa klawiatura nieaktywna",
+        "133": "Podstawowa klawiatura ponownie aktywna",
+        "134": "Sabotaż podstawowej klawiatury",
+        "135": "Przywrócono stan podstawowej klawiatury po sabotażu",
+        "136": "Ciepło",
+        "137": "Przywrócono stan czujnika ciepła",
+        "138": "Problem czujnika temperatury LE",
+        "139": "Alarm tlenku węgla",
+        "140": "Przywrócono alarm tlenku węgla",
+        "141": "Problem z czujnikiem tlenku węgla",
+        "142": "Usunięto problem z czujnikiem tlenku węgla",
+        "143": "Wyjdź z trybu instalatora",
+        "144": "Wejdź do trybu instalatora",
+        "145": "Problem z autotestem",
+        "146": "Przywrócono autotest",
+        "147": "Potwierdź zdarzenie paniki",
+        "148": "nie dotyczy",
+        "149": "Nieudany test okresowy",
+        "150": "Nieudany test pożarowy",
+        "151": "Nieudany test gazowy"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Skonfigurowane centrale",
+      "connection_types": "Typy połączeń",
+      "cloud_api_connection": "Połączenie PowerManage",
+      "panel_reporting": "Centrala raportuje",
+      "direct_panel_connection": "Bezpośrednie połączenie z centralą"
+    }
+  }
+}

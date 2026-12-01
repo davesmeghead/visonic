@@ -1,0 +1,1357 @@
+{
+  "title": "מערכת האבטחה של Visonic",
+  "config": {
+    "abort": {
+      "already_configured": "חיבור האזעקה כבר הוגדר",
+      "device_error": "החיבור חייב להיות Ethernet, טורי או ענן",
+      "emulation_mode_error": "הגדרת מצב הדמיה שגויה",
+      "settings_missing": "חסרות הגדרות חיוניות",
+      "email_invalid": "כתובת הדוא״ל אינה תקינה",
+      "settings_invalid": "יש הגדרות לא תקינות",
+      "unknown": "שגיאה בלתי צפויה או לא ידועה",
+      "reconfigure_successful": "ההגדרה מחדש הצליחה",
+      "reauth_successful": "האימות מחדש הצליח",
+      "already_in_progress": "הגדרת הלוח כבר מתבצעת",
+      "exclusion_list_invalid": "רשימת ההחרגות של החיישנים או המתגים אינה תקינה",
+      "download_code_invalid": "קוד ההורדה אינו תקין",
+      "select_entity_invalid": "ישות בחירת קצב התקשורת אינה תקינה"
+    },
+    "error": {
+      "connection_type_invalid": "חייב להיות Ethernet, טורי או ענן",
+      "emulation_mode_error": "הגדרת מצב הדמיה שגויה",
+      "cannot_connect_timeout": "תם הזמן המוקצב לחיבור. יש לוודא שהמכשיר מחובר לרשת.",
+      "cannot_connect_refused": "החיבור נדחה",
+      "already_in_progress": "הגדרת הלוח כבר מתבצעת",
+      "settings_missing": "חסרות הגדרות חיוניות",
+      "email_invalid": "כתובת הדוא״ל אינה תקינה",
+      "settings_invalid": "יש הגדרות לא תקינות",
+      "exclusion_list_invalid": "רשימת ההחרגות של החיישנים או המתגים אינה תקינה",
+      "download_code_invalid": "קוד ההורדה אינו תקין",
+      "select_entity_invalid": "ישות בחירת קצב התקשורת אינה תקינה"
+    },
+    "step": {
+      "device": {
+        "description": "יש להזין את סוג החיבור ואת מספר הלוח",
+        "title": "חיבור",
+        "data": {
+          "type": "Ethernet, טורי או ענן",
+          "panel_number": "מספר הלוח (אם יש רק לוח אחד, יש להשאיר 0)"
+        }
+      },
+      "device_no_panel": {
+        "description": "הגדר מחדש את סוג החיבור (לא ניתן לשנות את מספר הלוח)",
+        "title": "הגדר חיבור מחדש",
+        "data": {
+          "type": "Ethernet, טורי או ענן"
+        }
+      },
+      "form_ethernet": {
+        "description": "יש להזין את הגדרות Ethernet",
+        "title": "הגדרות Ethernet",
+        "data": {
+          "host": "כתובת מארח",
+          "port": "יציאה",
+          "esphome_entity_select": "ישות קצב תקשורת של ESPHome (PowerMaster בלבד)",
+          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
+          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)",
+          "emulation_mode": "מצב הדמיה"
+        }
+      },
+      "form_serial": {
+        "description": "יש להזין את ההגדרות הטוריות",
+        "title": "הגדרות חיבור טורי",
+        "data": {
+          "path": "נתיב טורי",
+          "baud": "קצב העברת נתונים",
+          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
+          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)",
+          "emulation_mode": "מצב הדמיה"
+        }
+      },
+      "form_cloud": {
+        "description": "יש להזין את הגדרות שרת הענן של Visonic",
+        "title": "הגדרות שרת הענן של Visonic",
+        "data": {
+          "external_url": "כתובת שרת (לדוגמה: visonic.tycomonitor.com)",
+          "email": "כתובת דוא״ל להתחברות",
+          "password": "סיסמת התחברות",
+          "code": "קוד משתמש של הלוח",
+          "panel_serial": "מזהה סידורי של הלוח (6 תווים; יש להשאיר ריק עבור הלוח הראשון)",
+          "scan_interval": "פרק הזמן בין פניות לשרת הענן (שניות)",
+          "enable_keypad_alarm_entity": "צור ישויות נוספות של לוח האזעקה עבור לוחות מקשים",
+          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
+          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "הגדרות Powerlink.",
+        "title": "מערכת האבטחה של Visonic",
+        "data": {
+          "show_eeprom_attributes": "הצג את נתוני EPROM במאפייני האזעקה",
+          "user_code_slot": "קוד משתמש של הלוח לפקודות",
+          "enable_keypad_alarm_entity": "צור ישויות נוספות של לוח האזעקה עבור לוחות מקשים",
+          "download_code": "קוד הורדת EPROM"
+        }
+      },
+      "discovery_confirm": {
+        "description": "להוסיף את לוח האזעקה של Visonic ({name}) ל-Home Assistant?\n\nהוא יתווסף עם הגדרה מלאה.",
+        "title": "מערכת האבטחה של Visonic"
+      },
+      "zeroconf_confirm": {
+        "description": "להוסיף את לוח האזעקה של Visonic ({name}) ל-Home Assistant?\n\nהוא יתווסף עם הגדרת {usage}.",
+        "title": "מערכת האבטחה של Visonic"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "הגדרות לוח האזעקה",
+        "data": {
+          "siren_sounding": "רשימת גורמים להפעלת הסירנה",
+          "panel_state_notifications": "רשימת גורמים להפעלת התראות Home Assistant",
+          "retry_connection_delay": "השהיה (בשניות) בין ניסיונות טעינה מחדש"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "הגדרות אזורים וחיישנים של לוח האזעקה",
+        "data": {
+          "motion_off_delay": "השהיית כיבוי תנועה/מצלמה (שניות)",
+          "magnet_closed_delay": "השהיית סגירת חיישן מגנטי/חוטי (שניות)",
+          "emergency_off_delay": "השהיית כיבוי עשן/אש (שניות)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "הגדרות הפעלה ונטרול של לוח האזעקה",
+        "data": {
+          "arm_without_usercode": "הפעל אזעקה רגילה ללא קוד משתמש (לא נתמך בכל הלוחות)",
+          "arm_without_usercode_alarm_keypad": "הפעל את האזעקה מלוח המקשים ללא קוד משתמש (לא נתמך בכל הלוחות)",
+          "arm_home_enabled": "הפעלת מצב בית מופעלת",
+          "arm_night_enabled": "הפעלת מצב לילה מופעלת",
+          "arm_away_instant": "האפשרות „הפעל מצב מחוץ לבית” מפעילה מיידית את המערכת",
+          "arm_home_instant": "האפשרות „הפעל מצב בית” מפעילה מיידית את המערכת",
+          "allow_remote_arm": "אפשר הפעלת הלוח מתוך Home Assistant",
+          "allow_remote_disarm": "אפשר נטרול הלוח מתוך Home Assistant",
+          "allow_sensor_bypass": "אפשר לעקוף כל חיישן"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "הגדרות קובץ היומן של לוח האזעקה",
+        "data": {
+          "panellog_complete_event": "צור אירוע HA עם סיום הפעולה",
+          "panellog_logentry_event": "צור אירוע HA עבור כל רשומה ביומן",
+          "panellog_csv_add_title_row": "הוסף שורת כותרת לקובץ CSV שנוצר",
+          "panellog_xml_filename": "שם קובץ XML (והנתיב)",
+          "panellog_csv_filename": "שם קובץ CSV (והנתיב)",
+          "panellog_reverse_order": "הפוך את סדר הפלט",
+          "panellog_max_entries": "הצג רק את X הרשומות האחרונות ביומן"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "הגדרות לוח האזעקה",
+        "data": {
+          "siren_sounding": "רשימת גורמים להפעלת הסירנה",
+          "panel_state_notifications": "רשימת גורמים להפעלת התראות Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "אם קיימים חיישני מצלמת PIR, ההגדרות האלה משפיעות על עיבוד התמונות שהתקבלו",
+        "title": "הגדרות תמונה/סרטון של מצלמת החיישן",
+        "data": {
+          "image_media_path": "נתיב מדיה לשמירת סרטונים, שמע ותמונות (נתיב יחסי יתווסף אל /config/media)",
+          "image_single_frame": "אין ליצור סרטוני MP4; יש לשמור את כל התמונות בנפרד"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "חיבור האזעקה כבר הוגדר",
+      "emulation_mode_error": "הגדרת מצב הדמיה שגויה",
+      "device_error": "החיבור חייב להיות Ethernet, טורי או ענן",
+      "reconfigure_successful": "ההגדרה מחדש הצליחה",
+      "reauth_successful": "האימות מחדש הצליח",
+      "unknown": "שגיאה בלתי צפויה או לא ידועה"
+    },
+    "error": {
+      "connection_type_invalid": "חייב להיות Ethernet, טורי או ענן",
+      "settings_missing": "חסרות הגדרות חיוניות",
+      "email_invalid": "כתובת הדוא״ל אינה תקינה",
+      "settings_invalid": "יש הגדרות לא תקינות",
+      "emulation_mode_error": "הגדרת מצב הדמיה שגויה"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "הגדרות לוח האזעקה",
+        "data": {
+          "siren_sounding": "רשימת גורמים להפעלת הסירנה",
+          "panel_state_notifications": "רשימת גורמים להפעלת התראות Home Assistant",
+          "retry_connection_delay": "השהיה (בשניות) בין ניסיונות טעינה מחדש"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "הגדרות אזורים וחיישנים של לוח האזעקה",
+        "data": {
+          "motion_off_delay": "השהיית כיבוי תנועה/מצלמה (שניות)",
+          "magnet_closed_delay": "השהיית סגירת חיישן מגנטי/חוטי (שניות)",
+          "emergency_off_delay": "השהיית כיבוי עשן/אש (שניות)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "הגדרות הפעלה ונטרול של לוח האזעקה",
+        "data": {
+          "arm_without_usercode": "הפעל אזעקה רגילה ללא קוד משתמש (לא נתמך בכל הלוחות)",
+          "arm_without_usercode_alarm_keypad": "הפעל את האזעקה מלוח המקשים ללא קוד משתמש (לא נתמך בכל הלוחות)",
+          "arm_home_enabled": "הפעלת מצב בית מופעלת",
+          "arm_night_enabled": "הפעלת מצב לילה מופעלת",
+          "arm_away_instant": "האפשרות „הפעל מצב מחוץ לבית” מפעילה מיידית את המערכת",
+          "arm_home_instant": "האפשרות „הפעל מצב בית” מפעילה מיידית את המערכת",
+          "allow_remote_arm": "אפשר הפעלת הלוח מתוך Home Assistant",
+          "allow_remote_disarm": "אפשר נטרול הלוח מתוך Home Assistant",
+          "allow_sensor_bypass": "אפשר לעקוף כל חיישן"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "הגדרות קובץ היומן של לוח האזעקה",
+        "data": {
+          "panellog_complete_event": "צור אירוע HA עם סיום הפעולה",
+          "panellog_logentry_event": "צור אירוע HA עבור כל רשומה ביומן",
+          "panellog_csv_add_title_row": "הוסף שורת כותרת לקובץ CSV שנוצר",
+          "panellog_xml_filename": "שם קובץ XML (והנתיב)",
+          "panellog_csv_filename": "שם קובץ CSV (והנתיב)",
+          "panellog_reverse_order": "הפוך את סדר הפלט",
+          "panellog_max_entries": "הצג רק את X הרשומות האחרונות ביומן"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "הגדרות לוח האזעקה",
+        "data": {
+          "siren_sounding": "רשימת גורמים להפעלת הסירנה",
+          "panel_state_notifications": "רשימת גורמים להפעלת התראות Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "אם קיימים חיישני מצלמת PIR, ההגדרות האלה משפיעות על עיבוד התמונות שהתקבלו",
+        "title": "הגדרות תמונה/סרטון של מצלמת החיישן",
+        "data": {
+          "image_media_path": "נתיב מדיה לשמירת סרטונים, שמע ותמונות (נתיב יחסי יתווסף אל /config/media)",
+          "image_single_frame": "אין ליצור סרטוני MP4; יש לשמור את כל התמונות בנפרד"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "הפעל את {entity_name} במצב מחוץ לבית",
+      "arm_home": "הפעל את {entity_name} במצב בית",
+      "arm_night": "הפעל את {entity_name} במצב לילה",
+      "arm_vacation": "הפעל את {entity_name} במצב חופשה",
+      "disarm": "נטרל את {entity_name}",
+      "trigger": "הפעל את {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} הופעל",
+      "is_disarmed": "{entity_name} מנוטרל",
+      "is_armed_home": "{entity_name} מופעל במצב בית",
+      "is_armed_away": "{entity_name} מופעל במצב מחוץ לבית",
+      "is_armed_night": "{entity_name} מופעל במצב לילה",
+      "is_armed_vacation": "{entity_name} מופעל במצב חופשה"
+    },
+    "extra_fields": {
+      "code": "קוד",
+      "for": "עבור"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} הופעל",
+      "disarmed": "{entity_name} מנוטרל",
+      "armed_home": "{entity_name} מופעל במצב בית",
+      "armed_away": "{entity_name} מופעל במצב מחוץ לבית",
+      "armed_night": "{entity_name} מופעל במצב לילה",
+      "armed_vacation": "{entity_name} מופעל במצב חופשה"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "קבל יומן אירועים",
+      "description": "קבל את יומן האירועים של לוח האזעקה.",
+      "fields": {
+        "entity_id": {
+          "name": "לוח Visonic",
+          "description": "שם לוח Visonic."
+        },
+        "code": {
+          "name": "קוד משתמש",
+          "description": "קוד משתמש אופציונלי לאזעקה (בהתאם להגדרות) שיש לשלוח ללוח."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "שלח פקודה",
+      "description": "שלח פקודה ללוח האזעקה.",
+      "fields": {
+        "entity_id": {
+          "name": "לוח Visonic",
+          "description": "שם (מזהה ישות) של לוח Visonic."
+        },
+        "command": {
+          "name": "פקודה ללוח",
+          "description": "הפקודה לשליחה ללוח („הפעל מחוץ לבית”, „הפעל מיידית מחוץ לבית”, „הפעל בבית”, „הפעל מיידית בבית”, „נטרל”, „הפעל”, „השתק”, „חירום”, „מצוקה”, „אש”)."
+        },
+        "code": {
+          "name": "קוד משתמש",
+          "description": "קוד משתמש אופציונלי לאזעקה (בהתאם להגדרות) שיש לשלוח ללוח."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "פקודת מתג",
+      "description": "שלח פקודת מתג למכשיר מתג.",
+      "fields": {
+        "entity_id": {
+          "name": "מתג Visonic",
+          "description": "שם מתג Visonic. יש להקפיד על אותיות גדולות וקטנות; זהו שדה חובה. הקידומת „switch.” היא אופציונלית."
+        },
+        "switch_command": {
+          "name": "פקודת מתג",
+          "description": "פקודת מתג: כיבוי, הפעלה, עמעום, הגברת בהירות."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "חיבור הלוח מחדש",
+      "description": "התחבר מחדש ללוח האזעקה לאחר בעיה קודמת.",
+      "fields": {
+        "entity_id": {
+          "name": "לוח Visonic",
+          "description": "שם לוח Visonic."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "מידע על חיישנים ומתגים בלוח",
+      "description": "קבל את רשימת החיישנים והמתגים, וכן חיישנים פתוחים, עם סוללה חלשה או בעקיפה בלוח האזעקה.",
+      "fields": {
+        "entity_id": {
+          "name": "לוח Visonic",
+          "description": "שם לוח Visonic."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "קבל תמונה/סרטון מהחיישן",
+      "description": "קבל תמונה/סרטון מהחיישן. אפשרות זו פועלת רק אם מדובר בחיישן מצלמת PIR.",
+      "fields": {
+        "entity_id": {
+          "name": "חיישן Visonic",
+          "description": "שם חיישן Visonic."
+        },
+        "duration": {
+          "name": "משך",
+          "description": "משך (אורך הסרטון שצולם) בשניות; יש להגדיר 0 עבור תמונה בודדת."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "עקיפת חיישן",
+      "description": "עקוף חיישן Visonic והפעל אותו מחדש.",
+      "fields": {
+        "entity_id": {
+          "name": "חיישן Visonic",
+          "description": "שם חיישן Visonic שיש לעקוף. יש להקפיד על אותיות גדולות וקטנות; זהו שדה חובה. הקידומת „binary_sensor.” היא אופציונלית."
+        },
+        "bypass": {
+          "name": "פקודת עקיפה",
+          "description": "לעקיפת חיישן או להפעלתו מחדש."
+        },
+        "code": {
+          "name": "קוד משתמש",
+          "description": "קוד משתמש אופציונלי לאזעקה (בהתאם להגדרות) שיש לשלוח ללוח."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "name": {
+            "name": "שם"
+          },
+          "type": {
+            "name": "סוג",
+            "state": {
+              "dimmer": "מתג עמעום",
+              "onoff": "מתג הפעלה/כיבוי"
+            }
+          },
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "location": {
+            "name": "מיקום",
+            "state": {
+              "attic": "עליית גג",
+              "back_door": "כניסה אחורית",
+              "basement": "מרתף",
+              "bathroom": "חדר רחצה",
+              "bedroom": "חדר שינה",
+              "child_room": "חדר ילדים",
+              "conservatory": "חדר שמש",
+              "play_room": "חדר משחקים",
+              "dining_room": "חדר אוכל",
+              "downstairs": "קומת קרקע",
+              "emergency": "חירום",
+              "fire": "אש",
+              "front_door": "דלת כניסה",
+              "garage": "מוסך",
+              "garage_door": "דלת המוסך",
+              "guest_room": "חדר אורחים",
+              "hall": "מסדרון",
+              "kitchen": "מטבח",
+              "laundry_room": "חדר כביסה",
+              "living_room": "סלון",
+              "master_bathroom": "חדר רחצה ראשי",
+              "master_bedroom": "חדר שינה ראשי",
+              "office": "משרד",
+              "upstairs": "קומה עליונה",
+              "utility_room": "חדר שירות",
+              "yard": "חצר",
+              "custom_1": "מותאם אישית 1",
+              "custom_2": "מותאם אישית 2",
+              "custom_3": "מותאם אישית 3",
+              "custom_4": "מותאם אישית 4",
+              "custom_5": "מותאם אישית 5",
+              "not_installed": "לא מותקן"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "מופעל",
+          "bypass": "עקיפה"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "emulationmode": {
+            "name": "מצב הדמיה",
+            "state": {
+              "unknown": "לא ידוע",
+              "cloud": "שרת הענן של Visonic",
+              "problem": "בעיה",
+              "starting": "מתחיל",
+              "standard": "רגיל",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (מגושר)",
+              "download": "הורד EPROM",
+              "stopped": "האינטגרציה נעצרה",
+              "minimal_only": "חיבור מינימלי ללוח"
+            }
+          },
+          "state": {
+            "name": "מצב הלוח",
+            "state": {
+              "unknown": "לא ידוע",
+              "disarmed": "מנוטרל",
+              "arming_home": "מפעיל מצב בית",
+              "arming_away": "מפעיל מצב מחוץ לבית",
+              "entry_delay": "השהיית כניסה",
+              "armed_home": "מופעל במצב בית",
+              "armed_away": "מופעל במצב מחוץ לבית",
+              "armed_home_bypass": "מופעל במצב בית (אזורים בעקיפה)",
+              "armed_away_bypass": "מופעל במצב מחוץ לבית (אזורים בעקיפה)",
+              "armed_home_instant": "מופעל במצב בית (מיידי)",
+              "armed_away_instant": "מופעל במצב מחוץ לבית (מיידי)",
+              "entry_delay_instant": "השהיית כניסה (מיידית)",
+              "user_test": "בדיקת משתמש",
+              "downloading": "מוריד EPROM",
+              "installer": "מתקין",
+              "triggered": "הופעל"
+            }
+          },
+          "ready": {
+            "name": "הלוח מוכן",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "tamper": {
+            "name": "אזעקת חבלה בלוח",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "memory": {
+            "name": "התראת הלוח בזיכרון",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "bypass": {
+            "name": "עקיפת לוח",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "alarm": {
+            "name": "אזעקה",
+            "state": {
+              "none": "אין אזעקה",
+              "intruder": "פורץ",
+              "tamper": "חבלה",
+              "panic": "מצוקה",
+              "fire": "אש",
+              "emergency": "חירום",
+              "gas": "גז",
+              "flood": "הצפה"
+            }
+          },
+          "trouble": {
+            "name": "תקלה",
+            "state": {
+              "none": "אין תקלה",
+              "general": "כללי",
+              "communication": "אובדן תקשורת",
+              "battery": "סוללה",
+              "power": "חשמל",
+              "jamming": "שיבוש תקשורת",
+              "telephone": "כשל בקו הטלפון"
+            }
+          },
+          "lasteventname": {
+            "name": "שם האירוע האחרון"
+          },
+          "lasteventaction": {
+            "name": "פעולת האירוע האחרון"
+          },
+          "lasteventpartition": {
+            "name": "המחיצה של האירוע האחרון"
+          },
+          "lasteventtime": {
+            "name": "שעת האירוע האחרון"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "חיבור",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "מספר הניתוקים"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "מספר ניסיונות החיבור מחדש שנכשלו ברציפות"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "הסיבה לכישלון האחרון בחיבור מחדש"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "trouble": {
+            "name": "תקלה",
+            "state": {
+              "none": "אין תקלה",
+              "general": "כללי",
+              "communication": "אובדן תקשורת",
+              "battery": "סוללה",
+              "power": "חשמל",
+              "jamming": "שיבוש תקשורת",
+              "telephone": "כשל בקו הטלפון"
+            }
+          },
+          "lasteventname": {
+            "name": "שם האירוע האחרון"
+          },
+          "lasteventaction": {
+            "name": "פעולת האירוע האחרון"
+          },
+          "lasteventpartition": {
+            "name": "המחיצה של האירוע האחרון"
+          },
+          "lasteventtime": {
+            "name": "שעת האירוע האחרון"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "מזהה לוח"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "zone_trouble": {
+            "name": "בעיה באזור",
+            "state": {
+              "none": "לא",
+              "tamper": "חבלה",
+              "jamming": "שיבוש תדר רדיו",
+              "comm_failure": "כשל בתקשורת",
+              "line_failure": "כשל בקו",
+              "fuse": "בעיה בנתיך",
+              "not_active": "החיישן לא פעיל",
+              "ac_failure": "כשל באספקת החשמל הראשית"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "שם המכשיר"
+          },
+          "zone_name_panel": {
+            "name": "שם האזור (לוח)"
+          },
+          "zone_name": {
+            "name": "שם האזור",
+            "state": {
+              "attic": "עליית גג",
+              "back_door": "כניסה אחורית",
+              "basement": "מרתף",
+              "bathroom": "חדר רחצה",
+              "bedroom": "חדר שינה",
+              "child_room": "חדר ילדים",
+              "conservatory": "חדר שמש",
+              "play_room": "חדר משחקים",
+              "dining_room": "חדר אוכל",
+              "downstairs": "קומת קרקע",
+              "emergency": "חירום",
+              "fire": "אש",
+              "front_door": "דלת כניסה",
+              "garage": "מוסך",
+              "garage_door": "דלת המוסך",
+              "guest_room": "חדר אורחים",
+              "hall": "מסדרון",
+              "kitchen": "מטבח",
+              "laundry_room": "חדר כביסה",
+              "living_room": "סלון",
+              "master_bathroom": "חדר רחצה ראשי",
+              "master_bedroom": "חדר שינה ראשי",
+              "office": "משרד",
+              "upstairs": "קומה עליונה",
+              "utility_room": "חדר שירות",
+              "yard": "חצר",
+              "custom_1": "מותאם אישית 1",
+              "custom_2": "מותאם אישית 2",
+              "custom_3": "מותאם אישית 3",
+              "custom_4": "מותאם אישית 4",
+              "custom_5": "מותאם אישית 5",
+              "not_installed": "לא מותקן"
+            }
+          },
+          "zone_type": {
+            "name": "סוג האזור",
+            "state": {
+              "non-alarm": "לא אזעקה",
+              "emergency": "חירום",
+              "flood": "הצפה",
+              "gas": "גז",
+              "delay_1": "השהיה 1",
+              "delay_2": "השהיה 2",
+              "interior_follow": "פנים עם השהיה",
+              "perimeter": "היקפי",
+              "perimeter_follow": "היקפי עם השהיה",
+              "24_hours_silent": "24 שעות, שקט",
+              "24_hours_audible": "24 שעות, קולי",
+              "fire": "אש",
+              "interior": "פנים",
+              "home_delay": "השהיה במצב בית",
+              "temperature": "טמפרטורה",
+              "outdoor": "חוץ",
+              "undefined": "לא מוגדר"
+            }
+          },
+          "zone_missing": {
+            "name": "האזור חסר (אלחוטי)",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "zone_oneway": {
+            "name": "אזור חד-כיווני (אלחוטי)",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "zone_inactive": {
+            "name": "האזור לא פעיל (אלחוטי)",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "zone_trouble": {
+            "name": "בעיה באזור",
+            "state": {
+              "none": "לא",
+              "tamper": "חבלה",
+              "jamming": "שיבוש תדר רדיו",
+              "comm_failure": "כשל בתקשורת",
+              "line_failure": "כשל בקו",
+              "fuse": "בעיה בנתיך",
+              "not_active": "החיישן לא פעיל",
+              "ac_failure": "כשל באספקת החשמל הראשית"
+            }
+          },
+          "zone_chime": {
+            "name": "צליל האזור",
+            "state": {
+              "chime_off": "צליל ההתראה כבוי",
+              "melody_chime": "צליל מנגינה",
+              "zone_name_chime": "צליל שם האזור"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "משך כיבוי התנועה באזור"
+          },
+          "zone_temperature": {
+            "name": "טמפרטורת האזור"
+          },
+          "zone_lux": {
+            "name": "בהירות האזור"
+          },
+          "visonic_device": {
+            "name": "מזהה מכשיר האזור"
+          },
+          "battery_level": {
+            "name": "רמת הסוללה"
+          },
+          "last_tripped_time": {
+            "name": "שעת הפעלת האזור",
+            "state": {
+              "unknown": "טרם הופעל"
+            }
+          },
+          "panel": {
+            "name": "מזהה לוח"
+          },
+          "device_tamper": {
+            "name": "ניסיון חבלה במכשיר",
+            "state": {
+              "false": "תקין",
+              "true": "התראה",
+              "undefined": "לא מוגדר"
+            }
+          },
+          "device_tripped": {
+            "name": "המכשיר הופעל",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "device_armed": {
+            "name": "המכשיר מופעל",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "sensor_type": {
+            "name": "סוג חיישן",
+            "state": {
+              "magnet": "מגנט",
+              "motion": "חיישן תנועה PIR",
+              "camera": "מצלמת PIR",
+              "wired": "חוטי",
+              "smoke": "עשן",
+              "flood": "הצפה",
+              "gas": "גז",
+              "vibration": "רטט",
+              "shock": "הלם",
+              "temperature": "טמפרטורה",
+              "sound": "צליל",
+              "unknown": "לא ידוע"
+            }
+          },
+          "zone_open": {
+            "name": "האזור פתוח",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "zone_tamper": {
+            "name": "ניסיון חבלה באזור",
+            "state": {
+              "false": "תקין",
+              "true": "התראה",
+              "undefined": "לא מוגדר"
+            }
+          },
+          "lasteventname": {
+            "name": "שם האירוע האחרון"
+          },
+          "lasteventaction": {
+            "name": "פעולת האירוע האחרון"
+          },
+          "lasteventpartition": {
+            "name": "המחיצה של האירוע האחרון"
+          },
+          "lasteventtime": {
+            "name": "שעת האירוע האחרון"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "אזעקה",
+            "state": {
+              "none": "אין אזעקה",
+              "intruder": "פורץ",
+              "tamper": "חבלה",
+              "panic": "מצוקה",
+              "fire": "אש",
+              "emergency": "חירום",
+              "gas": "גז",
+              "flood": "הצפה",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "מבנה הקוד",
+            "state": {
+              "text": "טקסט",
+              "number": "מספר"
+            }
+          },
+          "changed_by": {
+            "name": "שונה על ידי"
+          },
+          "code_arm_required": {
+            "name": "קוד להפעלה",
+            "state": {
+              "true": "נדרש",
+              "false": "לא נדרש"
+            }
+          },
+          "emulationmode": {
+            "name": "מצב הדמיה",
+            "state": {
+              "unknown": "לא ידוע",
+              "cloud": "שרת הענן של Visonic",
+              "problem": "בעיה",
+              "starting": "מתחיל",
+              "standard": "רגיל",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (מגושר)",
+              "download": "הורד EPROM",
+              "stopped": "האינטגרציה נעצרה",
+              "minimal_only": "חיבור מינימלי ללוח"
+            }
+          },
+          "state": {
+            "name": "מצב הלוח",
+            "state": {
+              "unknown": "לא ידוע",
+              "disarmed": "מנוטרל",
+              "arming_home": "מפעיל מצב בית",
+              "arming_away": "מפעיל מצב מחוץ לבית",
+              "entry_delay": "השהיית כניסה",
+              "armed_home": "מופעל במצב בית",
+              "armed_away": "מופעל במצב מחוץ לבית",
+              "armed_home_bypass": "מופעל במצב בית (אזורים בעקיפה)",
+              "armed_away_bypass": "מופעל במצב מחוץ לבית (אזורים בעקיפה)",
+              "armed_home_instant": "מופעל במצב בית (מיידי)",
+              "armed_away_instant": "מופעל במצב מחוץ לבית (מיידי)",
+              "entry_delay_instant": "השהיית כניסה (מיידית)",
+              "user_test": "בדיקת משתמש",
+              "downloading": "מוריד EPROM",
+              "installer": "מתקין",
+              "triggered": "הופעל"
+            }
+          },
+          "ready": {
+            "name": "הלוח מוכן",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "tamper": {
+            "name": "אזעקת חבלה בלוח",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "battery_level": {
+            "name": "רמת הסוללה"
+          },
+          "memory": {
+            "name": "התראת הלוח בזיכרון",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "bypass": {
+            "name": "עקיפת לוח",
+            "state": {
+              "false": "לא",
+              "true": "כן"
+            }
+          },
+          "alarm": {
+            "name": "אזעקה",
+            "state": {
+              "none": "אין אזעקה",
+              "intruder": "פורץ",
+              "tamper": "חבלה",
+              "panic": "מצוקה",
+              "fire": "אש",
+              "emergency": "חירום",
+              "gas": "גז",
+              "flood": "הצפה"
+            }
+          },
+          "trouble": {
+            "name": "תקלה",
+            "state": {
+              "none": "אין תקלה",
+              "general": "כללי",
+              "communication": "אובדן תקשורת",
+              "battery": "סוללה",
+              "power": "חשמל",
+              "jamming": "שיבוש תקשורת",
+              "telephone": "כשל בקו הטלפון"
+            }
+          },
+          "lasteventname": {
+            "name": "שם האירוע האחרון"
+          },
+          "lasteventaction": {
+            "name": "פעולת האירוע האחרון"
+          },
+          "lasteventpartition": {
+            "name": "המחיצה של האירוע האחרון"
+          },
+          "lasteventtime": {
+            "name": "שעת האירוע האחרון"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "נטרל",
+        "arm_home": "הפעל מצב בית",
+        "arm_home_instant": "הפעל מיידית מצב בית",
+        "arm_home_bypass": "הפעל מצב בית עם עקיפת אזורים",
+        "arm_away": "הפעל מצב מחוץ לבית",
+        "arm_away_instant": "הפעל מיידית מצב מחוץ לבית",
+        "arm_away_bypass": "הפעל מצב מחוץ לבית עם עקיפת אזורים",
+        "mute": "השתק סירנה",
+        "trigger": "הפעל סירנה",
+        "fire": "אזעקת אש",
+        "emergency": "אזעקת חירום",
+        "panic": "אזעקת מצוקה"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "פעיל",
+        "on": "עקיפה"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "כבוי",
+        "on": "פועל",
+        "dimmer": "הפחת בהירות",
+        "brighten": "הגבר בהירות"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "פורץ",
+        "tamper": "חבלה",
+        "fire": "אש",
+        "emergency": "חירום",
+        "gas": "גז",
+        "flood": "הצפה",
+        "switch": "מתג",
+        "panic": "מצוקה"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "הסירנה פועלת",
+        "panel_reset": "איפוס מערכת הלוח",
+        "invalid_pin": "הלוח דחה את הקוד",
+        "panel_operation": "הפעלת הלוח",
+        "connection_problem": "בעיות חיבור",
+        "bypass_problem": "בעיות בעקיפת חיישן",
+        "image_problem": "בעיות בקבלת תמונות",
+        "eventlog_problem": "בעיות ביומן האירועים",
+        "command_not_sent": "הפקודה לא נשלחה ללוח",
+        "switch_problem": "בעיה במתג"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "האינטגרציה של Visonic עבור {myname} אינה מחוברת ללוח."
+    },
+    "invalid_arm_state": {
+      "message": "לא תקין: לא ניתן להגדיר את מצב ההפעלה ל-{option}. המצבים המותרים: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "מצב ההפעלה לא הוגדר. המצבים המותרים: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "התבקש נטרול ללא קוד משתמש תקף: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "בהגדרות Visonic מופיע מספר {ident} {ref} שאינו ייחודי; אי אפשר להמשיך כי ההגדרות אינן תקינות."
+    },
+    "panel_initial_connection_failure": {
+      "message": "החיבור הראשוני של Visonic ללוח מספר {panel_id} נכשל."
+    },
+    "panel_authorisation_failure": {
+      "message": "האימות בענן נכשל עבור לוח מספר {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "הגדרות Visonic אינן כוללות מספר {ident}; אי אפשר להמשיך כי הן אינן תקינות."
+    },
+    "invalid_config_entry": {
+      "message": "חסר סוג חיבור ברשומת ההגדרות של Visonic או שסוג החיבור אינו נתמך."
+    },
+    "panel_coordinator_missing": {
+      "message": "לא נמצא מתאם לוח Visonic של רשומת ההגדרות הזו בעת הסרתה."
+    },
+    "no_entity_specified_in_service": {
+      "message": "שירות Visonic {service}: הישות אינה תקינה."
+    },
+    "entity_not_attached_to_device": {
+      "message": "שירות Visonic {service}: הישות אינה משויכת למכשיר {entity_id}"
+    },
+    "entity_not_in_registry": {
+      "message": "שירות Visonic {service}: הישות {entity_id} לא נמצאה במרשם"
+    },
+    "invalid_device_for_entity": {
+      "message": "שירות Visonic {service}: המכשיר של הישות {entity_id} אינו תקין"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "שירות Visonic {service}: המכשיר {entity_id} אינו מקושר לרשומת הגדרות"
+    },
+    "service_operation_failed": {
+      "message": "שירות Visonic {service} נכשל: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "שירות Visonic {service}: לא נמצאה רשומת הגדרות עבור הישות {entity_id}"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "הפעלה",
+        "system": "מערכת",
+        "zone": "אזור",
+        "fob": "שלט",
+        "user": "משתמש",
+        "pad": "לוח מקשים",
+        "siren": "סירנה",
+        "2pad": "2Pad",
+        "switch": "מתג",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "ממסר",
+        "undefined": "לא ידוע"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "רגיל",
+        "001": "אזעקה פנימית",
+        "002": "אזעקה היקפית",
+        "003": "אזעקה מושהית",
+        "004": "אזעקה שקטה ל-24 שעות",
+        "005": "אזעקה קולית ל-24 שעות",
+        "006": "חבלה",
+        "007": "ניסיון חבלה בלוח הבקרה",
+        "008": "אזעקת חבלה",
+        "009": "אזעקת חבלה",
+        "010": "אובדן תקשורת",
+        "011": "מצוקה מהשלט",
+        "012": "מצוקה מלוח הבקרה",
+        "013": "מצוקה",
+        "014": "אשר אזעקה",
+        "015": "תקלה כללית",
+        "016": "התקלה הכללית תוקנה",
+        "017": "האזעקה הפנימית חזרה לתקינה",
+        "018": "האזעקה ההיקפית חזרה לתקינה",
+        "019": "ההשהיה חזרה לתקינה",
+        "020": "האזעקה השקטה ל-24 שעות חזרה לתקינה",
+        "021": "האזעקה הקולית ל-24 שעות חזרה לתקינה",
+        "022": "מצב החבלה חזר לתקין",
+        "023": "מצב החבלה בלוח הבקרה חזר לתקין",
+        "024": "מצב החבלה חזר לתקין",
+        "025": "מצב החבלה חזר לתקין",
+        "026": "התקשורת חזרה לתקינה",
+        "027": "המצב הכללי חזר לתקין",
+        "028": "בטל אזעקה",
+        "029": "התקלה תוקנה",
+        "030": "לא בשימוש",
+        "031": "סגירה אחרונה",
+        "032": "אש",
+        "033": "אזעקת האש חזרה לתקינה",
+        "034": "לא פעיל",
+        "035": "חירום",
+        "036": "הסר משתמש",
+        "037": "נטרול במצב Latchkey",
+        "038": "אשר אזעקת חירום",
+        "039": "פיקוח (לא פעיל)",
+        "040": "הפיקוח חזר לפעילות",
+        "041": "סוללה חלשה",
+        "042": "הסוללה חזרה לתקינה",
+        "043": "כשל באספקת החשמל",
+        "044": "אספקת החשמל חזרה לתקינה",
+        "045": "סוללת לוח הבקרה חלשה",
+        "046": "סוללת לוח הבקרה חזרה לתקינה",
+        "047": "שיבוש תדר רדיו",
+        "048": "שיבוש תדר הרדיו הסתיים",
+        "049": "כשל בתקשורת",
+        "050": "התקשורת חזרה לתקינה",
+        "051": "כשל בקו הטלפון",
+        "052": "קו הטלפון חזר לתקין",
+        "053": "בדיקה אוטומטית",
+        "054": "נתיך תקול",
+        "055": "הנתיך חזר לתקין",
+        "056": "סוללת השלט חלשה",
+        "057": "סוללת השלט חזרה לתקינה",
+        "058": "איפוס טכנאי",
+        "059": "הסוללה נותקה",
+        "060": "סוללת לוח המקשים החד-כיווני חלשה",
+        "061": "סוללת לוח המקשים החד-כיווני חזרה לתקינה",
+        "062": "לוח מקשים חד-כיווני לא פעיל",
+        "063": "לוח המקשים החד-כיווני פעיל",
+        "064": "אישור סוללה חלשה",
+        "065": "נדרש ניקוי",
+        "066": "תקלה במערכת האש",
+        "067": "סוללה חלשה",
+        "068": "הסוללה חזרה לתקינה",
+        "069": "כשל באספקת החשמל",
+        "070": "אספקת החשמל חזרה לתקינה",
+        "071": "פיקוח (לא פעיל)",
+        "072": "הפיקוח חזר לפעילות",
+        "073": "התראת גז",
+        "074": "התראת הגז חזרה לתקינה",
+        "075": "תקלה בגז",
+        "076": "תקלה בגז תוקנה",
+        "077": "התראת הצפה",
+        "078": "התראת ההצפה חזרה לתקינה",
+        "079": "תקלה ב-X-10",
+        "080": "התקלה ב-X-10 תוקנה",
+        "081": "מופעל במצב בית",
+        "082": "מופעל במצב מחוץ לבית",
+        "083": "הפעלה מהירה בבית",
+        "084": "הפעלה מהירה מחוץ לבית",
+        "085": "מנוטרל",
+        "086": "ההפעלה האוטומטית נכשלה",
+        "087": "היכנס למצב בדיקה",
+        "088": "צא ממצב בדיקה",
+        "089": "הפעל בכפייה",
+        "090": "הפעלה אוטומטית",
+        "091": "הפעלה מיידית",
+        "092": "עקיפה",
+        "093": "ההפעלה נכשלה",
+        "094": "הדלת פתוחה",
+        "095": "לוח הבקרה יצר תקשורת",
+        "096": "איפוס מערכת",
+        "097": "תכנות מתקין",
+        "098": "סיסמה שגויה",
+        "099": "אינו אירוע מערכת",
+        "100": "אינו אירוע מערכת",
+        "101": "התראת חום קיצוני",
+        "102": "התראת החום הקיצוני חזרה לתקינה",
+        "103": "התראת קיפאון",
+        "104": "התראת הקיפאון חזרה לתקינה",
+        "105": "התראת קור לאדם",
+        "106": "התראת הקור לאדם חזרה לתקינה",
+        "107": "התראת חום לאדם",
+        "108": "התראת החום לאדם חזרה לתקינה",
+        "109": "תקלה בחיישן הטמפרטורה",
+        "110": "תקלה בחיישן הטמפרטורה תוקנה",
+        "111": "הסתרת PIR",
+        "112": "הסתרת PIR הוסרה",
+        "113": "סוללת הממסר חלשה",
+        "114": "סוללת הממסר חזרה לתקינה",
+        "115": "הממסר לא פעיל",
+        "116": "הממסר חזר לפעילות",
+        "117": "ניסיון חבלה בממסר",
+        "118": "מצב החבלה בממסר חזר לתקין",
+        "119": "בדיקת הסירנה הסתיימה",
+        "120": "בדיקת המכשירים הסתיימה",
+        "121": "תקלה בתקשורת חד-כיוונית",
+        "122": "תקלה בתקשורת חד-כיוונית תוקנה",
+        "123": "אזעקת חיישן חיצוני",
+        "124": "אזעקת החיישן החיצוני חזרה לתקינה",
+        "125": "חיישן השמירה הפעיל אזעקה",
+        "126": "אזעקת חיישן השמירה חזרה לתקינה",
+        "127": "שינוי תאריך ושעה",
+        "128": "המערכת כובתה",
+        "129": "המערכת הופעלה",
+        "130": "תזכורת שהוחמצה",
+        "131": "בדיקת המשדר האישי נכשלה",
+        "132": "לוח מקשים בסיסי לא פעיל",
+        "133": "לוח המקשים הבסיסי חזר לפעילות",
+        "134": "ניסיון חבלה בלוח המקשים הבסיסי",
+        "135": "מצב החבלה בלוח המקשים הבסיסי חזר לתקין",
+        "136": "חום",
+        "137": "החום חזר לתקין",
+        "138": "תקלה בחיישן חום LE",
+        "139": "אזעקת פחמן חד-חמצני",
+        "140": "אזעקת הפחמן החד-חמצני חזרה לתקינה",
+        "141": "תקלה בחיישן פחמן חד-חמצני",
+        "142": "תקלה בחיישן הפחמן החד-חמצני תוקנה",
+        "143": "צא ממצב מתקין",
+        "144": "היכנס למצב מתקין",
+        "145": "תקלה בבדיקה העצמית",
+        "146": "הבדיקה העצמית חזרה לתקינה",
+        "147": "אשר אירוע מצוקה",
+        "148": "לא זמין",
+        "149": "בדיקת עמידות נכשלה",
+        "150": "בדיקת האש נכשלה",
+        "151": "בדיקת הגז נכשלה"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "לוחות שהוגדרו",
+      "connection_types": "סוגי חיבור",
+      "cloud_api_connection": "חיבור PowerManage",
+      "panel_reporting": "הלוח מדווח",
+      "direct_panel_connection": "חיבור ישיר ללוח"
+    }
+  }
+}

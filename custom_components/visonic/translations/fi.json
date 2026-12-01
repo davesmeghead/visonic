@@ -1,0 +1,1357 @@
+{
+  "title": "Visonic-turvajärjestelmä",
+  "config": {
+    "abort": {
+      "already_configured": "Hälytysyhteys on jo määritetty",
+      "device_error": "Yhteyden on oltava Ethernet-, sarja- tai pilviyhteys",
+      "emulation_mode_error": "Virheellinen emulointitilan asetus",
+      "settings_missing": "Pakollisia asetuksia puuttuu",
+      "email_invalid": "Sähköpostiosoite on virheellinen",
+      "settings_invalid": "Asetuksissa on virheitä",
+      "unknown": "Odottamaton tai tuntematon virhe",
+      "reconfigure_successful": "Uudelleenmääritys onnistui",
+      "reauth_successful": "Uudelleentunnistautuminen onnistui",
+      "already_in_progress": "Keskuksen määritys on jo käynnissä",
+      "exclusion_list_invalid": "Antureiden tai kytkinten poissulkuluettelo on virheellinen",
+      "download_code_invalid": "Latauskoodi on virheellinen",
+      "select_entity_invalid": "Siirtonopeuden valintaentiteetti on virheellinen"
+    },
+    "error": {
+      "connection_type_invalid": "Arvon on oltava Ethernet, sarja tai pilvi",
+      "emulation_mode_error": "Virheellinen emulointitilan asetus",
+      "cannot_connect_timeout": "Yhteyden aikakatkaisu. Varmista, että laite on verkossa.",
+      "cannot_connect_refused": "Yhteys evättiin",
+      "already_in_progress": "Keskuksen määritys on jo käynnissä",
+      "settings_missing": "Pakollisia asetuksia puuttuu",
+      "email_invalid": "Sähköpostiosoite on virheellinen",
+      "settings_invalid": "Asetuksissa on virheitä",
+      "exclusion_list_invalid": "Antureiden tai kytkinten poissulkuluettelo on virheellinen",
+      "download_code_invalid": "Latauskoodi on virheellinen",
+      "select_entity_invalid": "Siirtonopeuden valintaentiteetti on virheellinen"
+    },
+    "step": {
+      "device": {
+        "description": "Anna yhteystyyppi ja keskuksen numero",
+        "title": "Yhteys",
+        "data": {
+          "type": "Ethernet, sarja tai pilvi",
+          "panel_number": "Keskuksen numero (jos keskuksia on vain yksi, jätä arvoksi 0)"
+        }
+      },
+      "device_no_panel": {
+        "description": "Määritä yhteystyyppi uudelleen (keskuksen numeroa ei voi muuttaa)",
+        "title": "Määritä yhteys uudelleen",
+        "data": {
+          "type": "Ethernet, sarja tai pilvi"
+        }
+      },
+      "form_ethernet": {
+        "description": "Anna Ethernet-asetukset",
+        "title": "Ethernet-määritys",
+        "data": {
+          "host": "Isäntäosoite",
+          "port": "Portti",
+          "esphome_entity_select": "ESPHome-siirtonopeusentiteetti (vain PowerMaster)",
+          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
+          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)",
+          "emulation_mode": "Emulointitila"
+        }
+      },
+      "form_serial": {
+        "description": "Anna sarjayhteyden asetukset",
+        "title": "Sarjayhteyden määritys",
+        "data": {
+          "path": "Sarjaportin polku",
+          "baud": "Siirtonopeus",
+          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
+          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)",
+          "emulation_mode": "Emulointitila"
+        }
+      },
+      "form_cloud": {
+        "description": "Anna Visonic-pilvipalvelimen asetukset",
+        "title": "Visonic-pilvipalvelimen määritys",
+        "data": {
+          "external_url": "Palvelimen URL-osoite (esim. visonic.tycomonitor.com)",
+          "email": "Kirjautumisen sähköposti",
+          "password": "Kirjautumisen salasana",
+          "code": "Keskuksen käyttäjäkoodi",
+          "panel_serial": "Keskuksen sarjatunnus (6 merkkiä, jätä tyhjäksi ensimmäiselle keskukselle)",
+          "scan_interval": "Pilvipalvelimen kyselyväli sekunteina",
+          "enable_keypad_alarm_entity": "Luo lisäentiteetit hälytyskeskuksen näppäimistöille",
+          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
+          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Powerlink-asetukset.",
+        "title": "Visonic-turvajärjestelmä",
+        "data": {
+          "show_eeprom_attributes": "Näytä EPROM-tiedot hälytyksen määritteissä",
+          "user_code_slot": "Keskuksen käyttäjäkoodi komentoja varten",
+          "enable_keypad_alarm_entity": "Luo lisäentiteetit hälytyskeskuksen näppäimistöille",
+          "download_code": "EPROM-latauskoodi"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Haluatko lisätä Visonic-hälytyskeskuksen ({name}) Home Assistantiin?\n\nSe lisätään täydellä kokoonpanolla.",
+        "title": "Visonic-turvajärjestelmä"
+      },
+      "zeroconf_confirm": {
+        "description": "Haluatko lisätä Visonic-hälytyskeskuksen ({name}) Home Assistantiin?\n\nSe lisätään kokoonpanolla {usage}.",
+        "title": "Visonic-turvajärjestelmä"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Hälytyskeskuksen asetukset",
+        "data": {
+          "siren_sounding": "Sireenin käynnistimien luettelo",
+          "panel_state_notifications": "Home Assistant -ilmoitusten käynnistimien luettelo",
+          "retry_connection_delay": "Viive (sekuntia) uudelleenlatausyritysten välillä"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Hälytyskeskuksen alueiden ja antureiden asetukset",
+        "data": {
+          "motion_off_delay": "Liikkeen/kameran sammutusviive (sekuntia)",
+          "magnet_closed_delay": "Magneetti-/johdinyhteyden sulkeutumisviive (sekuntia)",
+          "emergency_off_delay": "Savun/tulipalon poiskytkentäviive (sekuntia)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Hälytyskeskuksen päälle- ja poiskytkennän asetukset",
+        "data": {
+          "arm_without_usercode": "Kytke normaali hälytys päälle ilman käyttäjäkoodia (kaikki keskukset eivät tue)",
+          "arm_without_usercode_alarm_keypad": "Kytke hälytys päälle näppäimistöstä ilman käyttäjäkoodia (kaikki keskukset eivät tue)",
+          "arm_home_enabled": "Kotitilan päällekytkentä käytössä",
+          "arm_night_enabled": "Yötilan päällekytkentä käytössä",
+          "arm_away_instant": "”Kytke poissaolotila päälle” kytkee hälytyksen heti",
+          "arm_home_instant": "”Kytke kotitila päälle” kytkee hälytyksen heti",
+          "allow_remote_arm": "Salli keskuksen kytkeminen päälle Home Assistantista",
+          "allow_remote_disarm": "Salli keskuksen kytkeminen pois päältä Home Assistantista",
+          "allow_sensor_bypass": "Salli jokaisen anturin ohitus"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Hälytyskeskuksen lokitiedoston asetukset",
+        "data": {
+          "panellog_complete_event": "Luo HA-tapahtuma valmistumisen yhteydessä",
+          "panellog_logentry_event": "Luo HA-tapahtuma jokaisesta lokimerkinnästä",
+          "panellog_csv_add_title_row": "Lisää otsikkorivi luotuun CSV-tiedostoon",
+          "panellog_xml_filename": "XML-tiedoston nimi (ja polku)",
+          "panellog_csv_filename": "CSV-tiedoston nimi (ja polku)",
+          "panellog_reverse_order": "Käännä tulostusjärjestys",
+          "panellog_max_entries": "Näytä vain X uusinta lokimerkintää"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Hälytyskeskuksen asetukset",
+        "data": {
+          "siren_sounding": "Sireenin käynnistimien luettelo",
+          "panel_state_notifications": "Home Assistant -ilmoitusten käynnistimien luettelo"
+        }
+      },
+      "parameters15": {
+        "description": "Jos PIR-kameratunnistimia on käytettävissä, nämä asetukset vaikuttavat haettujen kuvien käsittelyyn",
+        "title": "Anturikameran video-/kuva-asetukset",
+        "data": {
+          "image_media_path": "Mediapolku videoiden, äänen ja kuvien tallentamiseen (suhteellinen polku sijoitetaan hakemistoon /config/media)",
+          "image_single_frame": "Älä luo MP4-videoita, vaan säilytä kaikki kuvat erillisinä"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Hälytysyhteys on jo määritetty",
+      "emulation_mode_error": "Virheellinen emulointitilan asetus",
+      "device_error": "Yhteyden on oltava Ethernet-, sarja- tai pilviyhteys",
+      "reconfigure_successful": "Uudelleenmääritys onnistui",
+      "reauth_successful": "Uudelleentunnistautuminen onnistui",
+      "unknown": "Odottamaton tai tuntematon virhe"
+    },
+    "error": {
+      "connection_type_invalid": "Arvon on oltava Ethernet, sarja tai pilvi",
+      "settings_missing": "Pakollisia asetuksia puuttuu",
+      "email_invalid": "Sähköpostiosoite on virheellinen",
+      "settings_invalid": "Asetuksissa on virheitä",
+      "emulation_mode_error": "Virheellinen emulointitilan asetus"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Hälytyskeskuksen asetukset",
+        "data": {
+          "siren_sounding": "Sireenin käynnistimien luettelo",
+          "panel_state_notifications": "Home Assistant -ilmoitusten käynnistimien luettelo",
+          "retry_connection_delay": "Viive (sekuntia) uudelleenlatausyritysten välillä"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Hälytyskeskuksen alueiden ja antureiden asetukset",
+        "data": {
+          "motion_off_delay": "Liikkeen/kameran sammutusviive (sekuntia)",
+          "magnet_closed_delay": "Magneetti-/johdinyhteyden sulkeutumisviive (sekuntia)",
+          "emergency_off_delay": "Savun/tulipalon poiskytkentäviive (sekuntia)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Hälytyskeskuksen päälle- ja poiskytkennän asetukset",
+        "data": {
+          "arm_without_usercode": "Kytke normaali hälytys päälle ilman käyttäjäkoodia (kaikki keskukset eivät tue)",
+          "arm_without_usercode_alarm_keypad": "Kytke hälytys päälle näppäimistöstä ilman käyttäjäkoodia (kaikki keskukset eivät tue)",
+          "arm_home_enabled": "Kotitilan päällekytkentä käytössä",
+          "arm_night_enabled": "Yötilan päällekytkentä käytössä",
+          "arm_away_instant": "”Kytke poissaolotila päälle” kytkee hälytyksen heti",
+          "arm_home_instant": "”Kytke kotitila päälle” kytkee hälytyksen heti",
+          "allow_remote_arm": "Salli keskuksen kytkeminen päälle Home Assistantista",
+          "allow_remote_disarm": "Salli keskuksen kytkeminen pois päältä Home Assistantista",
+          "allow_sensor_bypass": "Salli jokaisen anturin ohitus"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Hälytyskeskuksen lokitiedoston asetukset",
+        "data": {
+          "panellog_complete_event": "Luo HA-tapahtuma valmistumisen yhteydessä",
+          "panellog_logentry_event": "Luo HA-tapahtuma jokaisesta lokimerkinnästä",
+          "panellog_csv_add_title_row": "Lisää otsikkorivi luotuun CSV-tiedostoon",
+          "panellog_xml_filename": "XML-tiedoston nimi (ja polku)",
+          "panellog_csv_filename": "CSV-tiedoston nimi (ja polku)",
+          "panellog_reverse_order": "Käännä tulostusjärjestys",
+          "panellog_max_entries": "Näytä vain X uusinta lokimerkintää"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Hälytyskeskuksen asetukset",
+        "data": {
+          "siren_sounding": "Sireenin käynnistimien luettelo",
+          "panel_state_notifications": "Home Assistant -ilmoitusten käynnistimien luettelo"
+        }
+      },
+      "parameters15": {
+        "description": "Jos PIR-kameratunnistimia on käytettävissä, nämä asetukset vaikuttavat haettujen kuvien käsittelyyn",
+        "title": "Anturikameran video-/kuva-asetukset",
+        "data": {
+          "image_media_path": "Mediapolku videoiden, äänen ja kuvien tallentamiseen (suhteellinen polku sijoitetaan hakemistoon /config/media)",
+          "image_single_frame": "Älä luo MP4-videoita, vaan säilytä kaikki kuvat erillisinä"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Kytke {entity_name} päälle poissaolotilassa",
+      "arm_home": "Kytke {entity_name} päälle kotitilassa",
+      "arm_night": "Kytke {entity_name} päälle yötilassa",
+      "arm_vacation": "Kytke {entity_name} päälle lomatilassa",
+      "disarm": "Kytke {entity_name} pois päältä",
+      "trigger": "Käynnistä {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} on lauennut",
+      "is_disarmed": "{entity_name} on kytketty pois päältä",
+      "is_armed_home": "{entity_name} on kytketty päälle kotitilassa",
+      "is_armed_away": "{entity_name} on kytketty päälle poissaolotilassa",
+      "is_armed_night": "{entity_name} on kytketty päälle yötilassa",
+      "is_armed_vacation": "{entity_name} on kytketty päälle lomatilassa"
+    },
+    "extra_fields": {
+      "code": "Koodi",
+      "for": "varten"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} lauennut",
+      "disarmed": "{entity_name} kytketty pois päältä",
+      "armed_home": "{entity_name} kytketty päälle kotitilassa",
+      "armed_away": "{entity_name} kytketty päälle poissaolotilassa",
+      "armed_night": "{entity_name} kytketty päälle yötilassa",
+      "armed_vacation": "{entity_name} kytketty päälle lomatilassa"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Hae tapahtumaloki",
+      "description": "Hae hälytyskeskuksen tapahtumaloki.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-keskus",
+          "description": "Visonic-keskuksen nimi."
+        },
+        "code": {
+          "name": "Käyttäjäkoodi",
+          "description": "Valinnainen hälytyksen käyttäjäkoodi (asetuksista riippuen), joka lähetetään keskukselle."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Lähetä komento",
+      "description": "Lähetä komento hälytyskeskukselle.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-keskus",
+          "description": "Visonic-keskuksen nimi (entiteetin tunnus)."
+        },
+        "command": {
+          "name": "Keskuksen komento",
+          "description": "Keskukselle lähetettävä komento (”Kytke poissaolotila päälle”, ”Kytke poissaolotila heti päälle”, ”Kytke kotitila päälle”, ”Kytke kotitila heti päälle”, ”Kytke pois päältä”, ”Laukaise”, ”Mykistä”, ”Hätätilanne”, ”Paniikki”, ”Tulipalo”)."
+        },
+        "code": {
+          "name": "Käyttäjäkoodi",
+          "description": "Valinnainen hälytyksen käyttäjäkoodi (asetuksista riippuen), joka lähetetään keskukselle."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Kytkinkomento",
+      "description": "Lähetä kytkinkomento kytkinlaitteelle.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-kytkin",
+          "description": "Visonic-kytkimen nimi. Kirjainkoko merkitsee, ja asetus on pakollinen. ”switch.”-teksti on valinnainen."
+        },
+        "switch_command": {
+          "name": "Kytkinkomento",
+          "description": "Kytkinkomento: pois, päälle, himmennä, kirkasta."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Yhteyden muodostaminen keskukseen uudelleen",
+      "description": "Muodosta yhteys hälytyskeskukseen uudelleen aiemman ongelman jälkeen.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-keskus",
+          "description": "Visonic-keskuksen nimi."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Keskuksen anturi- ja kytkintiedot",
+      "description": "Hae hälytyskeskuksen anturi- ja kytkinluettelot sekä avoimet, paristovaroituksen antavat ja ohitetut anturit.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-keskus",
+          "description": "Visonic-keskuksen nimi."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Hae kuva/video anturista",
+      "description": "Hae kuva/video anturista. Tämä toimii vain, jos anturi on PIR-kamera.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-anturi",
+          "description": "Visonic-anturin nimi."
+        },
+        "duration": {
+          "name": "Kesto",
+          "description": "Kesto (tallennetun videon pituus) sekunteina; aseta arvoksi 0 yksittäistä kuvaa varten."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Ohita anturi",
+      "description": "Ohita Visonic-anturi ja kytke se uudelleen päälle.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-anturi",
+          "description": "Ohitettavan Visonic-anturin nimi. Kirjainkoko merkitsee, ja asetus on pakollinen. ”binary_sensor.”-teksti on valinnainen."
+        },
+        "bypass": {
+          "name": "Ohituskomento",
+          "description": "Anturin ohittamiseen tai uudelleen päällekytkentään."
+        },
+        "code": {
+          "name": "Käyttäjäkoodi",
+          "description": "Valinnainen hälytyksen käyttäjäkoodi (asetuksista riippuen), joka lähetetään keskukselle."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "name": {
+            "name": "Nimi"
+          },
+          "type": {
+            "name": "Tyyppi",
+            "state": {
+              "dimmer": "Himmenninkytkin",
+              "onoff": "Virtakytkin"
+            }
+          },
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "location": {
+            "name": "Sijainti",
+            "state": {
+              "attic": "Parvi",
+              "back_door": "Takaovi",
+              "basement": "Kellari",
+              "bathroom": "Kylpyhuone",
+              "bedroom": "Makuuhuone",
+              "child_room": "Lastenhuone",
+              "conservatory": "Viherhuone",
+              "play_room": "Leikkihuone",
+              "dining_room": "Ruokailuhuone",
+              "downstairs": "Alakerta",
+              "emergency": "Hätätilanne",
+              "fire": "Tulipalo",
+              "front_door": "Ulko-ovi",
+              "garage": "Autotalli",
+              "garage_door": "Autotallin ovi",
+              "guest_room": "Vierashuone",
+              "hall": "Eteinen",
+              "kitchen": "Keittiö",
+              "laundry_room": "Kodinhoitohuone",
+              "living_room": "Olohuone",
+              "master_bathroom": "Pääkylpyhuone",
+              "master_bedroom": "Päämakuuhuone",
+              "office": "Toimisto",
+              "upstairs": "Yläkerta",
+              "utility_room": "Kodinhoitohuone",
+              "yard": "Piha",
+              "custom_1": "Mukautettu 1",
+              "custom_2": "Mukautettu 2",
+              "custom_3": "Mukautettu 3",
+              "custom_4": "Mukautettu 4",
+              "custom_5": "Mukautettu 5",
+              "not_installed": "Ei asennettu"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Kytketty päälle",
+          "bypass": "Ohita"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "emulationmode": {
+            "name": "Emulointitila",
+            "state": {
+              "unknown": "Tuntematon",
+              "cloud": "Visonic-pilvipalvelin",
+              "problem": "Ongelma",
+              "starting": "Käynnistetään",
+              "standard": "Standardi",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (sillattu)",
+              "download": "Lataa EPROM",
+              "stopped": "Integraatio pysäytetty",
+              "minimal_only": "Keskuksen vähimmäisyhteys"
+            }
+          },
+          "state": {
+            "name": "Keskuksen tila",
+            "state": {
+              "unknown": "Tuntematon",
+              "disarmed": "Pois päältä",
+              "arming_home": "Kytketään kotitilaan",
+              "arming_away": "Kytketään poissaolotilaan",
+              "entry_delay": "Sisääntuloviive",
+              "armed_home": "Kytketty päälle, kotona",
+              "armed_away": "Kytketty päälle, poissa",
+              "armed_home_bypass": "Kytketty päälle, kotona (ohitus)",
+              "armed_away_bypass": "Kytketty päälle, poissa (ohitus)",
+              "armed_home_instant": "Kytketty päälle, kotona (välitön)",
+              "armed_away_instant": "Kytketty päälle, poissa (välitön)",
+              "entry_delay_instant": "Sisääntuloviive (välitön)",
+              "user_test": "Käyttäjän testi",
+              "downloading": "Ladataan EPROMia",
+              "installer": "Asentaja",
+              "triggered": "Lauennut"
+            }
+          },
+          "ready": {
+            "name": "Keskus valmis",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "tamper": {
+            "name": "Keskuksen peukalointihälytys",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "memory": {
+            "name": "Keskuksen hälytys muistissa",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "bypass": {
+            "name": "Keskus ohitettu",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "alarm": {
+            "name": "Hälytys",
+            "state": {
+              "none": "Ei hälytystä",
+              "intruder": "Tunkeilija",
+              "tamper": "Peukalointi",
+              "panic": "Paniikki",
+              "fire": "Tulipalo",
+              "emergency": "Hätätilanne",
+              "gas": "Kaasu",
+              "flood": "Tulva"
+            }
+          },
+          "trouble": {
+            "name": "Vika",
+            "state": {
+              "none": "Ei ongelmia",
+              "general": "Yleinen",
+              "communication": "Yhteys katkesi",
+              "battery": "Paristo",
+              "power": "Virta",
+              "jamming": "Häirintä",
+              "telephone": "Puhelinlinjan vika"
+            }
+          },
+          "lasteventname": {
+            "name": "Viimeisimmän tapahtuman nimi"
+          },
+          "lasteventaction": {
+            "name": "Viimeisimmän tapahtuman toiminto"
+          },
+          "lasteventpartition": {
+            "name": "Viimeisimmän tapahtuman osio"
+          },
+          "lasteventtime": {
+            "name": "Viimeisimmän tapahtuman aika"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Yhteys",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Yhteyskatkojen määrä"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "Peräkkäiset epäonnistuneet uudelleenyhdistämiset"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Viimeisimmän uudelleenyhdistämisen epäonnistumisen syy"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "trouble": {
+            "name": "Vika",
+            "state": {
+              "none": "Ei ongelmia",
+              "general": "Yleinen",
+              "communication": "Yhteys katkesi",
+              "battery": "Paristo",
+              "power": "Virta",
+              "jamming": "Häirintä",
+              "telephone": "Puhelinlinjan vika"
+            }
+          },
+          "lasteventname": {
+            "name": "Viimeisimmän tapahtuman nimi"
+          },
+          "lasteventaction": {
+            "name": "Viimeisimmän tapahtuman toiminto"
+          },
+          "lasteventpartition": {
+            "name": "Viimeisimmän tapahtuman osio"
+          },
+          "lasteventtime": {
+            "name": "Viimeisimmän tapahtuman aika"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "Keskuksen tunnus"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "zone_trouble": {
+            "name": "Alueen ongelma",
+            "state": {
+              "none": "Ei",
+              "tamper": "Peukalointi",
+              "jamming": "Radiotaajuushäirintä",
+              "comm_failure": "Yhteysvirhe",
+              "line_failure": "Linjavika",
+              "fuse": "Sulakeongelma",
+              "not_active": "Anturi ei aktiivinen",
+              "ac_failure": "Verkkovirran syöttöhäiriö"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Laitteen nimi"
+          },
+          "zone_name_panel": {
+            "name": "Alueen nimi (keskus)"
+          },
+          "zone_name": {
+            "name": "Alueen nimi",
+            "state": {
+              "attic": "Parvi",
+              "back_door": "Takaovi",
+              "basement": "Kellari",
+              "bathroom": "Kylpyhuone",
+              "bedroom": "Makuuhuone",
+              "child_room": "Lastenhuone",
+              "conservatory": "Viherhuone",
+              "play_room": "Leikkihuone",
+              "dining_room": "Ruokailuhuone",
+              "downstairs": "Alakerta",
+              "emergency": "Hätätilanne",
+              "fire": "Tulipalo",
+              "front_door": "Ulko-ovi",
+              "garage": "Autotalli",
+              "garage_door": "Autotallin ovi",
+              "guest_room": "Vierashuone",
+              "hall": "Eteinen",
+              "kitchen": "Keittiö",
+              "laundry_room": "Kodinhoitohuone",
+              "living_room": "Olohuone",
+              "master_bathroom": "Pääkylpyhuone",
+              "master_bedroom": "Päämakuuhuone",
+              "office": "Toimisto",
+              "upstairs": "Yläkerta",
+              "utility_room": "Kodinhoitohuone",
+              "yard": "Piha",
+              "custom_1": "Mukautettu 1",
+              "custom_2": "Mukautettu 2",
+              "custom_3": "Mukautettu 3",
+              "custom_4": "Mukautettu 4",
+              "custom_5": "Mukautettu 5",
+              "not_installed": "Ei asennettu"
+            }
+          },
+          "zone_type": {
+            "name": "Alueen tyyppi",
+            "state": {
+              "non-alarm": "Ei hälytys",
+              "emergency": "Hätätilanne",
+              "flood": "Tulva",
+              "gas": "Kaasu",
+              "delay_1": "Viive 1",
+              "delay_2": "Viive 2",
+              "interior_follow": "Sisätilan seuranta",
+              "perimeter": "Perimetri",
+              "perimeter_follow": "Perimetrin seuranta",
+              "24_hours_silent": "24 tuntia, äänetön",
+              "24_hours_audible": "24 tuntia, äänihälytys",
+              "fire": "Tulipalo",
+              "interior": "Sisätila",
+              "home_delay": "Kotitilan viive",
+              "temperature": "Lämpötila",
+              "outdoor": "Ulkotila",
+              "undefined": "Määrittämätön"
+            }
+          },
+          "zone_missing": {
+            "name": "Alue puuttuu (radio)",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "zone_oneway": {
+            "name": "Yksisuuntainen alue (radio)",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "zone_inactive": {
+            "name": "Alue ei aktiivinen (radio)",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "zone_trouble": {
+            "name": "Alueen ongelma",
+            "state": {
+              "none": "Ei",
+              "tamper": "Peukalointi",
+              "jamming": "Radiotaajuushäirintä",
+              "comm_failure": "Yhteysvirhe",
+              "line_failure": "Linjavika",
+              "fuse": "Sulakeongelma",
+              "not_active": "Anturi ei aktiivinen",
+              "ac_failure": "Verkkovirran syöttöhäiriö"
+            }
+          },
+          "zone_chime": {
+            "name": "Alueen merkkiääni",
+            "state": {
+              "chime_off": "Merkkiääni pois päältä",
+              "melody_chime": "Melodinen merkkiääni",
+              "zone_name_chime": "Alueen nimen merkkiääni"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Alueen liikkeen sammutusaika"
+          },
+          "zone_temperature": {
+            "name": "Alueen lämpötila"
+          },
+          "zone_lux": {
+            "name": "Alueen kirkkaus"
+          },
+          "visonic_device": {
+            "name": "Aluelaitteen tunnus"
+          },
+          "battery_level": {
+            "name": "Pariston varaustaso"
+          },
+          "last_tripped_time": {
+            "name": "Alueen laukeamisaika",
+            "state": {
+              "unknown": "Ei vielä lauennut"
+            }
+          },
+          "panel": {
+            "name": "Keskuksen tunnus"
+          },
+          "device_tamper": {
+            "name": "Laitteen peukalointi",
+            "state": {
+              "false": "Hyvä",
+              "true": "Varoitus",
+              "undefined": "Määrittämätön"
+            }
+          },
+          "device_tripped": {
+            "name": "Laite lauennut",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "device_armed": {
+            "name": "Laite kytketty päälle",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "sensor_type": {
+            "name": "Anturin tyyppi",
+            "state": {
+              "magnet": "Magneetti",
+              "motion": "PIR-liiketunnistin",
+              "camera": "PIR-kamera",
+              "wired": "Johdollinen",
+              "smoke": "Savu",
+              "flood": "Tulva",
+              "gas": "Kaasu",
+              "vibration": "Tärinä",
+              "shock": "Isku",
+              "temperature": "Lämpötila",
+              "sound": "Ääni",
+              "unknown": "Tuntematon"
+            }
+          },
+          "zone_open": {
+            "name": "Alue avoinna",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "zone_tamper": {
+            "name": "Alueen peukalointi",
+            "state": {
+              "false": "Hyvä",
+              "true": "Varoitus",
+              "undefined": "Määrittämätön"
+            }
+          },
+          "lasteventname": {
+            "name": "Viimeisimmän tapahtuman nimi"
+          },
+          "lasteventaction": {
+            "name": "Viimeisimmän tapahtuman toiminto"
+          },
+          "lasteventpartition": {
+            "name": "Viimeisimmän tapahtuman osio"
+          },
+          "lasteventtime": {
+            "name": "Viimeisimmän tapahtuman aika"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Hälytys",
+            "state": {
+              "none": "Ei hälytystä",
+              "intruder": "Tunkeilija",
+              "tamper": "Peukalointi",
+              "panic": "Paniikki",
+              "fire": "Tulipalo",
+              "emergency": "Hätätilanne",
+              "gas": "Kaasu",
+              "flood": "Tulva",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Koodin muoto",
+            "state": {
+              "text": "Teksti",
+              "number": "Numero"
+            }
+          },
+          "changed_by": {
+            "name": "Muuttanut"
+          },
+          "code_arm_required": {
+            "name": "Päällekytkentäkoodi",
+            "state": {
+              "true": "Pakollinen",
+              "false": "Ei pakollinen"
+            }
+          },
+          "emulationmode": {
+            "name": "Emulointitila",
+            "state": {
+              "unknown": "Tuntematon",
+              "cloud": "Visonic-pilvipalvelin",
+              "problem": "Ongelma",
+              "starting": "Käynnistetään",
+              "standard": "Standardi",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (sillattu)",
+              "download": "Lataa EPROM",
+              "stopped": "Integraatio pysäytetty",
+              "minimal_only": "Keskuksen vähimmäisyhteys"
+            }
+          },
+          "state": {
+            "name": "Keskuksen tila",
+            "state": {
+              "unknown": "Tuntematon",
+              "disarmed": "Pois päältä",
+              "arming_home": "Kytketään kotitilaan",
+              "arming_away": "Kytketään poissaolotilaan",
+              "entry_delay": "Sisääntuloviive",
+              "armed_home": "Kytketty päälle, kotona",
+              "armed_away": "Kytketty päälle, poissa",
+              "armed_home_bypass": "Kytketty päälle, kotona (ohitus)",
+              "armed_away_bypass": "Kytketty päälle, poissa (ohitus)",
+              "armed_home_instant": "Kytketty päälle, kotona (välitön)",
+              "armed_away_instant": "Kytketty päälle, poissa (välitön)",
+              "entry_delay_instant": "Sisääntuloviive (välitön)",
+              "user_test": "Käyttäjän testi",
+              "downloading": "Ladataan EPROMia",
+              "installer": "Asentaja",
+              "triggered": "Lauennut"
+            }
+          },
+          "ready": {
+            "name": "Keskus valmis",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "tamper": {
+            "name": "Keskuksen peukalointihälytys",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "battery_level": {
+            "name": "Pariston varaustaso"
+          },
+          "memory": {
+            "name": "Keskuksen hälytys muistissa",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "bypass": {
+            "name": "Keskus ohitettu",
+            "state": {
+              "false": "Ei",
+              "true": "Kyllä"
+            }
+          },
+          "alarm": {
+            "name": "Hälytys",
+            "state": {
+              "none": "Ei hälytystä",
+              "intruder": "Tunkeilija",
+              "tamper": "Peukalointi",
+              "panic": "Paniikki",
+              "fire": "Tulipalo",
+              "emergency": "Hätätilanne",
+              "gas": "Kaasu",
+              "flood": "Tulva"
+            }
+          },
+          "trouble": {
+            "name": "Vika",
+            "state": {
+              "none": "Ei ongelmia",
+              "general": "Yleinen",
+              "communication": "Yhteys katkesi",
+              "battery": "Paristo",
+              "power": "Virta",
+              "jamming": "Häirintä",
+              "telephone": "Puhelinlinjan vika"
+            }
+          },
+          "lasteventname": {
+            "name": "Viimeisimmän tapahtuman nimi"
+          },
+          "lasteventaction": {
+            "name": "Viimeisimmän tapahtuman toiminto"
+          },
+          "lasteventpartition": {
+            "name": "Viimeisimmän tapahtuman osio"
+          },
+          "lasteventtime": {
+            "name": "Viimeisimmän tapahtuman aika"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Kytke pois päältä",
+        "arm_home": "Kytke kotitila päälle",
+        "arm_home_instant": "Kytke kotitila heti päälle",
+        "arm_home_bypass": "Kytke kotitila päälle ohitetuilla alueilla",
+        "arm_away": "Kytke poissaolotila päälle",
+        "arm_away_instant": "Kytke poissaolotila heti päälle",
+        "arm_away_bypass": "Kytke poissaolotila päälle ohitetuilla alueilla",
+        "mute": "Mykistä sireeni",
+        "trigger": "Käynnistä sireeni",
+        "fire": "Palohälytys",
+        "emergency": "Hätähälytys",
+        "panic": "Paniikkihälytys"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Aktiivinen",
+        "on": "Ohita"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Pois",
+        "on": "Päällä",
+        "dimmer": "Vähennä kirkkautta",
+        "brighten": "Lisää kirkkautta"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Tunkeilija",
+        "tamper": "Peukalointi",
+        "fire": "Tulipalo",
+        "emergency": "Hätätilanne",
+        "gas": "Kaasu",
+        "flood": "Tulva",
+        "switch": "Kytkin",
+        "panic": "Paniikki"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Sireeni soi",
+        "panel_reset": "Keskuksen järjestelmän palautus",
+        "invalid_pin": "Keskus hylkäsi koodin",
+        "panel_operation": "Keskuksen toiminta",
+        "connection_problem": "Yhteysongelmat",
+        "bypass_problem": "Anturin ohituksen ongelmat",
+        "image_problem": "Kuvien haun ongelmat",
+        "eventlog_problem": "Tapahtumalokin ongelmat",
+        "command_not_sent": "Komentoa ei lähetetty keskukselle",
+        "switch_problem": "Kytkinongelma"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "Visonic-integraatio {myname} ei ole yhteydessä keskukseen."
+    },
+    "invalid_arm_state": {
+      "message": "Virheellinen: päällekytkentätilaa {option} ei voi asettaa. Sallitut tilat: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Päällekytkennän tilaa ei ole määritetty. Sallitut tilat: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Poiskytkentää pyydettiin ilman kelvollista käyttäjäkoodia: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "Visonic-määrityksen {ident}-numero {ref} ei ole yksilöllinen. Jatkaminen ei onnistu, koska määritys on virheellinen."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Visonicin ensimmäinen yhteys keskukseen {panel_id} epäonnistui."
+    },
+    "panel_authorisation_failure": {
+      "message": "Pilveen kirjautuminen epäonnistui keskukselle {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "Visonic-määritys ei sisällä {ident}-numeroa. Jatkaminen ei onnistu, koska määritys on virheellinen."
+    },
+    "invalid_config_entry": {
+      "message": "Visonic-määrityksestä puuttuu yhteystyyppi tai se ei ole tuettu."
+    },
+    "panel_coordinator_missing": {
+      "message": "Tämän määrityksen Visonic-keskuksen koordinaattoria ei löytynyt poistamisen aikana."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Visonic-palvelu {service}: entiteetti on virheellinen."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Visonic-palvelu {service}: entiteettiä {entity_id} ei ole liitetty laitteeseen"
+    },
+    "entity_not_in_registry": {
+      "message": "Visonic-palvelu {service}: entiteettiä {entity_id} ei löytynyt rekisteristä"
+    },
+    "invalid_device_for_entity": {
+      "message": "Visonic-palvelu {service}: entiteetin {entity_id} laite on virheellinen"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Visonic-palvelu {service}: laitetta {entity_id} ei ole yhdistetty määritysentiteettiin"
+    },
+    "service_operation_failed": {
+      "message": "Visonic-palvelu {service} epäonnistui: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Visonic-palvelu {service}: entiteetin {entity_id} määritystä ei löytynyt"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Käynnistys",
+        "system": "Järjestelmä",
+        "zone": "Alue",
+        "fob": "Kaukosäädin",
+        "user": "Käyttäjä",
+        "pad": "Näppäimistö",
+        "siren": "Sireeni",
+        "2pad": "2Pad",
+        "switch": "Kytkin",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Toistin",
+        "undefined": "Tuntematon"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normaali",
+        "001": "Sisätilan hälytys",
+        "002": "Perimetrihälytys",
+        "003": "Viivästetty hälytys",
+        "004": "24 tunnin äänetön hälytys",
+        "005": "24 tunnin äänihälytys",
+        "006": "Peukalointi",
+        "007": "Keskuksen peukalointi",
+        "008": "Peukalointihälytys",
+        "009": "Peukalointihälytys",
+        "010": "Yhteys katkesi",
+        "011": "Paniikki kaukosäätimestä",
+        "012": "Paniikki ohjauspaneelista",
+        "013": "Pakko",
+        "014": "Vahvista hälytys",
+        "015": "Yleinen vika",
+        "016": "Yleinen vika korjattu",
+        "017": "Sisätilan hälytys palautettu",
+        "018": "Perimetrihälytys palautettu",
+        "019": "Viive palautettu",
+        "020": "24 tunnin äänetön hälytys palautettu",
+        "021": "24 tunnin äänihälytys palautettu",
+        "022": "Peukalointi palautettu",
+        "023": "Keskuksen peukalointi palautettu",
+        "024": "Peukalointi palautettu",
+        "025": "Peukalointi palautettu",
+        "026": "Yhteys palautettu",
+        "027": "Yleinen tila palautettu",
+        "028": "Peruuta hälytys",
+        "029": "Vika korjattu",
+        "030": "Ei käytössä",
+        "031": "Äskettäinen sulkeminen",
+        "032": "Tulipalo",
+        "033": "Palohälytys palautettu",
+        "034": "Ei aktiivinen",
+        "035": "Hätätilanne",
+        "036": "Poista käyttäjä",
+        "037": "Poiskytkentä Latchkey-tilassa",
+        "038": "Vahvista hätähälytys",
+        "039": "Valvonta (ei aktiivinen)",
+        "040": "Valvonta palautettu (aktiivinen)",
+        "041": "Paristo vähissä",
+        "042": "Paristo palautettu",
+        "043": "Verkkovirtakatko",
+        "044": "Verkkovirta palautettu",
+        "045": "Keskuksen paristo vähissä",
+        "046": "Keskuksen paristo palautettu",
+        "047": "Radiotaajuushäirintä",
+        "048": "Radiotaajuushäirintä poistettu",
+        "049": "Yhteysvirhe",
+        "050": "Yhteys palautettu",
+        "051": "Puhelinlinjan vika",
+        "052": "Puhelinlinja palautettu",
+        "053": "Automaattinen testi",
+        "054": "Sulakevika",
+        "055": "Sulake palautettu",
+        "056": "Kaukosäätimen paristo vähissä",
+        "057": "Kaukosäätimen paristo palautettu",
+        "058": "Huoltoteknikon palautus",
+        "059": "Paristo irrotettu",
+        "060": "Yksisuuntaisen näppäimistön paristo vähissä",
+        "061": "Yksisuuntaisen näppäimistön paristo palautettu",
+        "062": "Yksisuuntainen näppäimistö ei aktiivinen",
+        "063": "Yksisuuntainen näppäimistö aktiivinen",
+        "064": "Pariston vähyys kuitattu",
+        "065": "Puhdista minut",
+        "066": "Palovika",
+        "067": "Paristo vähissä",
+        "068": "Paristo palautettu",
+        "069": "Verkkovirtakatko",
+        "070": "Verkkovirta palautettu",
+        "071": "Valvonta (ei aktiivinen)",
+        "072": "Valvonta palautettu (aktiivinen)",
+        "073": "Kaasuvaroitus",
+        "074": "Kaasuvaroitus palautettu",
+        "075": "Kaasuvika",
+        "076": "Kaasuvika korjattu",
+        "077": "Tulvavaroitus",
+        "078": "Tulvavaroitus palautettu",
+        "079": "X-10-vika",
+        "080": "X-10-vika korjattu",
+        "081": "Kytketty päälle, kotona",
+        "082": "Kytketty päälle, poissa",
+        "083": "Pikakytkentä kotitilaan",
+        "084": "Pikakytkentä poissaolotilaan",
+        "085": "Pois päältä",
+        "086": "Automaattinen päällekytkentä epäonnistui",
+        "087": "Siirry testitilaan",
+        "088": "Poistu testitilasta",
+        "089": "Pakota päällekytkentä",
+        "090": "Automaattinen päällekytkentä",
+        "091": "Kytke heti päälle",
+        "092": "Ohita",
+        "093": "Päällekytkentä epäonnistui",
+        "094": "Ovi auki",
+        "095": "Keskus muodosti yhteyden",
+        "096": "Järjestelmän palautus",
+        "097": "Asentajan ohjelmointi",
+        "098": "Väärä salasana",
+        "099": "Ei järjestelmätapahtuma",
+        "100": "Ei järjestelmätapahtuma",
+        "101": "Erittäin korkean lämpötilan varoitus",
+        "102": "Erittäin korkean lämpötilan varoitus palautettu",
+        "103": "Pakkasvaroitus",
+        "104": "Pakkasvaroitus palautettu",
+        "105": "Ihmisen alhaisen lämpötilan varoitus",
+        "106": "Ihmisen alhaisen lämpötilan varoitus palautettu",
+        "107": "Ihmisen korkean lämpötilan varoitus",
+        "108": "Ihmisen korkean lämpötilan varoitus palautettu",
+        "109": "Lämpötila-anturin vika",
+        "110": "Lämpötila-anturin vika korjattu",
+        "111": "PIR-peitto",
+        "112": "PIR-peitto palautettu",
+        "113": "Toistimen paristo vähissä",
+        "114": "Toistimen paristo palautettu",
+        "115": "Toistin ei aktiivinen",
+        "116": "Toistin aktiivinen",
+        "117": "Toistimen peukalointi",
+        "118": "Toistimen peukalointi palautettu",
+        "119": "Sireenitesti päättynyt",
+        "120": "Laitetesti päättynyt",
+        "121": "Yksisuuntaisen tiedonsiirron vika",
+        "122": "Yksisuuntaisen tiedonsiirron vika korjattu",
+        "123": "Ulkoanturin hälytys",
+        "124": "Ulkoanturin hälytys palautettu",
+        "125": "Vartiointianturi hälytti",
+        "126": "Vartiointianturin hälytys palautettu",
+        "127": "Päivämäärän ja kellonajan muutos",
+        "128": "Järjestelmä sammutettiin",
+        "129": "Järjestelmä käynnistyi",
+        "130": "Ohitettu muistutus",
+        "131": "Henkilöhälyttimen testi epäonnistui",
+        "132": "Perusnäppäimistö ei aktiivinen",
+        "133": "Perusnäppäimistö palautettu aktiiviseksi",
+        "134": "Perusnäppäimistön peukalointi",
+        "135": "Perusnäppäimistön peukalointi palautettu",
+        "136": "Lämpö",
+        "137": "Lämpö palautettu",
+        "138": "LE-lämpövika",
+        "139": "Häkävaroitin",
+        "140": "Häkävaroitin palautettu",
+        "141": "Häkävaroittimen ongelma",
+        "142": "Häkävaroittimen ongelma korjattu",
+        "143": "Poistu asentajatilasta",
+        "144": "Siirry asentajatilaan",
+        "145": "Itsetestivika",
+        "146": "Itsetesti palautettu",
+        "147": "Vahvista paniikkitapahtuma",
+        "148": "ei käytettävissä",
+        "149": "Kestotesti epäonnistui",
+        "150": "Palotesti epäonnistui",
+        "151": "Kaasutesti epäonnistui"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Määritetyt keskukset",
+      "connection_types": "Yhteystyypit",
+      "cloud_api_connection": "PowerManage-yhteys",
+      "panel_reporting": "Keskus raportoi",
+      "direct_panel_connection": "Suora yhteys keskukseen"
+    }
+  }
+}

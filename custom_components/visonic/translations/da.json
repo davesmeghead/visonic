@@ -1,0 +1,1357 @@
+{
+  "title": "Visonic-sikkerhedssystem",
+  "config": {
+    "abort": {
+      "already_configured": "Alarmforbindelse er allerede konfigureret",
+      "device_error": "Forbindelsen skal være Ethernet, seriel eller cloud",
+      "emulation_mode_error": "Forkert indstilling af emuleringstilstand",
+      "settings_missing": "Vigtige indstillinger mangler",
+      "email_invalid": "E-mailadressen er ugyldig",
+      "settings_invalid": "Der er ugyldige indstillinger",
+      "unknown": "Uventet eller ukendt fejl",
+      "reconfigure_successful": "Omkonfiguration lykkedes",
+      "reauth_successful": "Ny godkendelse lykkedes",
+      "already_in_progress": "Konfiguration af centralen er allerede i gang",
+      "exclusion_list_invalid": "Sensorens eller kontaktens udelukkelsesliste er ugyldig",
+      "download_code_invalid": "Hentningskoden er ugyldig",
+      "select_entity_invalid": "Entiteten til valg af baudhastighed er ugyldig"
+    },
+    "error": {
+      "connection_type_invalid": "Skal være Ethernet, seriel eller cloud",
+      "emulation_mode_error": "Forkert indstilling af emuleringstilstand",
+      "cannot_connect_timeout": "Forbindelsestiden løb ud. Kontrollér, at enheden er online.",
+      "cannot_connect_refused": "Forbindelse afvist",
+      "already_in_progress": "Konfiguration af centralen er allerede i gang",
+      "settings_missing": "Vigtige indstillinger mangler",
+      "email_invalid": "E-mailadressen er ugyldig",
+      "settings_invalid": "Der er ugyldige indstillinger",
+      "exclusion_list_invalid": "Sensorens eller kontaktens udelukkelsesliste er ugyldig",
+      "download_code_invalid": "Hentningskoden er ugyldig",
+      "select_entity_invalid": "Entiteten til valg af baudhastighed er ugyldig"
+    },
+    "step": {
+      "device": {
+        "description": "Angiv forbindelsestype og centralnummer",
+        "title": "Forbindelse",
+        "data": {
+          "type": "Ethernet, seriel eller cloud",
+          "panel_number": "Centralnummer (hvis du kun har én central, skal denne værdi være 0)"
+        }
+      },
+      "device_no_panel": {
+        "description": "Konfigurer forbindelsestypen igen (centralnummeret kan ikke ændres)",
+        "title": "Konfigurer forbindelsen igen",
+        "data": {
+          "type": "Ethernet, seriel eller cloud"
+        }
+      },
+      "form_ethernet": {
+        "description": "Angiv dine Ethernet-indstillinger",
+        "title": "Ethernet-konfiguration",
+        "data": {
+          "host": "Værtsadresse",
+          "port": "Port",
+          "esphome_entity_select": "ESPHome-baudrateentitet (kun PowerMaster)",
+          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
+          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)",
+          "emulation_mode": "Emuleringstilstand"
+        }
+      },
+      "form_serial": {
+        "description": "Angiv dine serielle indstillinger",
+        "title": "Seriel konfiguration",
+        "data": {
+          "path": "Seriel sti",
+          "baud": "Baudhastighed",
+          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
+          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)",
+          "emulation_mode": "Emuleringstilstand"
+        }
+      },
+      "form_cloud": {
+        "description": "Angiv indstillingerne for Visonic-cloudserveren",
+        "title": "Konfiguration af Visonic-cloudserver",
+        "data": {
+          "external_url": "Server-URL (f.eks. visonic.tycomonitor.com)",
+          "email": "Login-e-mail",
+          "password": "Login-adgangskode",
+          "code": "Centralens brugerkode",
+          "panel_serial": "Centralens serienummer (6 tegn, lad feltet være tomt for den første central)",
+          "scan_interval": "Tidsinterval mellem forespørgsler til cloudserveren (sekunder)",
+          "enable_keypad_alarm_entity": "Opret ekstra alarmcentralentiteter med tastaturer",
+          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
+          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Powerlink-indstillinger.",
+        "title": "Visonic-sikkerhedssystem",
+        "data": {
+          "show_eeprom_attributes": "Vis EPROM-data i alarmattributterne",
+          "user_code_slot": "Centralens brugerkode til kommandoer",
+          "enable_keypad_alarm_entity": "Opret ekstra alarmcentralentiteter med tastaturer",
+          "download_code": "EPROM-hentningskode"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Vil du føje Visonic-alarmcentralen ({name}) til Home Assistant?\n\nDen tilføjes med en komplet konfiguration.",
+        "title": "Visonic-sikkerhedssystem"
+      },
+      "zeroconf_confirm": {
+        "description": "Vil du føje Visonic-alarmcentralen ({name}) til Home Assistant?\n\nDen tilføjes med konfigurationen {usage}.",
+        "title": "Visonic-sikkerhedssystem"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralen",
+        "data": {
+          "siren_sounding": "Liste over udløsere for sirenen",
+          "panel_state_notifications": "Liste over udløsere for Home Assistant-notifikationer",
+          "retry_connection_delay": "Forsinkelse (sekunder) mellem genindlæsningsforsøg"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralens zoner og sensorer",
+        "data": {
+          "motion_off_delay": "Forsinkelse før bevægelse/kamera slukkes (sekunder)",
+          "magnet_closed_delay": "Forsinkelse ved lukning af magnetisk/fastforbundet kontakt (sekunder)",
+          "emergency_off_delay": "Forsinkelse før røg/brand slukkes (sekunder)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Indstillinger for til- og frakobling af alarmcentralen",
+        "data": {
+          "arm_without_usercode": "Tilkobl normal alarm uden brugerkode (understøttes ikke af alle centraler)",
+          "arm_without_usercode_alarm_keypad": "Tilkobl alarmen fra tastaturet uden brugerkode (understøttes ikke af alle centraler)",
+          "arm_home_enabled": "Tilkobling hjemme aktiveret",
+          "arm_night_enabled": "Tilkobling om natten aktiveret",
+          "arm_away_instant": "„Tilkobl ude“ tilkobler øjeblikkeligt",
+          "arm_home_instant": "„Tilkobl hjemme“ tilkobler øjeblikkeligt",
+          "allow_remote_arm": "Tillad tilkobling af centralen fra Home Assistant",
+          "allow_remote_disarm": "Tillad frakobling af centralen fra Home Assistant",
+          "allow_sensor_bypass": "Tillad, at hver sensor kan omgås"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralens logfil",
+        "data": {
+          "panellog_complete_event": "Opret en HA-hændelse, når handlingen er fuldført",
+          "panellog_logentry_event": "Opret en HA-hændelse for hver logpost",
+          "panellog_csv_add_title_row": "Tilføj en titelrække til den genererede CSV-fil",
+          "panellog_xml_filename": "XML-filens navn (og sti)",
+          "panellog_csv_filename": "CSV-filens navn (og sti)",
+          "panellog_reverse_order": "Vend rækkefølgen af output",
+          "panellog_max_entries": "Vis kun de seneste X logposter"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralen",
+        "data": {
+          "siren_sounding": "Liste over udløsere for sirenen",
+          "panel_state_notifications": "Liste over udløsere for Home Assistant-notifikationer"
+        }
+      },
+      "parameters15": {
+        "description": "Hvis der er PIR-kamerasensorer, påvirker disse indstillinger behandlingen af de hentede billeder",
+        "title": "Video-/billedindstillinger for sensorkamera",
+        "data": {
+          "image_media_path": "Medieplacering til lagring af video, lyd og billeder (en relativ sti placeres i /config/media)",
+          "image_single_frame": "Opret ikke MP4-videoer; gem alle billeder separat"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Alarmforbindelse er allerede konfigureret",
+      "emulation_mode_error": "Forkert indstilling af emuleringstilstand",
+      "device_error": "Forbindelsen skal være Ethernet, seriel eller cloud",
+      "reconfigure_successful": "Omkonfiguration lykkedes",
+      "reauth_successful": "Ny godkendelse lykkedes",
+      "unknown": "Uventet eller ukendt fejl"
+    },
+    "error": {
+      "connection_type_invalid": "Skal være Ethernet, seriel eller cloud",
+      "settings_missing": "Vigtige indstillinger mangler",
+      "email_invalid": "E-mailadressen er ugyldig",
+      "settings_invalid": "Der er ugyldige indstillinger",
+      "emulation_mode_error": "Forkert indstilling af emuleringstilstand"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralen",
+        "data": {
+          "siren_sounding": "Liste over udløsere for sirenen",
+          "panel_state_notifications": "Liste over udløsere for Home Assistant-notifikationer",
+          "retry_connection_delay": "Forsinkelse (sekunder) mellem genindlæsningsforsøg"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralens zoner og sensorer",
+        "data": {
+          "motion_off_delay": "Forsinkelse før bevægelse/kamera slukkes (sekunder)",
+          "magnet_closed_delay": "Forsinkelse ved lukning af magnetisk/fastforbundet kontakt (sekunder)",
+          "emergency_off_delay": "Forsinkelse før røg/brand slukkes (sekunder)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Indstillinger for til- og frakobling af alarmcentralen",
+        "data": {
+          "arm_without_usercode": "Tilkobl normal alarm uden brugerkode (understøttes ikke af alle centraler)",
+          "arm_without_usercode_alarm_keypad": "Tilkobl alarmen fra tastaturet uden brugerkode (understøttes ikke af alle centraler)",
+          "arm_home_enabled": "Tilkobling hjemme aktiveret",
+          "arm_night_enabled": "Tilkobling om natten aktiveret",
+          "arm_away_instant": "„Tilkobl ude“ tilkobler øjeblikkeligt",
+          "arm_home_instant": "„Tilkobl hjemme“ tilkobler øjeblikkeligt",
+          "allow_remote_arm": "Tillad tilkobling af centralen fra Home Assistant",
+          "allow_remote_disarm": "Tillad frakobling af centralen fra Home Assistant",
+          "allow_sensor_bypass": "Tillad, at hver sensor kan omgås"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralens logfil",
+        "data": {
+          "panellog_complete_event": "Opret en HA-hændelse, når handlingen er fuldført",
+          "panellog_logentry_event": "Opret en HA-hændelse for hver logpost",
+          "panellog_csv_add_title_row": "Tilføj en titelrække til den genererede CSV-fil",
+          "panellog_xml_filename": "XML-filens navn (og sti)",
+          "panellog_csv_filename": "CSV-filens navn (og sti)",
+          "panellog_reverse_order": "Vend rækkefølgen af output",
+          "panellog_max_entries": "Vis kun de seneste X logposter"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Indstillinger for alarmcentralen",
+        "data": {
+          "siren_sounding": "Liste over udløsere for sirenen",
+          "panel_state_notifications": "Liste over udløsere for Home Assistant-notifikationer"
+        }
+      },
+      "parameters15": {
+        "description": "Hvis der er PIR-kamerasensorer, påvirker disse indstillinger behandlingen af de hentede billeder",
+        "title": "Video-/billedindstillinger for sensorkamera",
+        "data": {
+          "image_media_path": "Medieplacering til lagring af video, lyd og billeder (en relativ sti placeres i /config/media)",
+          "image_single_frame": "Opret ikke MP4-videoer; gem alle billeder separat"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Tilkobl {entity_name} ude",
+      "arm_home": "Tilkobl {entity_name} hjemme",
+      "arm_night": "Tilkobl {entity_name} om natten",
+      "arm_vacation": "Tilkobl {entity_name} på ferie",
+      "disarm": "Frakobl {entity_name}",
+      "trigger": "Udløs {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} er blevet udløst",
+      "is_disarmed": "{entity_name} er frakoblet",
+      "is_armed_home": "{entity_name} er tilkoblet hjemme",
+      "is_armed_away": "{entity_name} er tilkoblet ude",
+      "is_armed_night": "{entity_name} er tilkoblet om natten",
+      "is_armed_vacation": "{entity_name} er tilkoblet på ferie"
+    },
+    "extra_fields": {
+      "code": "Kode",
+      "for": "for"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} udløst",
+      "disarmed": "{entity_name} frakoblet",
+      "armed_home": "{entity_name} tilkoblet hjemme",
+      "armed_away": "{entity_name} tilkoblet ude",
+      "armed_night": "{entity_name} tilkoblet om natten",
+      "armed_vacation": "{entity_name} tilkoblet på ferie"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Hent hændelseslog",
+      "description": "Hent alarmcentralens hændelseslog.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Navn på Visonic-centralen."
+        },
+        "code": {
+          "name": "Brugerkode",
+          "description": "En valgfri alarmbrugerkode (afhængigt af dine indstillinger), der sendes til centralen."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Send kommando",
+      "description": "Send en kommando til alarmcentralen.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Navn (entitets-id) på Visonic-centralen."
+        },
+        "command": {
+          "name": "Centralens kommando",
+          "description": "Kommandoen, der skal sendes til centralen („Tilkobl ude“, „Tilkobl ude øjeblikkeligt“, „Tilkobl hjemme“, „Tilkobl hjemme øjeblikkeligt“, „Frakobl“, „Udløs“, „Lydløs“, „Nødsituation“, „Panik“, „Brand“)."
+        },
+        "code": {
+          "name": "Brugerkode",
+          "description": "En valgfri alarmbrugerkode (afhængigt af dine indstillinger), der sendes til centralen."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Kommandokontakt",
+      "description": "Send en kontaktkommando til en kontaktenhed.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-kontakt",
+          "description": "Navnet på Visonic-kontakten. Der skelnes mellem store og små bogstaver, og feltet er obligatorisk. „switch.“ er valgfrit."
+        },
+        "switch_command": {
+          "name": "Kontaktkommando",
+          "description": "Kontaktkommando: fra, til, dæmp, øg lysstyrken."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Genforbindelse til centralen",
+      "description": "Opret forbindelse til alarmcentralen igen efter et tidligere problem.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Navn på Visonic-centralen."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Oplysninger om centralens sensorer og kontakter",
+      "description": "Hent alarmcentralens sensor- og kontaktlister samt åbne sensorer, sensorer med lavt batteri og omgåede sensorer.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Navn på Visonic-centralen."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Hent billede/video fra sensor",
+      "description": "Hent billede/video fra sensoren. Dette virker kun, hvis sensoren er et PIR-kamera.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Navn på Visonic-sensoren."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Varighed (længden af optaget video) i sekunder; angiv 0 for et stillbillede."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Omgå sensor",
+      "description": "Omgå og tilkobl en Visonic-sensor igen.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Navnet på Visonic-sensoren, der skal omgås. Der skelnes mellem store og små bogstaver, og feltet er obligatorisk. „binary_sensor.“ er valgfrit."
+        },
+        "bypass": {
+          "name": "Omgåelseskommando",
+          "description": "Til at omgå eller tilkoble en sensor igen."
+        },
+        "code": {
+          "name": "Brugerkode",
+          "description": "En valgfri alarmbrugerkode (afhængigt af dine indstillinger), der sendes til centralen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          },
+          "name": {
+            "name": "Navn"
+          },
+          "type": {
+            "name": "Type",
+            "state": {
+              "dimmer": "Lysdæmperkontakt",
+              "onoff": "Tænd/sluk-kontakt"
+            }
+          },
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "location": {
+            "name": "Placering",
+            "state": {
+              "attic": "Loft",
+              "back_door": "Bagindgang",
+              "basement": "Kælder",
+              "bathroom": "Badeværelse",
+              "bedroom": "Soveværelse",
+              "child_room": "Børneværelse",
+              "conservatory": "Udestue",
+              "play_room": "Legeværelse",
+              "dining_room": "Spisestue",
+              "downstairs": "Underetage",
+              "emergency": "Nødsituation",
+              "fire": "Brand",
+              "front_door": "Hoveddør",
+              "garage": "Garage",
+              "garage_door": "Garageport",
+              "guest_room": "Gæsteværelse",
+              "hall": "Gang",
+              "kitchen": "Køkken",
+              "laundry_room": "Bryggers",
+              "living_room": "Stue",
+              "master_bathroom": "Stort badeværelse",
+              "master_bedroom": "Stort soveværelse",
+              "office": "Kontor",
+              "upstairs": "Ovenpå",
+              "utility_room": "Bryggers",
+              "yard": "Have",
+              "custom_1": "Brugerdefineret 1",
+              "custom_2": "Brugerdefineret 2",
+              "custom_3": "Brugerdefineret 3",
+              "custom_4": "Brugerdefineret 4",
+              "custom_5": "Brugerdefineret 5",
+              "not_installed": "Ikke installeret"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Tilkoblet",
+          "bypass": "Omgå"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          },
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          },
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          },
+          "emulationmode": {
+            "name": "Emuleringstilstand",
+            "state": {
+              "unknown": "Ukendt",
+              "cloud": "Visonic-cloudserver",
+              "problem": "Problem",
+              "starting": "Starter",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (brokoblet)",
+              "download": "Hent EPROM",
+              "stopped": "Integration stoppet",
+              "minimal_only": "Minimal forbindelse til centralen"
+            }
+          },
+          "state": {
+            "name": "Centralens tilstand",
+            "state": {
+              "unknown": "Ukendt",
+              "disarmed": "Frakoblet",
+              "arming_home": "Tilkobler hjemme",
+              "arming_away": "Tilkobler ude",
+              "entry_delay": "Indgangsforsinkelse",
+              "armed_home": "Tilkoblet hjemme",
+              "armed_away": "Tilkoblet ude",
+              "armed_home_bypass": "Tilkoblet hjemme (omgåelse)",
+              "armed_away_bypass": "Tilkoblet ude (omgåelse)",
+              "armed_home_instant": "Tilkoblet hjemme (øjeblikkeligt)",
+              "armed_away_instant": "Tilkoblet ude (øjeblikkeligt)",
+              "entry_delay_instant": "Indgangsforsinkelse (øjeblikkelig)",
+              "user_test": "Brugertest",
+              "downloading": "Henter EPROM",
+              "installer": "Installatør",
+              "triggered": "Udløst"
+            }
+          },
+          "ready": {
+            "name": "Central klar",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Sabotagealarm fra centralen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "memory": {
+            "name": "Centralalarm i hukommelsen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Central omgået",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Ingen alarm",
+              "intruder": "Indtrænger",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nødsituation",
+              "gas": "Gas",
+              "flood": "Oversvømmelse"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Ingen problemer",
+              "general": "Generel",
+              "communication": "Kommunikation mistet",
+              "battery": "Batteri",
+              "power": "Strøm",
+              "jamming": "Jamming",
+              "telephone": "Telefonlinjefejl"
+            }
+          },
+          "lasteventname": {
+            "name": "Seneste hændelses navn"
+          },
+          "lasteventaction": {
+            "name": "Seneste hændelses handling"
+          },
+          "lasteventpartition": {
+            "name": "Seneste hændelses partition"
+          },
+          "lasteventtime": {
+            "name": "Seneste hændelses tidspunkt"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Forbindelse",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Antal afbrydelser"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "Fortløbende mislykkede genforbindelser"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Årsag til seneste mislykkede genforbindelse"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Ingen problemer",
+              "general": "Generel",
+              "communication": "Kommunikation mistet",
+              "battery": "Batteri",
+              "power": "Strøm",
+              "jamming": "Jamming",
+              "telephone": "Telefonlinjefejl"
+            }
+          },
+          "lasteventname": {
+            "name": "Seneste hændelses navn"
+          },
+          "lasteventaction": {
+            "name": "Seneste hændelses handling"
+          },
+          "lasteventpartition": {
+            "name": "Seneste hændelses partition"
+          },
+          "lasteventtime": {
+            "name": "Seneste hændelses tidspunkt"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-id"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "panel": {
+            "name": "Central-id"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "panel": {
+            "name": "Central-id"
+          },
+          "zone_trouble": {
+            "name": "Zoneproblem",
+            "state": {
+              "none": "Nej",
+              "tamper": "Sabotage",
+              "jamming": "Radiofrekvensforstyrrelse",
+              "comm_failure": "Kommunikationsfejl",
+              "line_failure": "Ledningsfejl",
+              "fuse": "Sikringsproblem",
+              "not_active": "Sensor inaktiv",
+              "ac_failure": "Fejl i netforsyningen"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "panel": {
+            "name": "Central-id"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "panel": {
+            "name": "Central-id"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "panel": {
+            "name": "Central-id"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Enhedsnavn"
+          },
+          "zone_name_panel": {
+            "name": "Zonenavn (central)"
+          },
+          "zone_name": {
+            "name": "Zonenavn",
+            "state": {
+              "attic": "Loft",
+              "back_door": "Bagindgang",
+              "basement": "Kælder",
+              "bathroom": "Badeværelse",
+              "bedroom": "Soveværelse",
+              "child_room": "Børneværelse",
+              "conservatory": "Udestue",
+              "play_room": "Legeværelse",
+              "dining_room": "Spisestue",
+              "downstairs": "Underetage",
+              "emergency": "Nødsituation",
+              "fire": "Brand",
+              "front_door": "Hoveddør",
+              "garage": "Garage",
+              "garage_door": "Garageport",
+              "guest_room": "Gæsteværelse",
+              "hall": "Gang",
+              "kitchen": "Køkken",
+              "laundry_room": "Bryggers",
+              "living_room": "Stue",
+              "master_bathroom": "Stort badeværelse",
+              "master_bedroom": "Stort soveværelse",
+              "office": "Kontor",
+              "upstairs": "Ovenpå",
+              "utility_room": "Bryggers",
+              "yard": "Have",
+              "custom_1": "Brugerdefineret 1",
+              "custom_2": "Brugerdefineret 2",
+              "custom_3": "Brugerdefineret 3",
+              "custom_4": "Brugerdefineret 4",
+              "custom_5": "Brugerdefineret 5",
+              "not_installed": "Ikke installeret"
+            }
+          },
+          "zone_type": {
+            "name": "Zonetype",
+            "state": {
+              "non-alarm": "Ingen alarm",
+              "emergency": "Nødsituation",
+              "flood": "Oversvømmelse",
+              "gas": "Gas",
+              "delay_1": "Forsinkelse 1",
+              "delay_2": "Forsinkelse 2",
+              "interior_follow": "Indendørs med følgefunktion",
+              "perimeter": "Perimeter",
+              "perimeter_follow": "Perimeter med følgefunktion",
+              "24_hours_silent": "24 timer lydløs",
+              "24_hours_audible": "24 timer hørbar",
+              "fire": "Brand",
+              "interior": "Indendørs",
+              "home_delay": "Forsinkelse i hjemmetilstand",
+              "temperature": "Temperatur",
+              "outdoor": "Udendørs",
+              "undefined": "Udefineret"
+            }
+          },
+          "zone_missing": {
+            "name": "Zone mangler (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_oneway": {
+            "name": "Envejszone (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_inactive": {
+            "name": "Zone inaktiv (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_trouble": {
+            "name": "Zoneproblem",
+            "state": {
+              "none": "Nej",
+              "tamper": "Sabotage",
+              "jamming": "Radiofrekvensforstyrrelse",
+              "comm_failure": "Kommunikationsfejl",
+              "line_failure": "Ledningsfejl",
+              "fuse": "Sikringsproblem",
+              "not_active": "Sensor inaktiv",
+              "ac_failure": "Fejl i netforsyningen"
+            }
+          },
+          "zone_chime": {
+            "name": "Zonesignal",
+            "state": {
+              "chime_off": "Klokkelyd fra",
+              "melody_chime": "Melodisk klokkelyd",
+              "zone_name_chime": "Lydsignal for zonenavn"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Slukketid for zonebevægelse"
+          },
+          "zone_temperature": {
+            "name": "Zonetemperatur"
+          },
+          "zone_lux": {
+            "name": "Zonens lysstyrke"
+          },
+          "visonic_device": {
+            "name": "Zoneenheds-id"
+          },
+          "battery_level": {
+            "name": "Batteriniveau"
+          },
+          "last_tripped_time": {
+            "name": "Tidspunkt for zoneudløsning",
+            "state": {
+              "unknown": "Endnu ikke udløst"
+            }
+          },
+          "panel": {
+            "name": "Central-id"
+          },
+          "device_tamper": {
+            "name": "Sabotage af enhed",
+            "state": {
+              "false": "God",
+              "true": "Advarsel",
+              "undefined": "Udefineret"
+            }
+          },
+          "device_tripped": {
+            "name": "Enhed udløst",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "device_armed": {
+            "name": "Enhed tilkoblet",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "sensor_type": {
+            "name": "Sensortype",
+            "state": {
+              "magnet": "Magnet",
+              "motion": "PIR-bevægelsessensor",
+              "camera": "PIR-kamera",
+              "wired": "Kablet",
+              "smoke": "Røg",
+              "flood": "Oversvømmelse",
+              "gas": "Gas",
+              "vibration": "Vibration",
+              "shock": "Stød",
+              "temperature": "Temperatur",
+              "sound": "Lyd",
+              "unknown": "Ukendt"
+            }
+          },
+          "zone_open": {
+            "name": "Zone åben",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_tamper": {
+            "name": "Zonesabotage",
+            "state": {
+              "false": "God",
+              "true": "Advarsel",
+              "undefined": "Udefineret"
+            }
+          },
+          "lasteventname": {
+            "name": "Seneste hændelses navn"
+          },
+          "lasteventaction": {
+            "name": "Seneste hændelses handling"
+          },
+          "lasteventpartition": {
+            "name": "Seneste hændelses partition"
+          },
+          "lasteventtime": {
+            "name": "Seneste hændelses tidspunkt"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Ingen alarm",
+              "intruder": "Indtrænger",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nødsituation",
+              "gas": "Gas",
+              "flood": "Oversvømmelse",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Kodeformat",
+            "state": {
+              "text": "Tekst",
+              "number": "Nummer"
+            }
+          },
+          "changed_by": {
+            "name": "Ændret af"
+          },
+          "code_arm_required": {
+            "name": "Kode til tilkobling",
+            "state": {
+              "true": "Påkrævet",
+              "false": "Ikke påkrævet"
+            }
+          },
+          "emulationmode": {
+            "name": "Emuleringstilstand",
+            "state": {
+              "unknown": "Ukendt",
+              "cloud": "Visonic-cloudserver",
+              "problem": "Problem",
+              "starting": "Starter",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (brokoblet)",
+              "download": "Hent EPROM",
+              "stopped": "Integration stoppet",
+              "minimal_only": "Minimal forbindelse til centralen"
+            }
+          },
+          "state": {
+            "name": "Centralens tilstand",
+            "state": {
+              "unknown": "Ukendt",
+              "disarmed": "Frakoblet",
+              "arming_home": "Tilkobler hjemme",
+              "arming_away": "Tilkobler ude",
+              "entry_delay": "Indgangsforsinkelse",
+              "armed_home": "Tilkoblet hjemme",
+              "armed_away": "Tilkoblet ude",
+              "armed_home_bypass": "Tilkoblet hjemme (omgåelse)",
+              "armed_away_bypass": "Tilkoblet ude (omgåelse)",
+              "armed_home_instant": "Tilkoblet hjemme (øjeblikkeligt)",
+              "armed_away_instant": "Tilkoblet ude (øjeblikkeligt)",
+              "entry_delay_instant": "Indgangsforsinkelse (øjeblikkelig)",
+              "user_test": "Brugertest",
+              "downloading": "Henter EPROM",
+              "installer": "Installatør",
+              "triggered": "Udløst"
+            }
+          },
+          "ready": {
+            "name": "Central klar",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Sabotagealarm fra centralen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "battery_level": {
+            "name": "Batteriniveau"
+          },
+          "memory": {
+            "name": "Centralalarm i hukommelsen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Central omgået",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Alarm",
+            "state": {
+              "none": "Ingen alarm",
+              "intruder": "Indtrænger",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nødsituation",
+              "gas": "Gas",
+              "flood": "Oversvømmelse"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Ingen problemer",
+              "general": "Generel",
+              "communication": "Kommunikation mistet",
+              "battery": "Batteri",
+              "power": "Strøm",
+              "jamming": "Jamming",
+              "telephone": "Telefonlinjefejl"
+            }
+          },
+          "lasteventname": {
+            "name": "Seneste hændelses navn"
+          },
+          "lasteventaction": {
+            "name": "Seneste hændelses handling"
+          },
+          "lasteventpartition": {
+            "name": "Seneste hændelses partition"
+          },
+          "lasteventtime": {
+            "name": "Seneste hændelses tidspunkt"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Frakobl",
+        "arm_home": "Tilkobl hjemme",
+        "arm_home_instant": "Tilkobl hjemme øjeblikkeligt",
+        "arm_home_bypass": "Tilkobl hjemme med omgåelse",
+        "arm_away": "Tilkobl ude",
+        "arm_away_instant": "Tilkobl ude øjeblikkeligt",
+        "arm_away_bypass": "Tilkobl ude med omgåelse",
+        "mute": "Slå sirenen fra",
+        "trigger": "Udløs sirene",
+        "fire": "Brandalarm",
+        "emergency": "Nødalarm",
+        "panic": "Panikalarm"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Aktiv",
+        "on": "Omgå"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Fra",
+        "on": "Til",
+        "dimmer": "Reducer lysstyrken",
+        "brighten": "Øg lysstyrken"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Indtrænger",
+        "tamper": "Sabotage",
+        "fire": "Brand",
+        "emergency": "Nødsituation",
+        "gas": "Gas",
+        "flood": "Oversvømmelse",
+        "switch": "Kontakt",
+        "panic": "Panik"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Sirenen lyder",
+        "panel_reset": "Nulstilling af centralsystem",
+        "invalid_pin": "Koden blev afvist af centralen",
+        "panel_operation": "Centralbetjening",
+        "connection_problem": "Forbindelsesproblemer",
+        "bypass_problem": "Problemer med sensoromgåelse",
+        "image_problem": "Problemer med billedhentning",
+        "eventlog_problem": "Problemer med hændelsesloggen",
+        "command_not_sent": "Kommandoen blev ikke sendt til centralen",
+        "switch_problem": "Kontaktproblem"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "Visonic-integrationen for {myname} er ikke forbundet til centralen."
+    },
+    "invalid_arm_state": {
+      "message": "Ugyldig: Tilkoblingstilstanden kan ikke indstilles til {option}. Tilladte tilstande: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Tilkoblingstilstanden er ikke defineret. Tilladte tilstande: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Frakobling blev anmodet uden en gyldig brugerkode: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "Visonic-konfigurationen har et {ident}-nummer {ref}, der ikke er entydigt. Kan ikke fortsætte, da det er ugyldigt."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Den første Visonic-forbindelse til central nummer {panel_id} mislykkedes."
+    },
+    "panel_authorisation_failure": {
+      "message": "Cloud-login mislykkedes for central nummer {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "Visonic-konfigurationen indeholder ikke et {ident}-nummer. Kan ikke fortsætte, da det er ugyldigt."
+    },
+    "invalid_config_entry": {
+      "message": "Visonic-konfigurationsposten mangler en forbindelsestype eller indeholder en type, der ikke understøttes."
+    },
+    "panel_coordinator_missing": {
+      "message": "Visonic-centralens koordinator for denne konfigurationspost blev ikke fundet under indlæsning."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Visonic-tjenesten {service}: entiteten er ugyldig."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Visonic-tjenesten {service}: entiteten er ikke knyttet til enheden {entity_id}"
+    },
+    "entity_not_in_registry": {
+      "message": "Visonic-tjenesten {service}: entiteten {entity_id} blev ikke fundet i registret"
+    },
+    "invalid_device_for_entity": {
+      "message": "Visonic-tjenesten {service}: ugyldig enhed for entiteten {entity_id}"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Visonic-tjenesten {service}: enheden {entity_id} er ikke knyttet til en konfigurationspost"
+    },
+    "service_operation_failed": {
+      "message": "Visonic-tjenesten {service} mislykkedes: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Visonic-tjenesten {service}: konfigurationspost for entiteten {entity_id} blev ikke fundet"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Opstart",
+        "system": "System",
+        "zone": "Zone",
+        "fob": "Fjernbetjening",
+        "user": "Bruger",
+        "pad": "Tastatur",
+        "siren": "Sirene",
+        "2pad": "2Pad",
+        "switch": "Kontakt",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Repeater",
+        "undefined": "Ukendt"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normal",
+        "001": "Indendørs alarm",
+        "002": "Perimeteralarm",
+        "003": "Forsinket alarm",
+        "004": "24-timers lydløs alarm",
+        "005": "24-timers hørbar alarm",
+        "006": "Sabotage",
+        "007": "Sabotage af kontrolpanelet",
+        "008": "Sabotagealarm",
+        "009": "Sabotagealarm",
+        "010": "Kommunikation mistet",
+        "011": "Panik fra fjernbetjeningen",
+        "012": "Panik fra kontrolpanelet",
+        "013": "Overfald",
+        "014": "Bekræft alarm",
+        "015": "Generelt problem",
+        "016": "Generelt problem afhjulpet",
+        "017": "Indendørs alarm genoprettet",
+        "018": "Perimeteralarm genoprettet",
+        "019": "Forsinkelse genoprettet",
+        "020": "24-timers lydløs alarm genoprettet",
+        "021": "24-timers hørbar alarm genoprettet",
+        "022": "Sabotage genoprettet",
+        "023": "Sabotage af kontrolpanelet genoprettet",
+        "024": "Sabotage genoprettet",
+        "025": "Sabotage genoprettet",
+        "026": "Kommunikation genoprettet",
+        "027": "Generel tilstand genoprettet",
+        "028": "Annuller alarm",
+        "029": "Problem afhjulpet",
+        "030": "Ikke i brug",
+        "031": "Seneste lukning",
+        "032": "Brand",
+        "033": "Brandalarm genoprettet",
+        "034": "Ikke aktiv",
+        "035": "Nødsituation",
+        "036": "Fjern bruger",
+        "037": "Frakobl Latchkey",
+        "038": "Bekræft nødalarm",
+        "039": "Overvågning (inaktiv)",
+        "040": "Overvågning genoprettet (aktiv)",
+        "041": "Lavt batteri",
+        "042": "Batteri genoprettet",
+        "043": "Strømsvigt",
+        "044": "Strømforsyning genoprettet",
+        "045": "Lavt batteri i kontrolpanelet",
+        "046": "Kontrolpanelets batteri genoprettet",
+        "047": "Radiofrekvensforstyrrelse",
+        "048": "Radiofrekvensforstyrrelse genoprettet",
+        "049": "Kommunikationsfejl",
+        "050": "Kommunikation genoprettet",
+        "051": "Telefonlinjefejl",
+        "052": "Telefonlinje genoprettet",
+        "053": "Automatisk test",
+        "054": "Sikringsfejl",
+        "055": "Sikring genoprettet",
+        "056": "Lavt batteri i fjernbetjeningen",
+        "057": "Fjernbetjeningens batteri genoprettet",
+        "058": "Teknikernulstilling",
+        "059": "Batteri frakoblet",
+        "060": "Lavt batteri i envejs tastatur",
+        "061": "Batteri i envejs tastatur genoprettet",
+        "062": "Envejs tastatur inaktivt",
+        "063": "Envejs tastatur aktivt",
+        "064": "Lavt batteri bekræftet",
+        "065": "Rengør mig",
+        "066": "Brandproblem",
+        "067": "Lavt batteri",
+        "068": "Batteri genoprettet",
+        "069": "Strømsvigt",
+        "070": "Strømforsyning genoprettet",
+        "071": "Overvågning (inaktiv)",
+        "072": "Overvågning genoprettet (aktiv)",
+        "073": "Gasadvarsel",
+        "074": "Gasadvarsel genoprettet",
+        "075": "Gasproblem",
+        "076": "Gasproblem afhjulpet",
+        "077": "Oversvømmelsesadvarsel",
+        "078": "Oversvømmelsesadvarsel genoprettet",
+        "079": "X-10-problem",
+        "080": "X-10-problem afhjulpet",
+        "081": "Tilkoblet hjemme",
+        "082": "Tilkoblet ude",
+        "083": "Hurtig tilkobling hjemme",
+        "084": "Hurtig tilkobling ude",
+        "085": "Frakoblet",
+        "086": "Automatisk tilkobling mislykkedes",
+        "087": "Åbn testtilstand",
+        "088": "Afslut testtilstand",
+        "089": "Gennemtving tilkobling",
+        "090": "Automatisk tilkobling",
+        "091": "Tilkobl øjeblikkeligt",
+        "092": "Omgå",
+        "093": "Tilkobling mislykkedes",
+        "094": "Dør åben",
+        "095": "Kommunikation oprettet af kontrolpanelet",
+        "096": "Systemnulstilling",
+        "097": "Installatørprogrammering",
+        "098": "Forkert adgangskode",
+        "099": "Ikke en systemhændelse",
+        "100": "Ikke en systemhændelse",
+        "101": "Advarsel om ekstrem varme",
+        "102": "Advarsel om ekstrem varme genoprettet",
+        "103": "Frostadvarsel",
+        "104": "Frostadvarsel genoprettet",
+        "105": "Advarsel om lav temperatur for personer",
+        "106": "Advarsel om lav temperatur for personer genoprettet",
+        "107": "Advarsel om høj temperatur for personer",
+        "108": "Advarsel om høj temperatur for personer genoprettet",
+        "109": "Problem med temperatursensor",
+        "110": "Problem med temperatursensor afhjulpet",
+        "111": "PIR-maskering",
+        "112": "PIR-maskering genoprettet",
+        "113": "Lavt batteri i repeater",
+        "114": "Repeaterens batteri genoprettet",
+        "115": "Repeater inaktiv",
+        "116": "Repeater aktiv igen",
+        "117": "Sabotage af repeater",
+        "118": "Sabotage af repeater genoprettet",
+        "119": "Sirenetest afsluttet",
+        "120": "Enhedstest afsluttet",
+        "121": "Problem med envejs kommunikation",
+        "122": "Problem med envejs kommunikation afhjulpet",
+        "123": "Udendørs sensoralarm",
+        "124": "Udendørs sensoralarm genoprettet",
+        "125": "Vagtsensor udløste alarm",
+        "126": "Vagtsensorens alarm genoprettet",
+        "127": "Ændring af dato og klokkeslæt",
+        "128": "System lukket ned",
+        "129": "System startet",
+        "130": "Mistet påmindelse",
+        "131": "Test af personlig sender mislykkedes",
+        "132": "Grundlæggende tastatur inaktivt",
+        "133": "Grundlæggende tastatur aktivt igen",
+        "134": "Sabotage af grundlæggende tastatur",
+        "135": "Sabotage af grundlæggende tastatur genoprettet",
+        "136": "Varme",
+        "137": "Varme genoprettet",
+        "138": "LE-varmeproblem",
+        "139": "Kuliltealarm",
+        "140": "Kuliltealarm genoprettet",
+        "141": "Kulilteproblem",
+        "142": "Kulilteproblem afhjulpet",
+        "143": "Afslut installatørtilstand",
+        "144": "Åbn installatørtilstand",
+        "145": "Problem med selvtest",
+        "146": "Selvtest genoprettet",
+        "147": "Bekræft panikhændelse",
+        "148": "ikke relevant",
+        "149": "Udholdenhedstest mislykkedes",
+        "150": "Brandtest mislykkedes",
+        "151": "Gastest mislykkedes"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Konfigurerede centraler",
+      "connection_types": "Forbindelsestyper",
+      "cloud_api_connection": "PowerManage-forbindelse",
+      "panel_reporting": "Central rapporterer",
+      "direct_panel_connection": "Direkte forbindelse til centralen"
+    }
+  }
+}

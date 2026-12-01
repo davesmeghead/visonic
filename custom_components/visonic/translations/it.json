@@ -1,1348 +1,1357 @@
 {
-    "title": "Configurazione Allarme Visonic",
-    "config": {
-        "abort": {
-            "already_configured": "Errore: Connessione al Pannello di Allarme gi\u00E0 configurata",
-            "device_error": "Errore: il dispositivo deve essere Ethernet, Serial o Cloud",
-            "emulation_mode_error": "Errore: impostazione modalit\u00E0 emulazione non corretta",
-            "settings_missing": "Errore: importazione impostazioni dal file yaml ma mancano impostazioni essenziali",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-            "unknown": "Errore sconosciuto",
-			"reconfigure_successful": "Reconfiguration Successful",
-			"reauth_successful": "Reauthorisation Successful",
-			"already_in_progress": "Panel configuration already in progress",
-			"exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-			"download_code_invalid": "The download code is invalid",
-			"select_entity_invalid": "The baud select entity is invalid"
-        },
-        "error": {
-            "connection_type_invalid": "Deve essere Ethernet, Serial o Cloud",
-            "emulation_mode_error": "Impostazione modalit\u00E0 emulazione non corretta",
-  		    "cannot_connect_timeout": "Connection timed out. Ensure the device is online",
-			"cannot_connect_refused": "Connection refused",
-			"already_in_progress": "Panel configuration already in progress",
-            "settings_missing": "Essential settings are missing",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-			"exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-			"download_code_invalid": "The download code is invalid",
-			"select_entity_invalid": "The baud select entity is invalid"
-        },
-        "step": {
-            "device": {
-                "description": "Inserisci il tipo di dispositivo e il numero del pannello",
-                "title": "Connessione",
-                "data": {
-                    "type": "Ethernet, Serial o Cloud",
-                    "panel_number": "Numero del Pannello (se hai solo 1 pannello lascia questo valore su 0)"
-                }
-            },
-            "device_no_panel": {
-                "description": "Inserisci il tipo di dispositivo e il numero del pannello",
-                "title": "Connessione",
-                "data": {
-                    "type": "Ethernet, Serial o Cloud"
-                }
-            },
-            "form_ethernet": {
-                "description": "Inserisci le impostazioni Ethernet",
-                "title": "Configurazione Ethernet",
-                "data": {
-                    "host": "Indirizzo Host",
-                    "port": "Porta",
-					"esphome_entity_select": "ESPHome Baud Entity (PowerMaster only)",
-                    "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-                    "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
-                    "emulation_mode": "Modalit\u00E0 Emulazione"
-                }
-            },
-            "form_serial": {
-                "description": "Inserisci le impostazioni Serial",
-                "title": "Configurazione Serial",
-                "data": {
-                    "path": "Percorso Serial",
-                    "baud": "Velocit\u00E0 di Trasmissione",
-                    "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-                    "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
-                    "emulation_mode": "Modalit\u00E0 Emulazione"
-                }
-            },
-            "form_cloud": {
-                "description": "Enter your Visonic Cloud Server Settings",
-                "title": "Visonic Cloud Server Configuration",
-                "data": {
-                    "external_url": "Server URL (e.g. visonic.tycomonitor.com)",
-                    "email": "Login Email",
-                    "password": "Login Password",
-                    "code": "Panel User Code",
-                    "panel_serial": "Panel Serial ID (6 characters, leave blank for 1st panel)",
-					"scan_interval": "The period of time between polling the cloud server (seconds)",
-					"enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads",
-                    "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-                    "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)"
-                }
-            },
-  		    "form_powerlink": {
-				"description": "Powerlink settings.",
-				"title": "Visonic Security System",
-                "data": {
-                    "show_eeprom_attributes": "Mostra i Dati EPROM negli Attributi dell'Allarme",
-                    "user_code_slot": "Panel User Code for Commands",
-					"enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads",
-                    "download_code": "EPROM Codice di Download"
-                }
-			},
-  		    "discovery_confirm": {
-				"description": "Do you want to add the Visonic Alarm Panel to Home Assistant?\n\nIt will be added with a 'full use' configuration.",
-				"title": "Visonic Security System"
-			},
-  		    "zeroconf_confirm": {
-				"description": "Do you want to add the Visonic Alarm Panel ({name}) to Home Assistant?\n\nIt will be added with a {usage} configuration.",
-				"title": "Visonic Security System"
-			},
-            "parameters10": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "siren_sounding": "Elenco dei trigger per la sirena",
-                    "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant",
-                    "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
-                }
-            },
-            "parameters11": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
-                    "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
-                    "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
-                }
-            },
-            "parameters12": {
-                "description": "",
-                "title": "Impostazioni Inserimento/Disinserimento del Pannello di Allarme",
-                "data": {
-                    "arm_without_usercode": "Attiva senza codice utente (non supportato da tutti i pannelli)",
-					"arm_without_usercode_alarm_keypad": "Arm Keypad Alarm without User Code (not supported by all panels)",
-                    "arm_home_enabled": "Inserimento modalit\u00E0 Casa abilitata",
-                    "arm_night_enabled": "Inserimento modalit\u00E0 Notte abilitata",
-                    "arm_away_instant": "Inserimento modalit\u00E0 Assente istantanea",
-                    "arm_home_instant": "Inserimento modalit\u00E0 Casa istantanea",
-                    "allow_remote_arm": "Consenti inserimento da remoto da Home Assistant",
-                    "allow_remote_disarm": "Consenti disinserimento da remoto da Home Assistant",
-                    "allow_sensor_bypass": "Consenti di bypassare ogni sensore"
-                }
-            },
-            "parameters13": {
-                "description": "",
-                "title": "Impostazioni File di Log Pannello di Allarme",
-                "data": {
-                    "panellog_complete_event": "Genera un evento HA alla conclusione",
-                    "panellog_logentry_event": "Genera un evento HA per ogni voce di log",
-                    "panellog_csv_add_title_row": "Aggiungi una riga di intestazione al file CSV generato",
-                    "panellog_xml_filename": "Nome del file XML (e percorso)",
-                    "panellog_csv_filename": "Nome del file CSV (e percorso)",
-                    "panellog_reverse_order": "Inverti l'ordine di uscita",
-                    "panellog_max_entries": "Mostra solo le X voci di log più recenti"
-                }
-            },
-            "parameters14": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "siren_sounding": "Elenco dei trigger per la sirena",
-                    "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant"
-                }
-            },
-            "parameters15": {
-                "description": "If PIR Camera Sensors are available, these settings influence how the retrieved images are processed",
-                "title": "Sensor Camera Video/Image Settings",
-                "data": {
-                    "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
-                    "image_single_frame": "Do not create mp4 videos, keep all images separate"
-                }
-            }
-        }
+  "title": "Configurazione Allarme Visonic",
+  "config": {
+    "abort": {
+      "already_configured": "Errore: Connessione al Pannello di Allarme già configurata",
+      "device_error": "Errore: il dispositivo deve essere Ethernet, Serial o Cloud",
+      "emulation_mode_error": "Errore: impostazione modalità emulazione non corretta",
+      "settings_missing": "Errore: importazione impostazioni dal file yaml ma mancano impostazioni essenziali",
+      "email_invalid": "L’indirizzo e-mail non è valido",
+      "settings_invalid": "Sono presenti impostazioni non valide",
+      "unknown": "Errore sconosciuto",
+      "reconfigure_successful": "Riconfigurazione riuscita",
+      "reauth_successful": "Nuova autorizzazione riuscita",
+      "already_in_progress": "Configurazione della centrale già in corso",
+      "exclusion_list_invalid": "L’elenco di esclusione dei sensori o degli interruttori non è valido",
+      "download_code_invalid": "Il codice di download non è valido",
+      "select_entity_invalid": "L’entità di selezione della velocità baud non è valida"
     },
-    "options": {
-        "abort": {
-            "already_configured": "Connessione al Pannello di Allarme gi\u00E0 configurata",
-            "emulation_mode_error": "Impostazione modalit\u00E0 emulazione non corretta",
-            "device_error": "Il dispositivo deve essere Ethernet, Serial o Cloud",
-			"reconfigure_successful": "Reconfiguration Successful",
-			"reauth_successful": "Reauthorisation Successful",
-            "unknown": "Errore sconosciuto"
-        },
-        "error": {
-            "connection_type_invalid": "Deve essere Ethernet, Serial o Cloud",
-            "settings_missing": "Errore: importazione impostazioni dal file yaml ma mancano impostazioni essenziali",
-			"email_invalid": "The email address is invalid",
-			"settings_invalid": "There are invalid settings",
-            "emulation_mode_error": "Impostazione modalit\u00E0 emulazione non corretta"
-        },
-        "step": {
-            "parameters10": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "siren_sounding": "Elenco dei trigger per la sirena",
-                    "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant",
-                    "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
-                }
-            },
-            "parameters11": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
-                    "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
-                    "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
-                }
-            },
-            "parameters12": {
-                "description": "",
-                "title": "Impostazioni Inserimento/Disinserimento del Pannello di Allarme",
-                "data": {
-                    "arm_without_usercode": "Attiva senza codice utente (non supportato da tutti i pannelli)",
-					"arm_without_usercode_alarm_keypad": "Arm Keypad Alarm without User Code (not supported by all panels)",
-                    "arm_home_enabled": "Inserimento modalit\u00E0 Casa abilitata",
-                    "arm_night_enabled": "Inserimento modalit\u00E0 Notte abilitata",
-                    "arm_away_instant": "Inserimento modalit\u00E0 Assente istantanea",
-                    "arm_home_instant": "Inserimento modalit\u00E0 Casa istantanea",
-                    "allow_remote_arm": "Consenti inserimento da remoto da Home Assistant",
-                    "allow_remote_disarm": "Consenti disinserimento da remoto da Home Assistant",
-                    "allow_sensor_bypass": "Consenti di bypassare ogni sensore"
-                }
-            },
-            "parameters13": {
-                "description": "",
-                "title": "Impostazioni File di Log Pannello di Allarme",
-                "data": {
-                    "panellog_complete_event": "Genera un evento HA alla conclusione",
-                    "panellog_logentry_event": "Genera un evento HA per ogni voce di log",
-                    "panellog_csv_add_title_row": "Aggiungi una riga di intestazione al file CSV generato",
-                    "panellog_xml_filename": "Nome del file XML (e percorso)",
-                    "panellog_csv_filename": "Nome del file CSV (e percorso)",
-                    "panellog_reverse_order": "Inverti l'ordine di uscita",
-                    "panellog_max_entries": "Mostra solo le X voci di log più recenti"
-                }
-            },
-            "parameters14": {
-                "description": "",
-                "title": "Impostazioni Pannello di Allarme",
-                "data": {
-                    "siren_sounding": "Elenco dei trigger per la sirena",
-                    "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant"
-                }
-            },
-            "parameters15": {
-                "description": "If PIR Camera Sensors are available, these settings influence how the retrieved images are processed",
-                "title": "Sensor Camera Video/Image Settings",
-                "data": {
-                    "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
-                    "image_single_frame": "Do not create mp4 videos, keep all images separate"
-                }
-            }
-        }
+    "error": {
+      "connection_type_invalid": "Deve essere Ethernet, Serial o Cloud",
+      "emulation_mode_error": "Impostazione modalità emulazione non corretta",
+      "cannot_connect_timeout": "Connection timed out. Ensure the device is online",
+      "cannot_connect_refused": "Connessione rifiutata",
+      "already_in_progress": "Configurazione della centrale già in corso",
+      "settings_missing": "Mancano impostazioni essenziali",
+      "email_invalid": "L’indirizzo e-mail non è valido",
+      "settings_invalid": "Sono presenti impostazioni non valide",
+      "exclusion_list_invalid": "L’elenco di esclusione dei sensori o degli interruttori non è valido",
+      "download_code_invalid": "Il codice di download non è valido",
+      "select_entity_invalid": "L’entità di selezione della velocità baud non è valida"
     },
-    "device_automation": {
-        "action_type": {
-            "arm_away": "Arm {entity_name} Away",
-            "arm_home": "Arm {entity_name} Home",
-            "arm_night": "Arm {entity_name} Night",
-            "arm_vacation": "Arm {entity_name} Vacation",
-            "disarm": "Disarm {entity_name}",
-            "trigger": "Trigger {entity_name}"
-        },
-        "condition_type": {
-            "is_triggered": "{entity_name} is Triggered",
-            "is_disarmed": "{entity_name} is Disarmed",
-            "is_armed_home": "{entity_name} is Armed Home",
-            "is_armed_away": "{entity_name} is Armed Away",
-            "is_armed_night": "{entity_name} is Armed Night",
-            "is_armed_vacation": "{entity_name} is Armed Vacation"
-        },
-        "extra_fields": {
-            "code": "Code",
-            "for": "[%key:common::device_automation::extra_fields::for%]"
-        },
-        "trigger_type": {
-            "triggered": "{entity_name} Triggered",
-            "disarmed": "{entity_name} Disarmed",
-            "armed_home": "{entity_name} Armed Home",
-            "armed_away": "{entity_name} Armed Away",
-            "armed_night": "{entity_name} Armed Night",
-            "armed_vacation": "{entity_name} Armed Vacation"
+    "step": {
+      "device": {
+        "description": "Inserisci il tipo di dispositivo e il numero del pannello",
+        "title": "Connessione",
+        "data": {
+          "type": "Ethernet, Serial o Cloud",
+          "panel_number": "Numero del Pannello (se hai solo 1 pannello lascia questo valore su 0)"
         }
-    },
-    "services": {
-        "alarm_panel_eventlog": {
-            "name": "Recupera Log Eventi",
-            "description": "Recupera il Log Eventi del Pannello di Allarme.",
-            "fields": {
-                "entity_id": {
-                    "name": "Pannello Visonic",
-                    "description": "Nome del pannello Visonic."
-                },
-                "code": {
-                    "name": "Codice Utente",
-                    "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
-                }
-            }
-        },
-        "alarm_panel_command": {
-            "name": "Invia Comando",
-            "description": "Invia un comando al Pannello di Allarme.",
-            "fields": {
-                "entity_id": {
-                    "name": "Pannello Visonic",
-                    "description": "Nome (ID entit\u00E0) del pannello Visonic."
-                },
-                "command": {
-                    "name": "Comando Pannello",
-                    "description": "Il comando da inviare al pannello ('Inserisci modalit\u00E0 Assente', 'Inserisci modalit\u00E0 Assente istantanea', 'Inserisci modalit\u00E0 Casa', 'Inserisci modalit\u00E0 Casa istantanea', 'Disinserisci', 'Inserisci allarme', 'Silenzia', 'Emergenza', 'Panico', 'Incendio')."
-                },
-                "code": {
-                    "name": "Codice Utente",
-                    "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
-                }
-            }
-        },
-        "alarm_panel_switch": {
-            "name": "Comando Switch",
-            "description": "Invia un comando Switch a un dispositivo Switch.",
-            "fields": {
-                "entity_id": {
-                    "name": "Interruttore Visonic Switch",
-                    "description": "Nome dell'interruttore Visonic Switch. Questo valore \u00E8 sensibile alle maiuscole e minuscole e obbligatorio. Il testo 'switch.' \u00E8 opzionale."
-                },
-                "switch_command": {
-                    "name": "Comando Switch",
-                    "description": "Comando Switch: Off, On, Diminuisci luminosit\u00E0, Aumenta luminosit\u00E0."
-                }
-            }
-        },
-        "alarm_panel_reconnect": {
-            "name": "Riconnessione Pannello",
-            "description": "Riconnettiti al Pannello di Allarme dopo un problema precedente.",
-            "fields": {
-                "entity_id": {
-                    "name": "Pannello Visonic",
-                    "description": "Nome del pannello Visonic."
-                }
-            }
-        },
-        "alarm_panel_zoneinfo": {
-            "name": "Panel Sensor and Switch information",
-            "description": "Retrieve the Sensor list, Switch list plus Open, Battery Low and Bypassed Sensors of the Alarm Panel.",
-            "fields": {
-                "entity_id": {
-                    "name": "Pannello Visonic",
-                    "description": "Nome del pannello Visonic."
-                }
-            }
-        },
-        "alarm_sensor_image": {
-            "name": "Recupera Immagine dal Sensore",
-            "description": "Recupera un'immagine dal Sensore, funziona solo se il Sensore \u00E8 una telecamera PIR.",
-            "fields": {
-                "entity_id": {
-                    "name": "Sensore Visonic",
-                    "description": "Nome del sensore Visonic."
-                },
-                "duration": {
-                    "name": "Duration",
-                    "description": "Duration (length of captured video) in seconds, set to 0 for still image."
-                }
-            }
-        },
-        "alarm_sensor_bypass": {
-            "name": "Bypass Sensore",
-            "description": "Bypassa e riattiva un sensore Visonic.",
-            "fields": {
-                "entity_id": {
-                    "name": "Sensore Visonic",
-                    "description": "Nome del sensore Visonic da bypassare. Questo valore \u00E8 sensibile alle maiuscole e minuscole e obbligatorio. Il testo 'binary_sensor.' \u00E8 opzionale."
-                },
-                "bypass": {
-                    "name": "Comando di Bypass",
-                    "description": "Un bypass opzionale ('True', 'On', 'Yes', 'Enable') o riattivazione ('False', 'Off', 'No', 'Disable'), il valore predefinito \u00E8 'Off' se non impostato."
-                },
-                "code": {
-                    "name": "Codice Utente",
-                    "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
-                }
-            }
+      },
+      "device_no_panel": {
+        "description": "Inserisci il tipo di dispositivo e il numero del pannello",
+        "title": "Connessione",
+        "data": {
+          "type": "Ethernet, Serial o Cloud"
         }
+      },
+      "form_ethernet": {
+        "description": "Inserisci le impostazioni Ethernet",
+        "title": "Configurazione Ethernet",
+        "data": {
+          "host": "Indirizzo Host",
+          "port": "Porta",
+          "esphome_entity_select": "Entità baud ESPHome (solo PowerMaster)",
+          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
+          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
+          "emulation_mode": "Modalità Emulazione"
+        }
+      },
+      "form_serial": {
+        "description": "Inserisci le impostazioni Serial",
+        "title": "Configurazione Serial",
+        "data": {
+          "path": "Percorso Serial",
+          "baud": "Velocità di Trasmissione",
+          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
+          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
+          "emulation_mode": "Modalità Emulazione"
+        }
+      },
+      "form_cloud": {
+        "description": "Inserisci le impostazioni del server cloud Visonic",
+        "title": "Configurazione server cloud Visonic",
+        "data": {
+          "external_url": "URL del server (ad es. visonic.tycomonitor.com)",
+          "email": "E-mail di accesso",
+          "password": "Password di accesso",
+          "code": "Codice utente della centrale",
+          "panel_serial": "ID seriale della centrale (6 caratteri; lascia vuoto per la prima centrale)",
+          "scan_interval": "Intervallo tra le interrogazioni del server cloud (secondi)",
+          "enable_keypad_alarm_entity": "Crea entità aggiuntive della centrale di allarme con tastiere",
+          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
+          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Impostazioni Powerlink.",
+        "title": "Sistema di sicurezza Visonic",
+        "data": {
+          "show_eeprom_attributes": "Mostra i Dati EPROM negli Attributi dell'Allarme",
+          "user_code_slot": "Codice utente della centrale per i comandi",
+          "enable_keypad_alarm_entity": "Crea entità aggiuntive della centrale di allarme con tastiere",
+          "download_code": "EPROM Codice di Download"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Vuoi aggiungere la centrale di allarme Visonic ({name}) a Home Assistant?\n\nVerrà aggiunta con una configurazione completa.",
+        "title": "Sistema di sicurezza Visonic"
+      },
+      "zeroconf_confirm": {
+        "description": "Vuoi aggiungere la centrale di allarme Visonic ({name}) a Home Assistant?\n\nVerrà aggiunta con una configurazione {usage}.",
+        "title": "Sistema di sicurezza Visonic"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "siren_sounding": "Elenco dei trigger per la sirena",
+          "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant",
+          "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
+          "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
+          "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Impostazioni Inserimento/Disinserimento del Pannello di Allarme",
+        "data": {
+          "arm_without_usercode": "Attiva senza codice utente (non supportato da tutti i pannelli)",
+          "arm_without_usercode_alarm_keypad": "Inserisci allarme dalla tastiera senza codice utente (non supportato da tutte le centrali)",
+          "arm_home_enabled": "Inserimento modalità Casa abilitata",
+          "arm_night_enabled": "Inserimento modalità Notte abilitata",
+          "arm_away_instant": "Inserimento modalità Assente istantanea",
+          "arm_home_instant": "Inserimento modalità Casa istantanea",
+          "allow_remote_arm": "Consenti inserimento da remoto da Home Assistant",
+          "allow_remote_disarm": "Consenti disinserimento da remoto da Home Assistant",
+          "allow_sensor_bypass": "Consenti di bypassare ogni sensore"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Impostazioni File di Log Pannello di Allarme",
+        "data": {
+          "panellog_complete_event": "Genera un evento HA alla conclusione",
+          "panellog_logentry_event": "Genera un evento HA per ogni voce di log",
+          "panellog_csv_add_title_row": "Aggiungi una riga di intestazione al file CSV generato",
+          "panellog_xml_filename": "Nome del file XML (e percorso)",
+          "panellog_csv_filename": "Nome del file CSV (e percorso)",
+          "panellog_reverse_order": "Inverti l'ordine di uscita",
+          "panellog_max_entries": "Mostra solo le X voci di log più recenti"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "siren_sounding": "Elenco dei trigger per la sirena",
+          "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "Se sono disponibili sensori con telecamera PIR, queste impostazioni influiscono sull’elaborazione delle immagini recuperate",
+        "title": "Impostazioni video/immagini della telecamera del sensore",
+        "data": {
+          "image_media_path": "Percorso multimediale in cui salvare video, audio e immagini (i percorsi relativi vengono inseriti in /config/media)",
+          "image_single_frame": "Non creare video MP4; mantieni separate tutte le immagini"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Connessione al Pannello di Allarme già configurata",
+      "emulation_mode_error": "Impostazione modalità emulazione non corretta",
+      "device_error": "Il dispositivo deve essere Ethernet, Serial o Cloud",
+      "reconfigure_successful": "Riconfigurazione riuscita",
+      "reauth_successful": "Nuova autorizzazione riuscita",
+      "unknown": "Errore sconosciuto"
     },
-    "entity": {
-  	    "switch": {
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"name": {
-						"name": "Name"
-					},
-					"type": {
-						"name": "Type",
-						"state": {
-							"dimmer" : "Dimmer Switch",
-							"onoff"  : "OnOff Switch"
-						}
-					},
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"location": {
-						"name": "Location",
-						"state": {
-							"attic"           : "Loft",
-							"back_door"       : "Back Doorway",
-							"basement"        : "Basement",
-							"bathroom"        : "Bathroom",
-							"bedroom"         : "Bedroom",
-							"child_room"      : "Child Room",
-							"conservatory"    : "Conservatory",
-							"play_room"       : "Play Room",
-							"dining_room"     : "Dining Room",
-							"downstairs"      : "Downstairs",
-							"emergency"       : "Emergency",
-							"fire"            : "Fire",
-							"front_door"      : "Front Door",
-							"garage"          : "Garage",
-							"garage_door"     : "Garage Door",
-							"guest_room"      : "Guest Room",
-							"hall"            : "Hall",
-							"kitchen"         : "Kitchen",
-							"laundry_room"    : "Laundry Room",
-							"living_room"     : "Living Room",
-							"master_bathroom" : "Master Bathroom",
-							"master_bedroom"  : "Master Bedroom",
-							"office"          : "Office",
-							"upstairs"        : "Upstairs",
-							"utility_room"    : "Utility Room",
-							"yard"            : "Yard",
-							"custom_1"        : "Custom 1",
-							"custom_2"        : "Custom 2",
-							"custom_3"        : "Custom 3",
-							"custom_4"        : "Custom 4",
-							"custom_5"        : "Custom 5",
-							"not_installed"   : "Not Installed"
-						}
-					}
-   			    }
-			}
-		},
-  	    "select": {
-	        "alarm_panel_key": {
-				"state": {
-					"armed": "Armed",
-					"bypass": "Bypassare"
-				},
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"visonic_device": {
-						"name": "Zone device ID"
-					}
-   			    }
-			}
-		},
-  	    "image": {
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"visonic_device": {
-						"name": "Zone device ID"
-					}
-   			    }
-			}
-		},
-  	    "sensor": {
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"emulationmode": {
-						"name": "Emulation Mode",
-						"state": {
-							"unknown": "Unknown",
-							"cloud": "Visonic Cloud Server",
-							"problem": "Problem",
-							"starting": "Starting",
-							"standard": "Standard",
-							"standard_plus": "Standard Plus",
-							"powerlink": "Powerlink",
-							"powerlink_bridged": "Powerlink (Bridged)",
-							"download": "Download EPROM",
-							"stopped": "Integration Stopped",
-							"minimal_only": "Minimal Panel Connection"
-						}
-					},
-					"state": {
-						"name": "Panel state",
-						"state": {
-							"unknown": "Unknown",
-							"disarmed": "Disarmed",
-							"arming_home": "Arming Home",
-							"arming_away": "Arming Away",
-							"entry_delay": "Entry Delay",
-							"armed_home": "Armed Home",
-							"armed_away": "Armed Away",
-							"armed_home_bypass": "Armed Home (Bypass)",
-							"armed_away_bypass": "Armed Away (Bypass)",
-							"armed_home_instant": "Armed Home (Instant)",
-							"armed_away_instant": "Armed Away (Instant)",
-							"entry_delay_instant": "Entry Delay (Instant)",
-							"user_test": "User Test",
-							"downloading": "Downloading EPROM",
-							"installer": "Installer",
-							"triggered": "Triggered"
-						}
-					},
-					"ready": {
-						"name": "Panel Ready",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"tamper": {
-						"name": "Panel Tamper Alarm",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"memory": {
-						"name": "Panel Alert in Memory",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"bypass": {
-						"name": "Panel Bypass",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"alarm": {
-					    "name" : "Allarme",
-						"state" : {
-							"none"     : "Nessun Allarme",
-							"intruder" : "Intruso",
-							"tamper"   : "Manomissione",
-							"panic"    : "Panico",
-							"fire"     : "Incendio",
-							"emergency": "Emergenza",
-							"gas"      : "Gas",
-							"flood"    : "Alluvione"
-						}
-					},
-					"trouble": {
-					    "name" : "Trouble",
-						"state" : {
-							"none"         : "No Trouble",
-							"general"      : "General",
-							"communication": "Communication Loss",
-							"battery"      : "Battery",
-							"power"        : "Power",
-							"jamming"      : "Jamming",
-							"telephone"    : "Telephone Line Failure"
-						}
-					},
-					"lasteventname": {
-					    "name" : "Last event name"
-					},
-					"lasteventaction": { 
-					    "name" : "Last event action"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event partition"
-					},
-					"lasteventtime": { 
-					    "name" : "Last event time"
-					}
-   			    }
-			}
-		},
-  	    "binary_sensor": {
-	        "connection": {
-	            "name": "Connessione",
-	            "state_attributes": {
-	                "disconnection_count": {
-	                    "name": "Numero di disconnessioni"
-	                },
-	                "consecutive_reconnect_failures": {
-	                    "name": "Errori consecutivi di riconnessione"
-	                },
-	                "last_reconnect_failure_reason": {
-	                    "name": "Motivo dell'ultimo errore di riconnessione"
-	                }
-	            }
-	        },
-	        "alarm_panel_key_panel_trouble": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					},
-					"trouble": {
-					    "name" : "Trouble",
-						"state" : {
-							"none"         : "No Trouble",
-							"general"      : "General",
-							"communication": "Communication Loss",
-							"battery"      : "Battery",
-							"power"        : "Power",
-							"jamming"      : "Jamming",
-							"telephone"    : "Telephone Line Failure"
-						}
-					},
-					"lasteventname": {
-					    "name" : "Last event name"
-					},
-					"lasteventaction": { 
-					    "name" : "Last event action"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event partition"
-					},
-					"lasteventtime": { 
-					    "name" : "Last event time"
-					}
-				}				
-			},
-	        "alarm_panel_key_panel_tamper": {
-				"state_attributes": {
-					"panel": {
-						"name": "Panel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_tamper": {
-				"state_attributes": {
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"device_name": {
-						"name": "Device name"
-					},
-					"panel": {
-						"name": "Panel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_trouble": {
-				"state_attributes": {
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"device_name": {
-						"name": "Device name"
-					},
-					"panel": {
-						"name": "Panel ID"
-					},
-					"zone_trouble": {
-						"name": "Zone Problem",
-						"state": {
-							"none"         : "No",
-							"tamper"       : "Tamper",
-							"jamming"      : "RF Jamming",
-							"comm_failure" : "Communication Failure",
-							"line_failure" : "Line Failure",
-							"fuse"         : "Fuse Problem",
-							"not_active"   : "Sensor Inactive",
-							"ac_failure"   : "Mains Supply Failure"
-						}
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_missing": {
-				"state_attributes": {
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"device_name": {
-						"name": "Device name"
-					},
-					"panel": {
-						"name": "Panel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_inactive": {
-				"state_attributes": {
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"device_name": {
-						"name": "Device name"
-					},
-					"panel": {
-						"name": "Panel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key_zone_oneway": {
-				"state_attributes": {
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"device_name": {
-						"name": "Device name"
-					},
-					"panel": {
-						"name": "Panel ID"
-					}
-				}				
-			},
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"device_name": {
-						"name": "Device name"
-					},
-					"zone_name_panel": {
-						"name": "Zone Name (Panel)"
-					},
-					"zone_name": {
-						"name": "Zone Name",
-						"state": {
-							"attic"           : "Loft",
-							"back_door"       : "Back Doorway",
-							"basement"        : "Basement",
-							"bathroom"        : "Bathroom",
-							"bedroom"         : "Bedroom",
-							"child_room"      : "Child Room",
-							"conservatory"    : "Conservatory",
-							"play_room"       : "Play Room",
-							"dining_room"     : "Dining Room",
-							"downstairs"      : "Downstairs",
-							"emergency"       : "Emergency",
-							"fire"            : "Fire",
-							"front_door"      : "Front Door",
-							"garage"          : "Garage",
-							"garage_door"     : "Garage Door",
-							"guest_room"      : "Guest Room",
-							"hall"            : "Hall",
-							"kitchen"         : "Kitchen",
-							"laundry_room"    : "Laundry Room",
-							"living_room"     : "Living Room",
-							"master_bathroom" : "Master Bathroom",
-							"master_bedroom"  : "Master Bedroom",
-							"office"          : "Office",
-							"upstairs"        : "Upstairs",
-							"utility_room"    : "Utility Room",
-							"yard"            : "Yard",
-							"custom_1"        : "Custom 1",
-							"custom_2"        : "Custom 2",
-							"custom_3"        : "Custom 3",
-							"custom_4"        : "Custom 4",
-							"custom_5"        : "Custom 5",
-							"not_installed"   : "Not Installed"
-						}
-					},
-					"zone_type": {
-						"name": "Zone type",
-						"state": {
-							"non-alarm"        : "Non Alarm",
-							"emergency"        : "Emergency",
-							"flood"            : "Flood",
-							"gas"              : "Gas",
-							"delay_1"          : "Delay 1",
-							"delay_2"          : "Delay 2",
-							"interior_follow"  : "Interior Follow",
-							"perimeter"        : "Perimeter",
-							"perimeter_follow" : "Perimeter Follow",
-							"24_hours_silent"  : "24 Hours Silent",
-							"24_hours_audible" : "24 Hours Audible",
-							"fire"             : "Fire",
-							"interior"         : "Interior",
-							"home_delay"       : "Home Delay",
-							"temperature"      : "Temperature",
-							"outdoor"          : "Outdoor",
-							"undefined"        : "Undefined"
-						}
-					},
-					"zone_missing": {
-						"name": "Zone Missing (Radio)",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"zone_oneway": {
-						"name": "Zone One-Way (Radio)",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"zone_inactive": {
-						"name": "Zone Inactive (Radio)",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"zone_trouble": {
-						"name": "Zone Problem",
-						"state": {
-							"none"         : "No",
-							"tamper"       : "Tamper",
-							"jamming"      : "RF Jamming",
-							"comm_failure" : "Communication Failure",
-							"line_failure" : "Line Failure",
-							"fuse"         : "Fuse Problem",
-							"not_active"   : "Sensor Inactive",
-							"ac_failure"   : "Mains Supply Failure"
-						}
-					},
-					"zone_chime": {
-						"name": "Zone Chime",
-						"state": {
-							"chime_off"       : "Chime Off",
-							"melody_chime"    : "Melody Chime",
-							"zone_name_chime" : "Zone Name Chime"
-						}
-					},
-					"zone_motion_off_time": {
-						"name": "Zone Motion Off Time"
-					},
-					"zone_temperature": {
-						"name": "Zone Temperature"
-					},
-					"zone_lux": {
-						"name": "Zone Luminance"
-					},
-					"visonic_device": {
-						"name": "Zone device ID"
-					},
-					"battery_level": {
-						"name": "Battery Level"
-					},
-					"last_tripped_time": {
-						"name": "Zone Tripped Time",
-						"state": {
-							"unknown": "Not Yet Tripped"
-						}
-					},
-					"panel": {
-						"name": "Panel ID"
-					},
-					"device_tamper": {
-						"name": "Device Tamper",
-						"state": {
-							"false": "Good",
-							"true": "Alert",
-							"undefined": "Undefined"
-						}
-					},
-					"device_tripped": {
-						"name": "Device Tripped",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"device_armed": {
-						"name": "Device Armed",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"sensor_type": {
-						"name": "Sensor Type",
-						"state": {
-							"magnet"     : "Magnet",
-							"motion"     : "Motion PIR",
-							"camera"     : "Camera PIR",
-							"wired"      : "Wired",
-							"smoke"      : "Smoke",
-							"flood"      : "Flood",
-							"gas"        : "Gas",
-							"vibration"  : "Vibration",
-							"shock"      : "Shock",
-							"temperature": "Temperature",
-							"sound"      : "Sound",
-							"unknown"    : "Unknown"
-						}
-					},
-					"zone_open": {
-						"name": "Zone Open",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"zone_tamper": {
-						"name": "Zone Tamper",
-						"state": {
-							"false": "Good",
-							"true": "Alert",
-							"undefined": "Undefined"
-						}
-					},
-					"lasteventname": {
-					    "name" : "Last event name"
-					},
-					"lasteventaction": { 
-					    "name" : "Last event action"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event partition"
-					},
-					"lasteventtime": { 
-					    "name" : "Last event time"
-					}
-				}				
-			}
-		},
-		"siren": {
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"alarm": {
-					    "name" : "Allarme",
-						"state" : {
-							"none"     : "Nessun Allarme",
-							"intruder" : "Intruso",
-							"tamper"   : "Manomissione",
-							"panic"    : "Panico",
-							"fire"     : "Incendio",
-							"emergency": "Emergenza",
-							"gas"      : "Gas",
-							"flood"    : "Alluvione",
-							"external" : "HomeAssistant"
-						}
-					}
-				}
-			}
-		},
-  	    "alarm_control_panel": {
-	        "alarm_panel_key": {
-				"state_attributes": {
-					"code_format": {
-						"name": "Code format",
-						"state": {
-							"text": "Text",
-							"number": "Number"
-						}
-					},
-					"changed_by": {
-						"name": "Changed by"
-					},
-					"code_arm_required": {
-						"name": "Code for arming",
-						"state": {
-							"true": "Required",
-							"false": "Not required"
-						}
-					},
-					"emulationmode": {
-						"name": "Emulation Mode",
-						"state": {
-							"unknown": "Unknown",
-							"cloud": "Visonic Cloud Server",
-							"problem": "Problem",
-							"starting": "Starting",
-							"standard": "Standard",
-							"standard_plus": "Standard Plus",
-							"powerlink": "Powerlink",
-							"powerlink_bridged": "Powerlink (Bridged)",
-							"download": "Download EPROM",
-							"stopped": "Integration Stopped",
-							"minimal_only": "Minimal Panel Connection"
-						}
-					},
-					"state": {
-						"name": "Panel state",
-						"state": {
-							"unknown": "Unknown",
-							"disarmed": "Disarmed",
-							"arming_home": "Arming Home",
-							"arming_away": "Arming Away",
-							"entry_delay": "Entry Delay",
-							"armed_home": "Armed Home",
-							"armed_away": "Armed Away",
-							"armed_home_bypass": "Armed Home (Bypass)",
-							"armed_away_bypass": "Armed Away (Bypass)",
-							"armed_home_instant": "Armed Home (Instant)",
-							"armed_away_instant": "Armed Away (Instant)",
-							"entry_delay_instant": "Entry Delay (Instant)",
-							"user_test": "User Test",
-							"downloading": "Downloading EPROM",
-							"installer": "Installer",
-							"triggered": "Triggered"
-						}
-					},
-					"ready": {
-						"name": "Panel Ready",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"tamper": {
-						"name": "Panel Tamper Alarm",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"battery_level": {
-						"name": "Battery Level"
-					},
-					"memory": {
-						"name": "Panel Alert in Memory",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"bypass": {
-						"name": "Panel Bypass",
-						"state": {
-							"false": "No",
-							"true": "Yes"
-						}
-					},
-					"alarm": {
-					    "name" : "Allarme",
-						"state" : {
-							"none"     : "Nessun Allarme",
-							"intruder" : "Intruso",
-							"tamper"   : "Manomissione",
-							"panic"    : "Panico",
-							"fire"     : "Incendio",
-							"emergency": "Emergenza",
-							"gas"      : "Gas",
-							"flood"    : "Alluvione"
-						}
-					},
-					"trouble": {
-					    "name" : "Trouble",
-						"state" : {
-							"none"         : "No Trouble",
-							"general"      : "General",
-							"communication": "Communication Loss",
-							"battery"      : "Battery",
-							"power"        : "Power",
-							"jamming"      : "Jamming",
-							"telephone"    : "Telephone Line Failure"
-						}
-					},
-					"lasteventname": {
-					    "name" : "Last event name"
-					},
-					"lasteventaction": { 
-					    "name" : "Last event action"
-					},
-					"lasteventpartition": { 
-					    "name" : "Last event partition"
-					},
-					"lasteventtime": { 
-					    "name" : "Last event time"
-					}
-				}
-	        }
-	    }
-	},
-    "selector": {
-        "alarm_command": {
-            "options": {
-                "disarm": "Disattiva",
-                "arm_home": "Attiva modalit\u00E0 Casa",
-                "arm_home_instant": "Attiva modalit\u00E0 Casa istantanea",
-                "arm_home_bypass": "Attiva modalit\u00E0 Casa Bypass",
-                "arm_away": "Attiva modalit\u00E0 Assente",
-                "arm_away_instant": "Attiva modalit\u00E0 Assente istantanea",
-                "arm_away_bypass": "Attiva modalit\u00E0 Assente Bypass",
-                "mute": "Mute Siren",
-                "trigger": "Trigger Siren",
-                "fire": "Incendio",
-                "emergency": "Emergenza",
-                "panic": "Panico"
-            }
+    "error": {
+      "connection_type_invalid": "Deve essere Ethernet, Serial o Cloud",
+      "settings_missing": "Errore: importazione impostazioni dal file yaml ma mancano impostazioni essenziali",
+      "email_invalid": "L’indirizzo e-mail non è valido",
+      "settings_invalid": "Sono presenti impostazioni non valide",
+      "emulation_mode_error": "Impostazione modalità emulazione non corretta"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "siren_sounding": "Elenco dei trigger per la sirena",
+          "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant",
+          "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
+          "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
+          "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Impostazioni Inserimento/Disinserimento del Pannello di Allarme",
+        "data": {
+          "arm_without_usercode": "Attiva senza codice utente (non supportato da tutti i pannelli)",
+          "arm_without_usercode_alarm_keypad": "Inserisci allarme dalla tastiera senza codice utente (non supportato da tutte le centrali)",
+          "arm_home_enabled": "Inserimento modalità Casa abilitata",
+          "arm_night_enabled": "Inserimento modalità Notte abilitata",
+          "arm_away_instant": "Inserimento modalità Assente istantanea",
+          "arm_home_instant": "Inserimento modalità Casa istantanea",
+          "allow_remote_arm": "Consenti inserimento da remoto da Home Assistant",
+          "allow_remote_disarm": "Consenti disinserimento da remoto da Home Assistant",
+          "allow_sensor_bypass": "Consenti di bypassare ogni sensore"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Impostazioni File di Log Pannello di Allarme",
+        "data": {
+          "panellog_complete_event": "Genera un evento HA alla conclusione",
+          "panellog_logentry_event": "Genera un evento HA per ogni voce di log",
+          "panellog_csv_add_title_row": "Aggiungi una riga di intestazione al file CSV generato",
+          "panellog_xml_filename": "Nome del file XML (e percorso)",
+          "panellog_csv_filename": "Nome del file CSV (e percorso)",
+          "panellog_reverse_order": "Inverti l'ordine di uscita",
+          "panellog_max_entries": "Mostra solo le X voci di log più recenti"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Impostazioni Pannello di Allarme",
+        "data": {
+          "siren_sounding": "Elenco dei trigger per la sirena",
+          "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant"
+        }
+      },
+      "parameters15": {
+        "description": "Se sono disponibili sensori con telecamera PIR, queste impostazioni influiscono sull’elaborazione delle immagini recuperate",
+        "title": "Impostazioni video/immagini della telecamera del sensore",
+        "data": {
+          "image_media_path": "Percorso multimediale in cui salvare video, audio e immagini (i percorsi relativi vengono inseriti in /config/media)",
+          "image_single_frame": "Non creare video MP4; mantieni separate tutte le immagini"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Inserisci {entity_name} in modalità assente",
+      "arm_home": "Inserisci {entity_name} in modalità casa",
+      "arm_night": "Inserisci {entity_name} in modalità notte",
+      "arm_vacation": "Inserisci {entity_name} in modalità vacanza",
+      "disarm": "Disinserisci {entity_name}",
+      "trigger": "Attiva {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} è attivato",
+      "is_disarmed": "{entity_name} è disinserito",
+      "is_armed_home": "{entity_name} è inserito in modalità casa",
+      "is_armed_away": "{entity_name} è inserito in modalità assente",
+      "is_armed_night": "{entity_name} è inserito in modalità notte",
+      "is_armed_vacation": "{entity_name} è inserito in modalità vacanza"
+    },
+    "extra_fields": {
+      "code": "Codice",
+      "for": "[%key:common::device_automation::extra_fields::for%]"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} attivato",
+      "disarmed": "{entity_name} disinserito",
+      "armed_home": "{entity_name} inserito, casa",
+      "armed_away": "{entity_name} inserito, assente",
+      "armed_night": "{entity_name} inserito, notte",
+      "armed_vacation": "{entity_name} inserito, vacanza"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Recupera Log Eventi",
+      "description": "Recupera il Log Eventi del Pannello di Allarme.",
+      "fields": {
+        "entity_id": {
+          "name": "Pannello Visonic",
+          "description": "Nome del pannello Visonic."
         },
-        "bypass_command": {
-            "options": {
-                "off": "Attivato",
-                "on": "Bypassare"
-            }
+        "code": {
+          "name": "Codice Utente",
+          "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Invia Comando",
+      "description": "Invia un comando al Pannello di Allarme.",
+      "fields": {
+        "entity_id": {
+          "name": "Pannello Visonic",
+          "description": "Nome (ID entità) del pannello Visonic."
+        },
+        "command": {
+          "name": "Comando Pannello",
+          "description": "Il comando da inviare al pannello ('Inserisci modalità Assente', 'Inserisci modalità Assente istantanea', 'Inserisci modalità Casa', 'Inserisci modalità Casa istantanea', 'Disinserisci', 'Inserisci allarme', 'Silenzia', 'Emergenza', 'Panico', 'Incendio')."
+        },
+        "code": {
+          "name": "Codice Utente",
+          "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Comando Switch",
+      "description": "Invia un comando Switch a un dispositivo Switch.",
+      "fields": {
+        "entity_id": {
+          "name": "Interruttore Visonic Switch",
+          "description": "Nome dell'interruttore Visonic Switch. Questo valore è sensibile alle maiuscole e minuscole e obbligatorio. Il testo 'switch.' è opzionale."
         },
         "switch_command": {
-            "options": {
-                "off": "Spegni",
-                "on": "Accendi",
-                "dimmer": "Riduci luminosit\u00E0",
-                "brighten": "Aumenta luminosit\u00E0"
-            }
-        },
-        "siren_sounding": {
-            "options": {
-                "intruder": "Intruso",
-                "tamper": "Manomissione",
-                "fire": "Incendio",
-                "emergency": "Emergenza",
-                "gas": "Gas",
-                "flood": "Alluvione",
-                "switch": "Switch",
-                "panic": "Panico"
-            }
-        },
-		"panel_state_notifications": {
-            "options": {
-                "siren_sounding": "Sirena in suono",
-                "panel_reset": "Reset Sistema Pannello",
-                "invalid_pin": "Codice rifiutato dal pannello",
-                "panel_operation": "Operazione Pannello",
-                "connection_problem": "Problemi di connessione",
-                "bypass_problem": "Problemi con il Bypass dei sensori",
-                "image_problem": "Problemi di recupero immagini",
-                "eventlog_problem": "Problemi con il Log degli eventi",
-                "command_not_sent": "Comando non inviato al pannello",
-				"switch_problem": "Problemi di Switch"
-			}
-		}
-	},
-    "exceptions": {
-        "no_panel_connection": {
-            "message": "Visonic Integration for {myname} is not connected to the panel."
-        },
-        "invalid_arm_state": {
-            "message": "Invalid: Can't set the armed state to {option}. Allowed states are: {options}"
-        },
-        "invalid_arm_state_no_option": {
-            "message": "Armed state not defined. Allowed states are: {options}"
-		},
-        "invalid_disarm_state_code": {
-            "message": "Disarm Commanded without a valid user code: {entity}"
-        },
-        "number_in_config_not_unique": {
-            "message": "Visonic configuration has a {ident} number {ref} that is not unique, cannot continue as it is invalid."
-        },
-        "panel_initial_connection_failure": {
-            "message": "Initial Visonic connection to panel number {panel_id} failure."
-        },
-        "panel_authorisation_failure": {
-            "message": "Cloud Login Authorisation Failure for panel number {panel_id}."
-        },
-        "no_unique_number_in_config": {
-            "message": "Visonic configuration does not include a {ident} number, cannot continue as it is invalid."
-        },
-        "invalid_config_entry": {
-            "message": "La voce Visonic non include un tipo di connessione o ne contiene uno non supportato."
-        },
-        "panel_coordinator_missing": {
-            "message": "Impossibile trovare il coordinatore del pannello Visonic per questa voce durante la disconnessione."
-        },
-        "no_entity_specified_in_service": {
-            "message": "Visonic service {service}, entity is invalid."
-        },
-        "entity_not_attached_to_device": {
-            "message": "Visonic service {service}, entity is not attached to a device {entity_id}"
-        },
-        "entity_not_in_registry": {
-            "message": "Visonic service {service}, entity not found in registry {entity_id}"
-        },
-        "invalid_device_for_entity": {
-            "message": "Visonic service {service}, invalid device for entity {entity_id}"
-        },
-        "device_not_linked_to_configuration": {
-            "message": "Visonic service {service}, device not linked to a config entity: {entity_id}"
-        },
-        "service_operation_failed": {
-            "message": "Visonic service {service} failed, {reason}"
-        },
-        "config_entry_not_found": {
-            "message": "Visonic service {service}, config Entry not found for entity {entity_id}"
+          "name": "Comando Switch",
+          "description": "Comando Switch: Off, On, Diminuisci luminosità, Aumenta luminosità."
         }
-	},
-	"entity_component": {
-  	    "event_name": {
-			"state": {
-			    "startup"   : "Startup",
-				"system"    : "System",
-				"zone"      : "Zone",
-				"fob"       : "Fob",
-				"user"      : "User",
-				"pad"       : "Pad",
-				"siren"     : "Siren",
-				"2pad"      : "2Pad",
-				"switch"    : "Switch",
-				"pgm"       : "PGM",
-				"gsm"       : "GSM",
-				"powerlink" : "P-LINK",
-				"ptag"      : "PTag",
-				"repeater"  : "Rptr",
-				"undefined" : "Unknown"
-			}
-		},
-  	    "event_action": {
-			"state": {
-				"000"  : "Normal",
-				"001"  : "Interior Alarm",
-				"002"  : "Perimeter Alarm", 
-				"003"  : "Delay Alarm", 
-				"004"  : "24h Silent Alarm", 
-				"005"  : "24h Audible Alarm",
-				"006"  : "Tamper", 
-				"007"  : "Control Panel Tamper", 
-				"008"  : "Tamper Alarm", 
-				"009"  : "Tamper Alarm", 
-				"010"  : "Communication Loss",
-				"011"  : "Panic From Keyfob", 
-				"012"  : "Panic From Control Panel", 
-				"013"  : "Duress", 
-				"014"  : "Confirm Alarm", 
-				"015"  : "General Trouble",
-				"016"  : "General Trouble Restore", 
-				"017"  : "Interior Restore", 
-				"018"  : "Perimeter Restore", 
-				"019"  : "Delay Restore", 
-				"020"  : "24h Silent Restore",
-				"021"  : "24h Audible Restore", 
-				"022"  : "Tamper Restore", 
-				"023"  : "Control Panel Tamper Restore", 
-				"024"  : "Tamper Restore", 
-				"025"  : "Tamper Restore",
-				"026"  : "Communication Restore", 
-				"027"  : "General Restore", 
-				"028"  : "Cancel Alarm", 
-				"029"  : "Trouble Restore", 
-				"030"  : "Not used",
-				"031"  : "Recent Close", 
-				"032"  : "Fire", 
-				"033"  : "Fire Restore", 
-				"034"  : "Not Active", 
-				"035"  : "Emergency",
-				"036"  : "Remove User", 
-				"037"  : "Disarm Latchkey", 
-				"038"  : "Confirm Alarm Emergency", 
-				"039"  : "Supervision (Inactive)", 
-				"040"  : "Supervision Restore (Active)",
-				"041"  : "Low Battery", 
-				"042"  : "Low Battery Restore", 
-				"043"  : "AC Fail", 
-				"044"  : "AC Restore", 
-				"045"  : "Control Panel Low Battery",
-				"046"  : "Control Panel Low Battery Restore", 
-				"047"  : "RF Jamming", 
-				"048"  : "RF Jamming Restore", 
-				"049"  : "Communications Failure", 
-				"050"  : "Communications Restore",
-				"051"  : "Telephone Line Failure", 
-				"052"  : "Telephone Line Restore", 
-				"053"  : "Auto Test", 
-				"054"  : "Fuse Failure", 
-				"055"  : "Fuse Restore",
-				"056"  : "Keyfob Low Battery", 
-				"057"  : "Keyfob Low Battery Restore", 
-				"058"  : "Engineer Reset", 
-				"059"  : "Battery Disconnect", 
-				"060"  : "1-Way Keypad Low Battery",
-				"061"  : "1-Way Keypad Low Battery Restore", 
-				"062"  : "1-Way Keypad Inactive", 
-				"063"  : "1-Way Keypad Restore Active", 
-				"064"  : "Low Battery Ack", 
-				"065"  : "Clean Me",
-				"066"  : "Fire Trouble", 
-				"067"  : "Low Battery", 
-				"068"  : "Battery Restore", 
-				"069"  : "AC Fail", 
-				"070"  : "AC Restore",
-				"071"  : "Supervision (Inactive)", 
-				"072"  : "Supervision Restore (Active)", 
-				"073"  : "Gas Alert", 
-				"074"  : "Gas Alert Restore", 
-				"075"  : "Gas Trouble",
-				"076"  : "Gas Trouble Restore", 
-				"077"  : "Flood Alert", 
-				"078"  : "Flood Alert Restore", 
-				"079"  : "X-10 Trouble", 
-				"080"  : "X-10 Trouble Restore",
-				"081"  : "Armed Home", 
-				"082"  : "Armed Away", 
-				"083"  : "Quick Armed Home", 
-				"084"  : "Quick Armed Away", 
-				"085"  : "Disarmed",
-				"086"  : "Fail To Auto-Arm", 
-				"087"  : "Enter To Test Mode", 
-				"088"  : "Exit From Test Mode", 
-				"089"  : "Force Arm", 
-				"090"  : "Auto Arm",
-				"091"  : "Instant Arm", 
-				"092"  : "Bypass", 
-				"093"  : "Fail To Arm", 
-				"094"  : "Door Open", 
-				"095"  : "Communication Established By Control Panel",
-				"096"  : "System Reset", 
-				"097"  : "Installer Programming", 
-				"098"  : "Wrong Password", 
-				"099"  : "Not Sys Event", 
-				"100"  : "Not Sys Event",
-				"101"  : "Extreme Hot Alert", 
-				"102"  : "Extreme Hot Alert Restore", 
-				"103"  : "Freeze Alert", 
-				"104"  : "Freeze Alert Restore", 
-				"105"  : "Human Cold Alert",
-				"106"  : "Human Cold Alert Restore", 
-				"107"  : "Human Hot Alert", 
-				"108"  : "Human Hot Alert Restore", 
-				"109"  : "Temperature Sensor Trouble", 
-				"110"  : "Temperature Sensor Trouble Restore",
-				"111"  : "PIR Mask", 
-				"112"  : "PIR Mask Restore", 
-				"113"  : "Repeater low battery", 
-				"114"  : "Repeater low battery restore", 
-				"115"  : "Repeater inactive",
-				"116"  : "Repeater inactive restore", 
-				"117"  : "Repeater tamper", 
-				"118"  : "Repeater tamper restore", 
-				"119"  : "Siren test end", 
-				"120"  : "Devices test end",
-				"121"  : "One way comm. trouble", 
-				"122"  : "One way comm. trouble restore", 
-				"123"  : "Sensor outdoor alarm", 
-				"124"  : "Sensor outdoor restore", 
-				"125"  : "Guard sensor alarmed",
-				"126"  : "Guard sensor alarmed restore",
-				"127"  : "Date time change", 
-				"128"  : "System shutdown", 
-				"129"  : "System power up", 
-				"130"  : "Missed Reminder",
-				"131"  : "Pendant test fail", 
-				"132"  : "Basic KP inactive", 
-				"133"  : "Basic KP inactive restore", 
-				"134"  : "Basic KP tamper", 
-				"135"  : "Basic KP tamper Restore",
-				"136"  : "Heat", 
-				"137"  : "Heat restore", 
-				"138"  : "LE Heat Trouble", 
-				"139"  : "CO alarm", 
-				"140"  : "CO alarm restore",
-				"141"  : "CO trouble", 
-				"142"  : "CO trouble restore", 
-				"143"  : "Exit Installer", 
-				"144"  : "Enter Installer", 
-				"145"  : "Self test trouble",
-				"146"  : "Self test restore", 
-				"147"  : "Confirm panic event", 
-				"148"  : "n/a", 
-				"149"  : "Soak test fail", 
-				"150"  : "Fire Soak test fail",
-				"151"  : "Gas Soak test fail"
-			}
-		}
-	}
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Riconnessione Pannello",
+      "description": "Riconnettiti al Pannello di Allarme dopo un problema precedente.",
+      "fields": {
+        "entity_id": {
+          "name": "Pannello Visonic",
+          "description": "Nome del pannello Visonic."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Informazioni sui sensori e sugli interruttori della centrale",
+      "description": "Recupera l’elenco dei sensori e degli interruttori, oltre ai sensori aperti, con batteria scarica o esclusi dalla centrale.",
+      "fields": {
+        "entity_id": {
+          "name": "Pannello Visonic",
+          "description": "Nome del pannello Visonic."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Recupera Immagine dal Sensore",
+      "description": "Recupera un'immagine dal Sensore, funziona solo se il Sensore è una telecamera PIR.",
+      "fields": {
+        "entity_id": {
+          "name": "Sensore Visonic",
+          "description": "Nome del sensore Visonic."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Durata (lunghezza del video registrato) in secondi; imposta 0 per un’immagine fissa."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Bypass Sensore",
+      "description": "Bypassa e riattiva un sensore Visonic.",
+      "fields": {
+        "entity_id": {
+          "name": "Sensore Visonic",
+          "description": "Nome del sensore Visonic da bypassare. Questo valore è sensibile alle maiuscole e minuscole e obbligatorio. Il testo 'binary_sensor.' è opzionale."
+        },
+        "bypass": {
+          "name": "Comando di Bypass",
+          "description": "Un bypass opzionale ('True', 'On', 'Yes', 'Enable') o riattivazione ('False', 'Off', 'No', 'Disable'), il valore predefinito è 'Off' se non impostato."
+        },
+        "code": {
+          "name": "Codice Utente",
+          "description": "Un codice utente opzionale (in base alle impostazioni) da inviare al pannello."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          },
+          "name": {
+            "name": "Nome"
+          },
+          "type": {
+            "name": "Tipo",
+            "state": {
+              "dimmer": "Interruttore dimmer",
+              "onoff": "Interruttore on/off"
+            }
+          },
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "location": {
+            "name": "Posizione",
+            "state": {
+              "attic": "Soffitta",
+              "back_door": "Ingresso sul retro",
+              "basement": "Seminterrato",
+              "bathroom": "Bagno",
+              "bedroom": "Camera da letto",
+              "child_room": "Cameretta",
+              "conservatory": "Veranda",
+              "play_room": "Sala giochi",
+              "dining_room": "Sala da pranzo",
+              "downstairs": "Piano terra",
+              "emergency": "Emergenza",
+              "fire": "Incendio",
+              "front_door": "Porta d’ingresso",
+              "garage": "Garage",
+              "garage_door": "Porta del garage",
+              "guest_room": "Camera degli ospiti",
+              "hall": "Ingresso",
+              "kitchen": "Cucina",
+              "laundry_room": "Lavanderia",
+              "living_room": "Soggiorno",
+              "master_bathroom": "Bagno principale",
+              "master_bedroom": "Camera da letto principale",
+              "office": "Ufficio",
+              "upstairs": "Piano superiore",
+              "utility_room": "Locale tecnico",
+              "yard": "Giardino",
+              "custom_1": "Personalizzato 1",
+              "custom_2": "Personalizzato 2",
+              "custom_3": "Personalizzato 3",
+              "custom_4": "Personalizzato 4",
+              "custom_5": "Personalizzato 5",
+              "not_installed": "Non installato"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Inserito",
+          "bypass": "Bypassare"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          },
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          },
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          },
+          "emulationmode": {
+            "name": "Emulation Mode",
+            "state": {
+              "unknown": "Sconosciuto",
+              "cloud": "Server cloud Visonic",
+              "problem": "Problema",
+              "starting": "Avvio in corso",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (con bridge)",
+              "download": "Scarica EPROM",
+              "stopped": "Integrazione arrestata",
+              "minimal_only": "Connessione minima alla centrale"
+            }
+          },
+          "state": {
+            "name": "Stato della centrale",
+            "state": {
+              "unknown": "Sconosciuto",
+              "disarmed": "Disinserito",
+              "arming_home": "Inserimento modalità casa",
+              "arming_away": "Inserimento modalità assente",
+              "entry_delay": "Ritardo di ingresso",
+              "armed_home": "Inserito, casa",
+              "armed_away": "Inserito, assente",
+              "armed_home_bypass": "Inserito, casa (esclusione)",
+              "armed_away_bypass": "Inserito, assente (esclusione)",
+              "armed_home_instant": "Inserito, casa (istantaneo)",
+              "armed_away_instant": "Inserito, assente (istantaneo)",
+              "entry_delay_instant": "Ritardo di ingresso (istantaneo)",
+              "user_test": "Test utente",
+              "downloading": "Download EPROM in corso",
+              "installer": "Installatore",
+              "triggered": "Attivato"
+            }
+          },
+          "ready": {
+            "name": "Panel Ready",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "tamper": {
+            "name": "Panel Tamper Alarm",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "memory": {
+            "name": "Panel Alert in Memory",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "bypass": {
+            "name": "Panel Bypass",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "alarm": {
+            "name": "Allarme",
+            "state": {
+              "none": "Nessun Allarme",
+              "intruder": "Intruso",
+              "tamper": "Manomissione",
+              "panic": "Panico",
+              "fire": "Incendio",
+              "emergency": "Emergenza",
+              "gas": "Gas",
+              "flood": "Alluvione"
+            }
+          },
+          "trouble": {
+            "name": "Problema",
+            "state": {
+              "none": "Nessun problema",
+              "general": "Generale",
+              "communication": "Perdita di comunicazione",
+              "battery": "Batteria",
+              "power": "Alimentazione",
+              "jamming": "Disturbo radio",
+              "telephone": "Guasto linea telefonica"
+            }
+          },
+          "lasteventname": {
+            "name": "Nome ultimo evento"
+          },
+          "lasteventaction": {
+            "name": "Azione ultimo evento"
+          },
+          "lasteventpartition": {
+            "name": "Partizione ultimo evento"
+          },
+          "lasteventtime": {
+            "name": "Ora ultimo evento"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Connessione",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Numero di disconnessioni"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "Errori consecutivi di riconnessione"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Motivo dell'ultimo errore di riconnessione"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          },
+          "trouble": {
+            "name": "Problema",
+            "state": {
+              "none": "Nessun problema",
+              "general": "Generale",
+              "communication": "Perdita di comunicazione",
+              "battery": "Batteria",
+              "power": "Alimentazione",
+              "jamming": "Disturbo radio",
+              "telephone": "Guasto linea telefonica"
+            }
+          },
+          "lasteventname": {
+            "name": "Nome ultimo evento"
+          },
+          "lasteventaction": {
+            "name": "Azione ultimo evento"
+          },
+          "lasteventpartition": {
+            "name": "Partizione ultimo evento"
+          },
+          "lasteventtime": {
+            "name": "Ora ultimo evento"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "ID centrale"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "panel": {
+            "name": "ID centrale"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "panel": {
+            "name": "ID centrale"
+          },
+          "zone_trouble": {
+            "name": "Problema zona",
+            "state": {
+              "none": "No",
+              "tamper": "Manomissione",
+              "jamming": "Disturbo radiofrequenza",
+              "comm_failure": "Errore di comunicazione",
+              "line_failure": "Guasto linea",
+              "fuse": "Problema fusibile",
+              "not_active": "Sensore inattivo",
+              "ac_failure": "Guasto alimentazione di rete"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "panel": {
+            "name": "ID centrale"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "panel": {
+            "name": "ID centrale"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "panel": {
+            "name": "ID centrale"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Nome dispositivo"
+          },
+          "zone_name_panel": {
+            "name": "Zone Name (Panel)"
+          },
+          "zone_name": {
+            "name": "Zone Name",
+            "state": {
+              "attic": "Soffitta",
+              "back_door": "Ingresso sul retro",
+              "basement": "Seminterrato",
+              "bathroom": "Bagno",
+              "bedroom": "Camera da letto",
+              "child_room": "Cameretta",
+              "conservatory": "Veranda",
+              "play_room": "Sala giochi",
+              "dining_room": "Sala da pranzo",
+              "downstairs": "Piano terra",
+              "emergency": "Emergenza",
+              "fire": "Incendio",
+              "front_door": "Porta d’ingresso",
+              "garage": "Garage",
+              "garage_door": "Porta del garage",
+              "guest_room": "Camera degli ospiti",
+              "hall": "Ingresso",
+              "kitchen": "Cucina",
+              "laundry_room": "Lavanderia",
+              "living_room": "Soggiorno",
+              "master_bathroom": "Bagno principale",
+              "master_bedroom": "Camera da letto principale",
+              "office": "Ufficio",
+              "upstairs": "Piano superiore",
+              "utility_room": "Locale tecnico",
+              "yard": "Giardino",
+              "custom_1": "Personalizzato 1",
+              "custom_2": "Personalizzato 2",
+              "custom_3": "Personalizzato 3",
+              "custom_4": "Personalizzato 4",
+              "custom_5": "Personalizzato 5",
+              "not_installed": "Non installato"
+            }
+          },
+          "zone_type": {
+            "name": "Tipo di zona",
+            "state": {
+              "non-alarm": "Non allarme",
+              "emergency": "Emergenza",
+              "flood": "Allagamento",
+              "gas": "Gas",
+              "delay_1": "Ritardo 1",
+              "delay_2": "Ritardo 2",
+              "interior_follow": "Interno con percorso",
+              "perimeter": "Perimetrale",
+              "perimeter_follow": "Perimetrale con percorso",
+              "24_hours_silent": "24 ore silenzioso",
+              "24_hours_audible": "24 ore acustico",
+              "fire": "Incendio",
+              "interior": "Interno",
+              "home_delay": "Ritardo modalità casa",
+              "temperature": "Temperatura",
+              "outdoor": "Esterno",
+              "undefined": "Non definito"
+            }
+          },
+          "zone_missing": {
+            "name": "Zone Missing (Radio)",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "zone_oneway": {
+            "name": "Zone One-Way (Radio)",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "zone_inactive": {
+            "name": "Zone Inactive (Radio)",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "zone_trouble": {
+            "name": "Zone Problem",
+            "state": {
+              "none": "No",
+              "tamper": "Manomissione",
+              "jamming": "Disturbo radiofrequenza",
+              "comm_failure": "Errore di comunicazione",
+              "line_failure": "Guasto linea",
+              "fuse": "Problema fusibile",
+              "not_active": "Sensore inattivo",
+              "ac_failure": "Guasto alimentazione di rete"
+            }
+          },
+          "zone_chime": {
+            "name": "Zone Chime",
+            "state": {
+              "chime_off": "Tono di segnalazione disattivato",
+              "melody_chime": "Suoneria melodica",
+              "zone_name_chime": "Tono nome zona"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Zone Motion Off Time"
+          },
+          "zone_temperature": {
+            "name": "Zone Temperature"
+          },
+          "zone_lux": {
+            "name": "Zone Luminance"
+          },
+          "visonic_device": {
+            "name": "ID dispositivo zona"
+          },
+          "battery_level": {
+            "name": "Battery Level"
+          },
+          "last_tripped_time": {
+            "name": "Zone Tripped Time",
+            "state": {
+              "unknown": "Non ancora attivato"
+            }
+          },
+          "panel": {
+            "name": "ID centrale"
+          },
+          "device_tamper": {
+            "name": "Device Tamper",
+            "state": {
+              "false": "Buono",
+              "true": "Avviso",
+              "undefined": "Non definito"
+            }
+          },
+          "device_tripped": {
+            "name": "Device Tripped",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "device_armed": {
+            "name": "Device Armed",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "sensor_type": {
+            "name": "Sensor Type",
+            "state": {
+              "magnet": "Magnete",
+              "motion": "Rilevatore di movimento PIR",
+              "camera": "Telecamera PIR",
+              "wired": "Cablato",
+              "smoke": "Fumo",
+              "flood": "Allagamento",
+              "gas": "Gas",
+              "vibration": "Vibrazione",
+              "shock": "Urto",
+              "temperature": "Temperatura",
+              "sound": "Suono",
+              "unknown": "Sconosciuto"
+            }
+          },
+          "zone_open": {
+            "name": "Zone Open",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "zone_tamper": {
+            "name": "Zone Tamper",
+            "state": {
+              "false": "Buono",
+              "true": "Avviso",
+              "undefined": "Non definito"
+            }
+          },
+          "lasteventname": {
+            "name": "Nome ultimo evento"
+          },
+          "lasteventaction": {
+            "name": "Azione ultimo evento"
+          },
+          "lasteventpartition": {
+            "name": "Partizione ultimo evento"
+          },
+          "lasteventtime": {
+            "name": "Ora ultimo evento"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Allarme",
+            "state": {
+              "none": "Nessun Allarme",
+              "intruder": "Intruso",
+              "tamper": "Manomissione",
+              "panic": "Panico",
+              "fire": "Incendio",
+              "emergency": "Emergenza",
+              "gas": "Gas",
+              "flood": "Alluvione",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Formato del codice",
+            "state": {
+              "text": "Testo",
+              "number": "Numero"
+            }
+          },
+          "changed_by": {
+            "name": "Modificato da"
+          },
+          "code_arm_required": {
+            "name": "Codice per inserimento",
+            "state": {
+              "true": "Obbligatorio",
+              "false": "Non richiesto"
+            }
+          },
+          "emulationmode": {
+            "name": "Emulation Mode",
+            "state": {
+              "unknown": "Sconosciuto",
+              "cloud": "Server cloud Visonic",
+              "problem": "Problema",
+              "starting": "Avvio in corso",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (con bridge)",
+              "download": "Scarica EPROM",
+              "stopped": "Integrazione arrestata",
+              "minimal_only": "Connessione minima alla centrale"
+            }
+          },
+          "state": {
+            "name": "Stato della centrale",
+            "state": {
+              "unknown": "Sconosciuto",
+              "disarmed": "Disinserito",
+              "arming_home": "Inserimento modalità casa",
+              "arming_away": "Inserimento modalità assente",
+              "entry_delay": "Ritardo di ingresso",
+              "armed_home": "Inserito, casa",
+              "armed_away": "Inserito, assente",
+              "armed_home_bypass": "Inserito, casa (esclusione)",
+              "armed_away_bypass": "Inserito, assente (esclusione)",
+              "armed_home_instant": "Inserito, casa (istantaneo)",
+              "armed_away_instant": "Inserito, assente (istantaneo)",
+              "entry_delay_instant": "Ritardo di ingresso (istantaneo)",
+              "user_test": "Test utente",
+              "downloading": "Download EPROM in corso",
+              "installer": "Installatore",
+              "triggered": "Attivato"
+            }
+          },
+          "ready": {
+            "name": "Panel Ready",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "tamper": {
+            "name": "Panel Tamper Alarm",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "battery_level": {
+            "name": "Battery Level"
+          },
+          "memory": {
+            "name": "Panel Alert in Memory",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "bypass": {
+            "name": "Panel Bypass",
+            "state": {
+              "false": "No",
+              "true": "Sì"
+            }
+          },
+          "alarm": {
+            "name": "Allarme",
+            "state": {
+              "none": "Nessun Allarme",
+              "intruder": "Intruso",
+              "tamper": "Manomissione",
+              "panic": "Panico",
+              "fire": "Incendio",
+              "emergency": "Emergenza",
+              "gas": "Gas",
+              "flood": "Alluvione"
+            }
+          },
+          "trouble": {
+            "name": "Problema",
+            "state": {
+              "none": "Nessun problema",
+              "general": "Generale",
+              "communication": "Perdita di comunicazione",
+              "battery": "Batteria",
+              "power": "Alimentazione",
+              "jamming": "Disturbo radio",
+              "telephone": "Guasto linea telefonica"
+            }
+          },
+          "lasteventname": {
+            "name": "Nome ultimo evento"
+          },
+          "lasteventaction": {
+            "name": "Azione ultimo evento"
+          },
+          "lasteventpartition": {
+            "name": "Partizione ultimo evento"
+          },
+          "lasteventtime": {
+            "name": "Ora ultimo evento"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Disattiva",
+        "arm_home": "Attiva modalità Casa",
+        "arm_home_instant": "Attiva modalità Casa istantanea",
+        "arm_home_bypass": "Attiva modalità Casa Bypass",
+        "arm_away": "Attiva modalità Assente",
+        "arm_away_instant": "Attiva modalità Assente istantanea",
+        "arm_away_bypass": "Attiva modalità Assente Bypass",
+        "mute": "Silenzia sirena",
+        "trigger": "Attiva sirena",
+        "fire": "Incendio",
+        "emergency": "Emergenza",
+        "panic": "Panico"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Attivato",
+        "on": "Bypassare"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Spegni",
+        "on": "Accendi",
+        "dimmer": "Riduci luminosità",
+        "brighten": "Aumenta luminosità"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Intruso",
+        "tamper": "Manomissione",
+        "fire": "Incendio",
+        "emergency": "Emergenza",
+        "gas": "Gas",
+        "flood": "Alluvione",
+        "switch": "Interruttore",
+        "panic": "Panico"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Sirena in suono",
+        "panel_reset": "Reset Sistema Pannello",
+        "invalid_pin": "Codice rifiutato dal pannello",
+        "panel_operation": "Operazione Pannello",
+        "connection_problem": "Problemi di connessione",
+        "bypass_problem": "Problemi con il Bypass dei sensori",
+        "image_problem": "Problemi di recupero immagini",
+        "eventlog_problem": "Problemi con il Log degli eventi",
+        "command_not_sent": "Comando non inviato al pannello",
+        "switch_problem": "Problemi di Switch"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "L’integrazione Visonic per {myname} non è connessa alla centrale."
+    },
+    "invalid_arm_state": {
+      "message": "Non valido: impossibile impostare lo stato di inserimento su {option}. Gli stati consentiti sono: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Stato di inserimento non definito. Gli stati consentiti sono: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Disinserimento richiesto senza un codice utente valido: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "La configurazione Visonic contiene il numero {ident} {ref}, che non è univoco; impossibile continuare perché non è valido."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Errore durante la connessione iniziale Visonic alla centrale numero {panel_id}."
+    },
+    "panel_authorisation_failure": {
+      "message": "Errore di autenticazione al cloud per la centrale numero {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "La configurazione Visonic non include un numero {ident}; impossibile continuare perché non è valido."
+    },
+    "invalid_config_entry": {
+      "message": "La voce Visonic non include un tipo di connessione o ne contiene uno non supportato."
+    },
+    "panel_coordinator_missing": {
+      "message": "Impossibile trovare il coordinatore del pannello Visonic per questa voce durante la disconnessione."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Servizio Visonic {service}: entità non valida."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Servizio Visonic {service}: l’entità non è associata a un dispositivo {entity_id}"
+    },
+    "entity_not_in_registry": {
+      "message": "Servizio Visonic {service}: entità {entity_id} non trovata nel registro"
+    },
+    "invalid_device_for_entity": {
+      "message": "Servizio Visonic {service}: dispositivo non valido per l’entità {entity_id}"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Servizio Visonic {service}: dispositivo non collegato a una voce di configurazione: {entity_id}"
+    },
+    "service_operation_failed": {
+      "message": "Il servizio Visonic {service} non è riuscito: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Servizio Visonic {service}: voce di configurazione non trovata per l’entità {entity_id}"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Avvio",
+        "system": "Sistema",
+        "zone": "Zona",
+        "fob": "Telecomando portachiavi",
+        "user": "Utente",
+        "pad": "Tastiera",
+        "siren": "Sirena",
+        "2pad": "2Pad",
+        "switch": "Interruttore",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Ripetitore",
+        "undefined": "Sconosciuto"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normale",
+        "001": "Allarme interno",
+        "002": "Allarme perimetrale",
+        "003": "Allarme ritardato",
+        "004": "Allarme silenzioso 24 ore",
+        "005": "Allarme acustico 24 ore",
+        "006": "Manomissione",
+        "007": "Manomissione della centrale",
+        "008": "Allarme manomissione",
+        "009": "Allarme manomissione",
+        "010": "Perdita di comunicazione",
+        "011": "Panico dal telecomando",
+        "012": "Panico dalla centrale",
+        "013": "Coercizione",
+        "014": "Conferma allarme",
+        "015": "Problema generale",
+        "016": "Problema generale risolto",
+        "017": "Allarme interno ripristinato",
+        "018": "Allarme perimetrale ripristinato",
+        "019": "Ritardo ripristinato",
+        "020": "Ripristino allarme silenzioso 24 ore",
+        "021": "Ripristino allarme acustico 24 ore",
+        "022": "Manomissione ripristinata",
+        "023": "Manomissione della centrale ripristinata",
+        "024": "Manomissione ripristinata",
+        "025": "Manomissione ripristinata",
+        "026": "Comunicazione ripristinata",
+        "027": "Ripristino generale",
+        "028": "Annulla allarme",
+        "029": "Problema risolto",
+        "030": "Non utilizzato",
+        "031": "Chiusura recente",
+        "032": "Incendio",
+        "033": "Incendio ripristinato",
+        "034": "Non attivo",
+        "035": "Emergenza",
+        "036": "Rimuovi utente",
+        "037": "Disinserimento con funzione Latchkey",
+        "038": "Conferma allarme di emergenza",
+        "039": "Supervisione (inattiva)",
+        "040": "Supervisione ripristinata (attiva)",
+        "041": "Batteria scarica",
+        "042": "Batteria ripristinata",
+        "043": "Interruzione alimentazione CA",
+        "044": "Alimentazione CA ripristinata",
+        "045": "Batteria della centrale scarica",
+        "046": "Batteria della centrale ripristinata",
+        "047": "Disturbo radiofrequenza",
+        "048": "Disturbo radiofrequenza ripristinato",
+        "049": "Errore di comunicazione",
+        "050": "Comunicazione ripristinata",
+        "051": "Guasto linea telefonica",
+        "052": "Linea telefonica ripristinata",
+        "053": "Test automatico",
+        "054": "Guasto fusibile",
+        "055": "Fusibile ripristinato",
+        "056": "Batteria del telecomando scarica",
+        "057": "Batteria del telecomando ripristinata",
+        "058": "Ripristino tecnico",
+        "059": "Batteria scollegata",
+        "060": "Batteria scarica della tastiera monodirezionale",
+        "061": "Batteria della tastiera monodirezionale ripristinata",
+        "062": "Tastiera monodirezionale inattiva",
+        "063": "Tastiera monodirezionale attiva",
+        "064": "Batteria scarica confermata",
+        "065": "Pulire il sensore",
+        "066": "Problema incendio",
+        "067": "Batteria scarica",
+        "068": "Batteria ripristinata",
+        "069": "Interruzione alimentazione CA",
+        "070": "Alimentazione CA ripristinata",
+        "071": "Supervisione (inattiva)",
+        "072": "Supervisione ripristinata (attiva)",
+        "073": "Avviso gas",
+        "074": "Avviso gas ripristinato",
+        "075": "Problema gas",
+        "076": "Problema gas risolto",
+        "077": "Avviso di allagamento",
+        "078": "Avviso di allagamento ripristinato",
+        "079": "Problema X-10",
+        "080": "Problema X-10 risolto",
+        "081": "Inserito, casa",
+        "082": "Inserito, assente",
+        "083": "Inserimento rapido, casa",
+        "084": "Inserimento rapido, assente",
+        "085": "Disinserito",
+        "086": "Errore di inserimento automatico",
+        "087": "Accesso alla modalità test",
+        "088": "Uscita dalla modalità test",
+        "089": "Inserimento forzato",
+        "090": "Inserimento automatico",
+        "091": "Inserimento immediato",
+        "092": "Esclusione",
+        "093": "Errore di inserimento",
+        "094": "Porta aperta",
+        "095": "Comunicazione stabilita dalla centrale",
+        "096": "Ripristino sistema",
+        "097": "Programmazione installatore",
+        "098": "Password errata",
+        "099": "Non è un evento di sistema",
+        "100": "Non è un evento di sistema",
+        "101": "Avviso di temperatura molto alta",
+        "102": "Avviso di temperatura molto alta ripristinato",
+        "103": "Avviso di gelo",
+        "104": "Avviso di gelo ripristinato",
+        "105": "Avviso di temperatura troppo bassa",
+        "106": "Avviso di temperatura troppo bassa ripristinato",
+        "107": "Avviso di temperatura troppo alta",
+        "108": "Avviso di temperatura troppo alta ripristinato",
+        "109": "Problema sensore di temperatura",
+        "110": "Problema sensore di temperatura risolto",
+        "111": "Mascheramento PIR",
+        "112": "Mascheramento PIR ripristinato",
+        "113": "Batteria del ripetitore scarica",
+        "114": "Batteria del ripetitore ripristinata",
+        "115": "Ripetitore inattivo",
+        "116": "Ripetitore riattivato",
+        "117": "Manomissione ripetitore",
+        "118": "Manomissione ripetitore ripristinata",
+        "119": "Fine test sirena",
+        "120": "Fine test dispositivi",
+        "121": "Problema di comunicazione unidirezionale",
+        "122": "Problema di comunicazione unidirezionale risolto",
+        "123": "Allarme sensore esterno",
+        "124": "Allarme sensore esterno ripristinato",
+        "125": "Sensore di sorveglianza in allarme",
+        "126": "Allarme del sensore di sorveglianza ripristinato",
+        "127": "Modifica di data e ora",
+        "128": "Arresto sistema",
+        "129": "Accensione sistema",
+        "130": "Promemoria mancato",
+        "131": "Test del dispositivo portatile non riuscito",
+        "132": "Tastiera base inattiva",
+        "133": "Tastiera base riattivata",
+        "134": "Manomissione tastiera base",
+        "135": "Manomissione tastiera base ripristinata",
+        "136": "Calore",
+        "137": "Calore ripristinato",
+        "138": "Problema sensore di temperatura LE",
+        "139": "Allarme monossido di carbonio",
+        "140": "Allarme monossido di carbonio ripristinato",
+        "141": "Problema monossido di carbonio",
+        "142": "Problema monossido di carbonio risolto",
+        "143": "Uscita installatore",
+        "144": "Accesso installatore",
+        "145": "Problema autotest",
+        "146": "Autotest ripristinato",
+        "147": "Conferma evento di panico",
+        "148": "n/d",
+        "149": "Test di verifica non riuscito",
+        "150": "Test di verifica incendio non riuscito",
+        "151": "Test di verifica gas non riuscito"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Pannelli configurati",
+      "connection_types": "Tipi di connessione",
+      "cloud_api_connection": "Connessione PowerManage",
+      "panel_reporting": "Comunicazione del pannello",
+      "direct_panel_connection": "Connessione diretta al pannello"
+    }
+  }
 }

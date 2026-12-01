@@ -1409,6 +1409,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 battery_level=100,
                 tamper=False,
             )
+            panel_found = False
             for device in devices:
                 if isinstance(
                     device,
@@ -1483,11 +1484,27 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 elif isinstance(device, PanelDevice):
                     # use the current used partitions and not the total possible in the panel
                     panel: PanelDevice = device
-                    # self._event_logger.logstate_debug(f"panel warnings {panel.warnings}")
+                    panel_found = True
+                    panelstate.trouble = _normalize_trouble(panel.trouble)
+                    raw_warnings = panel._data.get("warnings")
+                    self._event_logger.logstate_debug(
+                        "Cloud panel snapshot: trouble=%r normalized_trouble=%r "
+                        "low_battery=%r tamper=%r raw_warnings=%r warning_type=%s",
+                        panel.trouble,
+                        panelstate.trouble,
+                        panel.low_battery,
+                        panel.tamper,
+                        raw_warnings,
+                        type(raw_warnings).__name__,
+                    )
                     panelstate.battery_level = 0 if to_bool(panel.low_battery) else 100
                     panelstate.tamper = to_bool(panel.tamper)
-                    panelstate.trouble = _normalize_trouble(panel.trouble)
                     panelstate.partition = partition_list
+
+            if not panel_found:
+                self._event_logger.logstate_debug(
+                    "Cloud panel device missing from device snapshot; trouble defaults to none"
+                )
 
         except Exception as ex:  # noqa: BLE001
             tb_str = "".join(traceback.format_exception(type(ex), ex, ex.__traceback__))

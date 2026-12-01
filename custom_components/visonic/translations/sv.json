@@ -1,0 +1,1357 @@
+{
+  "title": "Visonic-säkerhetssystem",
+  "config": {
+    "abort": {
+      "already_configured": "Larmanslutningen är redan konfigurerad",
+      "device_error": "Anslutningen måste vara Ethernet, seriell eller moln",
+      "emulation_mode_error": "Felaktig inställning för emuleringsläge",
+      "settings_missing": "Viktiga inställningar saknas",
+      "email_invalid": "E-postadressen är ogiltig",
+      "settings_invalid": "Det finns ogiltiga inställningar",
+      "unknown": "Oväntat eller okänt fel",
+      "reconfigure_successful": "Omkonfiguration lyckades",
+      "reauth_successful": "Ny auktorisering lyckades",
+      "already_in_progress": "Centralen håller redan på att konfigureras",
+      "exclusion_list_invalid": "Sensorernas eller brytarnas undantagslista är ogiltig",
+      "download_code_invalid": "Nedladdningskoden är ogiltig",
+      "select_entity_invalid": "Entiteten för val av baudhastighet är ogiltig"
+    },
+    "error": {
+      "connection_type_invalid": "Måste vara Ethernet, seriell eller moln",
+      "emulation_mode_error": "Felaktig inställning för emuleringsläge",
+      "cannot_connect_timeout": "Anslutningen nådde tidsgränsen. Kontrollera att enheten är online.",
+      "cannot_connect_refused": "Anslutningen nekades",
+      "already_in_progress": "Centralen håller redan på att konfigureras",
+      "settings_missing": "Viktiga inställningar saknas",
+      "email_invalid": "E-postadressen är ogiltig",
+      "settings_invalid": "Det finns ogiltiga inställningar",
+      "exclusion_list_invalid": "Sensorernas eller brytarnas undantagslista är ogiltig",
+      "download_code_invalid": "Nedladdningskoden är ogiltig",
+      "select_entity_invalid": "Entiteten för val av baudhastighet är ogiltig"
+    },
+    "step": {
+      "device": {
+        "description": "Ange anslutningstyp och centralnummer",
+        "title": "Anslutning",
+        "data": {
+          "type": "Ethernet, seriell eller moln",
+          "panel_number": "Centralnummer (om du bara har en central låter du värdet vara 0)"
+        }
+      },
+      "device_no_panel": {
+        "description": "Konfigurera om anslutningstypen (centralnumret kan inte ändras)",
+        "title": "Konfigurera om anslutningen",
+        "data": {
+          "type": "Ethernet, seriell eller moln"
+        }
+      },
+      "form_ethernet": {
+        "description": "Ange Ethernet-inställningar",
+        "title": "Ethernet-konfiguration",
+        "data": {
+          "host": "Värdadress",
+          "port": "Port",
+          "esphome_entity_select": "ESPHome-baudentitet (endast PowerMaster)",
+          "exclude_switch": "Brytarenheter att undanta (kommaseparerade, t.ex. 2,4,5,6)",
+          "exclude_sensor": "Sensorer att undanta (kommaseparerade, t.ex. 2,3,4,5)",
+          "emulation_mode": "Emuleringsläge"
+        }
+      },
+      "form_serial": {
+        "description": "Ange seriella inställningar",
+        "title": "Seriell konfiguration",
+        "data": {
+          "path": "Seriell sökväg",
+          "baud": "Baudhastighet",
+          "exclude_switch": "Brytarenheter att undanta (kommaseparerade, t.ex. 2,4,5,6)",
+          "exclude_sensor": "Sensorer att undanta (kommaseparerade, t.ex. 2,3,4,5)",
+          "emulation_mode": "Emuleringsläge"
+        }
+      },
+      "form_cloud": {
+        "description": "Ange inställningarna för Visonics molnserver",
+        "title": "Konfiguration av Visonic-molnserver",
+        "data": {
+          "external_url": "Server-URL (t.ex. visonic.tycomonitor.com)",
+          "email": "E-post för inloggning",
+          "password": "Lösenord för inloggning",
+          "code": "Centralens användarkod",
+          "panel_serial": "Centralens serienummer (6 tecken, lämna tomt för den första centralen)",
+          "scan_interval": "Tidsintervallet mellan förfrågningar till molnservern (sekunder)",
+          "enable_keypad_alarm_entity": "Skapa extra larmcentralentiteter för knappsatser",
+          "exclude_switch": "Brytarenheter att undanta (kommaseparerade, t.ex. 2,4,5,6)",
+          "exclude_sensor": "Sensorer att undanta (kommaseparerade, t.ex. 2,3,4,5)"
+        }
+      },
+      "form_powerlink": {
+        "description": "Powerlink-inställningar.",
+        "title": "Visonic-säkerhetssystem",
+        "data": {
+          "show_eeprom_attributes": "Visa EPROM-data i larmegenskaperna",
+          "user_code_slot": "Centralens användarkod för kommandon",
+          "enable_keypad_alarm_entity": "Skapa extra larmcentralentiteter för knappsatser",
+          "download_code": "EPROM-hämtningskod"
+        }
+      },
+      "discovery_confirm": {
+        "description": "Vill du lägga till Visonic-larmcentralen ({name}) i Home Assistant?\n\nDen läggs till med en fullständig konfiguration.",
+        "title": "Visonic-säkerhetssystem"
+      },
+      "zeroconf_confirm": {
+        "description": "Vill du lägga till Visonic-larmcentralen ({name}) i Home Assistant?\n\nDen läggs till med konfigurationen {usage}.",
+        "title": "Visonic-säkerhetssystem"
+      },
+      "parameters10": {
+        "description": "",
+        "title": "Inställningar för larmcentralen",
+        "data": {
+          "siren_sounding": "Lista över utlösare för sirenen",
+          "panel_state_notifications": "Lista över utlösare för Home Assistant-aviseringar",
+          "retry_connection_delay": "Fördröjning (sekunder) mellan omladdningsförsök"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Inställningar för larmcentralens zoner och sensorer",
+        "data": {
+          "motion_off_delay": "Fördröjning innan rörelse/kamera stängs av (sekunder)",
+          "magnet_closed_delay": "Fördröjning vid stängning av magnetisk/trådbunden kontakt (sekunder)",
+          "emergency_off_delay": "Fördröjning innan rök/brand stängs av (sekunder)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Inställningar för till- och frånkoppling av larmcentralen",
+        "data": {
+          "arm_without_usercode": "Tillkoppla normalt larm utan användarkod (stöds inte av alla centraler)",
+          "arm_without_usercode_alarm_keypad": "Tillkoppla larmet från knappsatsen utan användarkod (stöds inte av alla centraler)",
+          "arm_home_enabled": "Tillkoppling i hemmaläge aktiverad",
+          "arm_night_enabled": "Tillkoppling i nattläge aktiverad",
+          "arm_away_instant": "”Tillkoppla bortaläge” tillkopplar omedelbart",
+          "arm_home_instant": "”Tillkoppla hemmaläge” tillkopplar omedelbart",
+          "allow_remote_arm": "Tillåt tillkoppling av centralen från Home Assistant",
+          "allow_remote_disarm": "Tillåt frånkoppling av centralen från Home Assistant",
+          "allow_sensor_bypass": "Tillåt att varje sensor förbikopplas"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Inställningar för larmcentralens loggfil",
+        "data": {
+          "panellog_complete_event": "Skapa en HA-händelse när åtgärden är klar",
+          "panellog_logentry_event": "Skapa en HA-händelse för varje loggpost",
+          "panellog_csv_add_title_row": "Lägg till en rubrikrad i den skapade CSV-filen",
+          "panellog_xml_filename": "XML-filens namn (och sökväg)",
+          "panellog_csv_filename": "CSV-filens namn (och sökväg)",
+          "panellog_reverse_order": "Vänd på utdataordningen",
+          "panellog_max_entries": "Visa endast de senaste X loggposterna"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Inställningar för larmcentralen",
+        "data": {
+          "siren_sounding": "Lista över utlösare för sirenen",
+          "panel_state_notifications": "Lista över utlösare för Home Assistant-aviseringar"
+        }
+      },
+      "parameters15": {
+        "description": "Om PIR-kamerasensorer finns påverkar dessa inställningar hur hämtade bilder behandlas",
+        "title": "Inställningar för sensorbild och video",
+        "data": {
+          "image_media_path": "Mediesökväg för lagring av videor, ljud och bilder (en relativ sökväg placeras i /config/media)",
+          "image_single_frame": "Skapa inte MP4-videor; spara alla bilder separat"
+        }
+      }
+    }
+  },
+  "options": {
+    "abort": {
+      "already_configured": "Larmanslutningen är redan konfigurerad",
+      "emulation_mode_error": "Felaktig inställning för emuleringsläge",
+      "device_error": "Anslutningen måste vara Ethernet, seriell eller moln",
+      "reconfigure_successful": "Omkonfiguration lyckades",
+      "reauth_successful": "Ny auktorisering lyckades",
+      "unknown": "Oväntat eller okänt fel"
+    },
+    "error": {
+      "connection_type_invalid": "Måste vara Ethernet, seriell eller moln",
+      "settings_missing": "Viktiga inställningar saknas",
+      "email_invalid": "E-postadressen är ogiltig",
+      "settings_invalid": "Det finns ogiltiga inställningar",
+      "emulation_mode_error": "Felaktig inställning för emuleringsläge"
+    },
+    "step": {
+      "parameters10": {
+        "description": "",
+        "title": "Inställningar för larmcentralen",
+        "data": {
+          "siren_sounding": "Lista över utlösare för sirenen",
+          "panel_state_notifications": "Lista över utlösare för Home Assistant-aviseringar",
+          "retry_connection_delay": "Fördröjning (sekunder) mellan omladdningsförsök"
+        }
+      },
+      "parameters11": {
+        "description": "",
+        "title": "Inställningar för larmcentralens zoner och sensorer",
+        "data": {
+          "motion_off_delay": "Fördröjning innan rörelse/kamera stängs av (sekunder)",
+          "magnet_closed_delay": "Fördröjning vid stängning av magnetisk/trådbunden kontakt (sekunder)",
+          "emergency_off_delay": "Fördröjning innan rök/brand stängs av (sekunder)"
+        }
+      },
+      "parameters12": {
+        "description": "",
+        "title": "Inställningar för till- och frånkoppling av larmcentralen",
+        "data": {
+          "arm_without_usercode": "Tillkoppla normalt larm utan användarkod (stöds inte av alla centraler)",
+          "arm_without_usercode_alarm_keypad": "Tillkoppla larmet från knappsatsen utan användarkod (stöds inte av alla centraler)",
+          "arm_home_enabled": "Tillkoppling i hemmaläge aktiverad",
+          "arm_night_enabled": "Tillkoppling i nattläge aktiverad",
+          "arm_away_instant": "”Tillkoppla bortaläge” tillkopplar omedelbart",
+          "arm_home_instant": "”Tillkoppla hemmaläge” tillkopplar omedelbart",
+          "allow_remote_arm": "Tillåt tillkoppling av centralen från Home Assistant",
+          "allow_remote_disarm": "Tillåt frånkoppling av centralen från Home Assistant",
+          "allow_sensor_bypass": "Tillåt att varje sensor förbikopplas"
+        }
+      },
+      "parameters13": {
+        "description": "",
+        "title": "Inställningar för larmcentralens loggfil",
+        "data": {
+          "panellog_complete_event": "Skapa en HA-händelse när åtgärden är klar",
+          "panellog_logentry_event": "Skapa en HA-händelse för varje loggpost",
+          "panellog_csv_add_title_row": "Lägg till en rubrikrad i den skapade CSV-filen",
+          "panellog_xml_filename": "XML-filens namn (och sökväg)",
+          "panellog_csv_filename": "CSV-filens namn (och sökväg)",
+          "panellog_reverse_order": "Vänd på utdataordningen",
+          "panellog_max_entries": "Visa endast de senaste X loggposterna"
+        }
+      },
+      "parameters14": {
+        "description": "",
+        "title": "Inställningar för larmcentralen",
+        "data": {
+          "siren_sounding": "Lista över utlösare för sirenen",
+          "panel_state_notifications": "Lista över utlösare för Home Assistant-aviseringar"
+        }
+      },
+      "parameters15": {
+        "description": "Om PIR-kamerasensorer finns påverkar dessa inställningar hur hämtade bilder behandlas",
+        "title": "Inställningar för sensorbild och video",
+        "data": {
+          "image_media_path": "Mediesökväg för lagring av videor, ljud och bilder (en relativ sökväg placeras i /config/media)",
+          "image_single_frame": "Skapa inte MP4-videor; spara alla bilder separat"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "action_type": {
+      "arm_away": "Tillkoppla {entity_name} i bortaläge",
+      "arm_home": "Tillkoppla {entity_name} i hemmaläge",
+      "arm_night": "Tillkoppla {entity_name} i nattläge",
+      "arm_vacation": "Tillkoppla {entity_name} i semesterläge",
+      "disarm": "Frånkoppla {entity_name}",
+      "trigger": "Utlös {entity_name}"
+    },
+    "condition_type": {
+      "is_triggered": "{entity_name} har utlösts",
+      "is_disarmed": "{entity_name} är frånkopplad",
+      "is_armed_home": "{entity_name} är tillkopplad i hemmaläge",
+      "is_armed_away": "{entity_name} är tillkopplad i bortaläge",
+      "is_armed_night": "{entity_name} är tillkopplad i nattläge",
+      "is_armed_vacation": "{entity_name} är tillkopplad i semesterläge"
+    },
+    "extra_fields": {
+      "code": "Kod",
+      "for": "för"
+    },
+    "trigger_type": {
+      "triggered": "{entity_name} utlöst",
+      "disarmed": "{entity_name} frånkopplad",
+      "armed_home": "{entity_name} tillkopplad i hemmaläge",
+      "armed_away": "{entity_name} tillkopplad i bortaläge",
+      "armed_night": "{entity_name} tillkopplad i nattläge",
+      "armed_vacation": "{entity_name} tillkopplad i semesterläge"
+    }
+  },
+  "services": {
+    "alarm_panel_eventlog": {
+      "name": "Hämta händelselogg",
+      "description": "Hämta larmcentralens händelselogg.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Namn på Visonic-centralen."
+        },
+        "code": {
+          "name": "Användarkod",
+          "description": "En valfri användarkod för larmet (beroende på inställningarna) som skickas till centralen."
+        }
+      }
+    },
+    "alarm_panel_command": {
+      "name": "Skicka kommando",
+      "description": "Skicka ett kommando till larmcentralen.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Namn (entitets-ID) för Visonic-centralen."
+        },
+        "command": {
+          "name": "Centralens kommando",
+          "description": "Kommandot som ska skickas till centralen (”Tillkoppla bortaläge”, ”Tillkoppla bortaläge omedelbart”, ”Tillkoppla hemmaläge”, ”Tillkoppla hemmaläge omedelbart”, ”Frånkoppla”, ”Utlös”, ”Tysta”, ”Nödläge”, ”Panik”, ”Brand”)."
+        },
+        "code": {
+          "name": "Användarkod",
+          "description": "En valfri användarkod för larmet (beroende på inställningarna) som skickas till centralen."
+        }
+      }
+    },
+    "alarm_panel_switch": {
+      "name": "Kommandobrytare",
+      "description": "Skicka ett brytarkommando till en brytarenhet.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-brytare",
+          "description": "Namn på Visonic-brytaren. Skiftlägeskänsligt och obligatoriskt. Texten ”switch.” är valfri."
+        },
+        "switch_command": {
+          "name": "Brytarkommando",
+          "description": "Brytarkommando: av, på, dimmer, ljusare."
+        }
+      }
+    },
+    "alarm_panel_reconnect": {
+      "name": "Återanslutning till centralen",
+      "description": "Återanslut till larmcentralen efter ett tidigare problem.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Namn på Visonic-centralen."
+        }
+      }
+    },
+    "alarm_panel_zoneinfo": {
+      "name": "Information om centralens sensorer och brytare",
+      "description": "Hämta larmcentralens sensor- och brytarlistor samt öppna, batterisvaga och förbikopplade sensorer.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-central",
+          "description": "Namn på Visonic-centralen."
+        }
+      }
+    },
+    "alarm_sensor_image": {
+      "name": "Hämta bild/video från sensor",
+      "description": "Hämta bild/video från sensorn. Detta fungerar endast om sensorn är en PIR-kamera.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Namn på Visonic-sensorn."
+        },
+        "duration": {
+          "name": "Varaktighet",
+          "description": "Varaktighet (längd på inspelad video) i sekunder; ange 0 för en stillbild."
+        }
+      }
+    },
+    "alarm_sensor_bypass": {
+      "name": "Förbikoppla sensor",
+      "description": "Förbikoppla och tillkoppla en Visonic-sensor igen.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic-sensor",
+          "description": "Namn på Visonic-sensorn som ska förbikopplas. Skiftlägeskänsligt och obligatoriskt. Texten ”binary_sensor.” är valfri."
+        },
+        "bypass": {
+          "name": "Förbikopplingskommando",
+          "description": "För att förbikoppla eller tillkoppla en sensor igen."
+        },
+        "code": {
+          "name": "Användarkod",
+          "description": "En valfri användarkod för larmet (beroende på inställningarna) som skickas till centralen."
+        }
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          },
+          "name": {
+            "name": "Namn"
+          },
+          "type": {
+            "name": "Typ",
+            "state": {
+              "dimmer": "Dimmer",
+              "onoff": "På/av-brytare"
+            }
+          },
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "location": {
+            "name": "Plats",
+            "state": {
+              "attic": "Vind",
+              "back_door": "Bakre ingång",
+              "basement": "Källare",
+              "bathroom": "Badrum",
+              "bedroom": "Sovrum",
+              "child_room": "Barnrum",
+              "conservatory": "Inglasat uterum",
+              "play_room": "Lekrum",
+              "dining_room": "Matsal",
+              "downstairs": "Nedervåning",
+              "emergency": "Nödläge",
+              "fire": "Brand",
+              "front_door": "Ytterdörr",
+              "garage": "Garage",
+              "garage_door": "Garagedörr",
+              "guest_room": "Gästrum",
+              "hall": "Hall",
+              "kitchen": "Kök",
+              "laundry_room": "Tvättstuga",
+              "living_room": "Vardagsrum",
+              "master_bathroom": "Huvudbadrum",
+              "master_bedroom": "Huvudsovrum",
+              "office": "Kontor",
+              "upstairs": "Övervåning",
+              "utility_room": "Tvättstuga",
+              "yard": "Trädgård",
+              "custom_1": "Anpassad 1",
+              "custom_2": "Anpassad 2",
+              "custom_3": "Anpassad 3",
+              "custom_4": "Anpassad 4",
+              "custom_5": "Anpassad 5",
+              "not_installed": "Inte installerad"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "alarm_panel_key": {
+        "state": {
+          "armed": "Tillkopplad",
+          "bypass": "Förbikoppla"
+        },
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          },
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          }
+        }
+      }
+    },
+    "image": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          },
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          }
+        }
+      }
+    },
+    "sensor": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          },
+          "emulationmode": {
+            "name": "Emuleringsläge",
+            "state": {
+              "unknown": "Okänd",
+              "cloud": "Visonic-molnserver",
+              "problem": "Problem",
+              "starting": "Startar",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (bryggad)",
+              "download": "Hämta EPROM",
+              "stopped": "Integrationen har stoppats",
+              "minimal_only": "Minimal anslutning till centralen"
+            }
+          },
+          "state": {
+            "name": "Centralens status",
+            "state": {
+              "unknown": "Okänd",
+              "disarmed": "Frånkopplad",
+              "arming_home": "Tillkopplar hemmaläge",
+              "arming_away": "Tillkopplar bortaläge",
+              "entry_delay": "Inpasseringsfördröjning",
+              "armed_home": "Tillkopplad, hemmaläge",
+              "armed_away": "Tillkopplad, bortaläge",
+              "armed_home_bypass": "Tillkopplad, hemmaläge (förbikoppling)",
+              "armed_away_bypass": "Tillkopplad, bortaläge (förbikoppling)",
+              "armed_home_instant": "Tillkopplad, hemmaläge (omedelbart)",
+              "armed_away_instant": "Tillkopplad, bortaläge (omedelbart)",
+              "entry_delay_instant": "Inpasseringsfördröjning (omedelbar)",
+              "user_test": "Användartest",
+              "downloading": "Hämtar EPROM",
+              "installer": "Installatör",
+              "triggered": "Utlöst"
+            }
+          },
+          "ready": {
+            "name": "Centralen är klar",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Sabotagelarm från centralen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "memory": {
+            "name": "Centralens varning i minnet",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Central förbikopplad",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Larm",
+            "state": {
+              "none": "Inget larm",
+              "intruder": "Inkräktare",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nödläge",
+              "gas": "Gas",
+              "flood": "Översvämning"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Inga problem",
+              "general": "Allmänt",
+              "communication": "Kommunikationsavbrott",
+              "battery": "Batteri",
+              "power": "Ström",
+              "jamming": "Störning",
+              "telephone": "Telefonlinjefel"
+            }
+          },
+          "lasteventname": {
+            "name": "Senaste händelsens namn"
+          },
+          "lasteventaction": {
+            "name": "Senaste händelsens åtgärd"
+          },
+          "lasteventpartition": {
+            "name": "Senaste händelsens partition"
+          },
+          "lasteventtime": {
+            "name": "Senaste händelsens tid"
+          }
+        }
+      }
+    },
+    "binary_sensor": {
+      "connection": {
+        "name": "Anslutning",
+        "state_attributes": {
+          "disconnection_count": {
+            "name": "Antal frånkopplingar"
+          },
+          "consecutive_reconnect_failures": {
+            "name": "På varandra följande misslyckade återanslutningar"
+          },
+          "last_reconnect_failure_reason": {
+            "name": "Orsak till senaste misslyckade återanslutning"
+          }
+        }
+      },
+      "alarm_panel_key_panel_trouble": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Inga problem",
+              "general": "Allmänt",
+              "communication": "Kommunikationsavbrott",
+              "battery": "Batteri",
+              "power": "Ström",
+              "jamming": "Störning",
+              "telephone": "Telefonlinjefel"
+            }
+          },
+          "lasteventname": {
+            "name": "Senaste händelsens namn"
+          },
+          "lasteventaction": {
+            "name": "Senaste händelsens åtgärd"
+          },
+          "lasteventpartition": {
+            "name": "Senaste händelsens partition"
+          },
+          "lasteventtime": {
+            "name": "Senaste händelsens tid"
+          }
+        }
+      },
+      "alarm_panel_key_panel_tamper": {
+        "state_attributes": {
+          "panel": {
+            "name": "Central-ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_tamper": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "panel": {
+            "name": "Central-ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_trouble": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "panel": {
+            "name": "Central-ID"
+          },
+          "zone_trouble": {
+            "name": "Zonproblem",
+            "state": {
+              "none": "Nej",
+              "tamper": "Sabotage",
+              "jamming": "Radiofrekvensstörning",
+              "comm_failure": "Kommunikationsfel",
+              "line_failure": "Ledningsfel",
+              "fuse": "Säkringsproblem",
+              "not_active": "Sensorn är inaktiv",
+              "ac_failure": "Fel i nätströmförsörjningen"
+            }
+          }
+        }
+      },
+      "alarm_panel_key_zone_missing": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "panel": {
+            "name": "Central-ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_inactive": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "panel": {
+            "name": "Central-ID"
+          }
+        }
+      },
+      "alarm_panel_key_zone_oneway": {
+        "state_attributes": {
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "panel": {
+            "name": "Central-ID"
+          }
+        }
+      },
+      "alarm_panel_key": {
+        "state_attributes": {
+          "device_name": {
+            "name": "Enhetsnamn"
+          },
+          "zone_name_panel": {
+            "name": "Zonnamn (central)"
+          },
+          "zone_name": {
+            "name": "Zonnamn",
+            "state": {
+              "attic": "Vind",
+              "back_door": "Bakre ingång",
+              "basement": "Källare",
+              "bathroom": "Badrum",
+              "bedroom": "Sovrum",
+              "child_room": "Barnrum",
+              "conservatory": "Inglasat uterum",
+              "play_room": "Lekrum",
+              "dining_room": "Matsal",
+              "downstairs": "Nedervåning",
+              "emergency": "Nödläge",
+              "fire": "Brand",
+              "front_door": "Ytterdörr",
+              "garage": "Garage",
+              "garage_door": "Garagedörr",
+              "guest_room": "Gästrum",
+              "hall": "Hall",
+              "kitchen": "Kök",
+              "laundry_room": "Tvättstuga",
+              "living_room": "Vardagsrum",
+              "master_bathroom": "Huvudbadrum",
+              "master_bedroom": "Huvudsovrum",
+              "office": "Kontor",
+              "upstairs": "Övervåning",
+              "utility_room": "Tvättstuga",
+              "yard": "Trädgård",
+              "custom_1": "Anpassad 1",
+              "custom_2": "Anpassad 2",
+              "custom_3": "Anpassad 3",
+              "custom_4": "Anpassad 4",
+              "custom_5": "Anpassad 5",
+              "not_installed": "Inte installerad"
+            }
+          },
+          "zone_type": {
+            "name": "Zontyp",
+            "state": {
+              "non-alarm": "Inget larm",
+              "emergency": "Nödläge",
+              "flood": "Översvämning",
+              "gas": "Gas",
+              "delay_1": "Fördröjning 1",
+              "delay_2": "Fördröjning 2",
+              "interior_follow": "Inomhus, följande",
+              "perimeter": "Skalskydd",
+              "perimeter_follow": "Skalskydd, följande",
+              "24_hours_silent": "24 timmar tyst",
+              "24_hours_audible": "24 timmar ljudlig",
+              "fire": "Brand",
+              "interior": "Inomhus",
+              "home_delay": "Fördröjning i hemmaläge",
+              "temperature": "Temperatur",
+              "outdoor": "Utomhus",
+              "undefined": "Odefinierad"
+            }
+          },
+          "zone_missing": {
+            "name": "Zon saknas (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_oneway": {
+            "name": "Enkelriktad zon (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_inactive": {
+            "name": "Zon inaktiv (radio)",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_trouble": {
+            "name": "Zonproblem",
+            "state": {
+              "none": "Nej",
+              "tamper": "Sabotage",
+              "jamming": "Radiofrekvensstörning",
+              "comm_failure": "Kommunikationsfel",
+              "line_failure": "Ledningsfel",
+              "fuse": "Säkringsproblem",
+              "not_active": "Sensorn är inaktiv",
+              "ac_failure": "Fel i nätströmförsörjningen"
+            }
+          },
+          "zone_chime": {
+            "name": "Zonsignal",
+            "state": {
+              "chime_off": "Ljudsignal av",
+              "melody_chime": "Melodisk ringsignal",
+              "zone_name_chime": "Ljudsignal för zonnamn"
+            }
+          },
+          "zone_motion_off_time": {
+            "name": "Avstängningstid för zonens rörelsesensor"
+          },
+          "zone_temperature": {
+            "name": "Zontemperatur"
+          },
+          "zone_lux": {
+            "name": "Zonens ljusstyrka"
+          },
+          "visonic_device": {
+            "name": "Zonenhetens ID"
+          },
+          "battery_level": {
+            "name": "Batterinivå"
+          },
+          "last_tripped_time": {
+            "name": "Tidpunkt då zonen utlöstes",
+            "state": {
+              "unknown": "Inte utlöst ännu"
+            }
+          },
+          "panel": {
+            "name": "Central-ID"
+          },
+          "device_tamper": {
+            "name": "Manipulering av enheten",
+            "state": {
+              "false": "Bra",
+              "true": "Varning",
+              "undefined": "Odefinierad"
+            }
+          },
+          "device_tripped": {
+            "name": "Enheten utlöst",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "device_armed": {
+            "name": "Enheten tillkopplad",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "sensor_type": {
+            "name": "Sensortyp",
+            "state": {
+              "magnet": "Magnet",
+              "motion": "PIR-rörelsesensor",
+              "camera": "PIR-kamera",
+              "wired": "Trådbunden",
+              "smoke": "Rök",
+              "flood": "Översvämning",
+              "gas": "Gas",
+              "vibration": "Vibration",
+              "shock": "Stöt",
+              "temperature": "Temperatur",
+              "sound": "Ljud",
+              "unknown": "Okänd"
+            }
+          },
+          "zone_open": {
+            "name": "Zon öppen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "zone_tamper": {
+            "name": "Zonsabotage",
+            "state": {
+              "false": "Bra",
+              "true": "Varning",
+              "undefined": "Odefinierad"
+            }
+          },
+          "lasteventname": {
+            "name": "Senaste händelsens namn"
+          },
+          "lasteventaction": {
+            "name": "Senaste händelsens åtgärd"
+          },
+          "lasteventpartition": {
+            "name": "Senaste händelsens partition"
+          },
+          "lasteventtime": {
+            "name": "Senaste händelsens tid"
+          }
+        }
+      }
+    },
+    "siren": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "alarm": {
+            "name": "Larm",
+            "state": {
+              "none": "Inget larm",
+              "intruder": "Inkräktare",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nödläge",
+              "gas": "Gas",
+              "flood": "Översvämning",
+              "external": "Home Assistant"
+            }
+          }
+        }
+      }
+    },
+    "alarm_control_panel": {
+      "alarm_panel_key": {
+        "state_attributes": {
+          "code_format": {
+            "name": "Kodformat",
+            "state": {
+              "text": "Text",
+              "number": "Nummer"
+            }
+          },
+          "changed_by": {
+            "name": "Ändrad av"
+          },
+          "code_arm_required": {
+            "name": "Kod för tillkoppling",
+            "state": {
+              "true": "Obligatorisk",
+              "false": "Behövs inte"
+            }
+          },
+          "emulationmode": {
+            "name": "Emuleringsläge",
+            "state": {
+              "unknown": "Okänd",
+              "cloud": "Visonic-molnserver",
+              "problem": "Problem",
+              "starting": "Startar",
+              "standard": "Standard",
+              "standard_plus": "Standard Plus",
+              "powerlink": "Powerlink",
+              "powerlink_bridged": "Powerlink (bryggad)",
+              "download": "Hämta EPROM",
+              "stopped": "Integrationen har stoppats",
+              "minimal_only": "Minimal anslutning till centralen"
+            }
+          },
+          "state": {
+            "name": "Centralens status",
+            "state": {
+              "unknown": "Okänd",
+              "disarmed": "Frånkopplad",
+              "arming_home": "Tillkopplar hemmaläge",
+              "arming_away": "Tillkopplar bortaläge",
+              "entry_delay": "Inpasseringsfördröjning",
+              "armed_home": "Tillkopplad, hemmaläge",
+              "armed_away": "Tillkopplad, bortaläge",
+              "armed_home_bypass": "Tillkopplad, hemmaläge (förbikoppling)",
+              "armed_away_bypass": "Tillkopplad, bortaläge (förbikoppling)",
+              "armed_home_instant": "Tillkopplad, hemmaläge (omedelbart)",
+              "armed_away_instant": "Tillkopplad, bortaläge (omedelbart)",
+              "entry_delay_instant": "Inpasseringsfördröjning (omedelbar)",
+              "user_test": "Användartest",
+              "downloading": "Hämtar EPROM",
+              "installer": "Installatör",
+              "triggered": "Utlöst"
+            }
+          },
+          "ready": {
+            "name": "Centralen är klar",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "tamper": {
+            "name": "Sabotagelarm från centralen",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "battery_level": {
+            "name": "Batterinivå"
+          },
+          "memory": {
+            "name": "Centralens varning i minnet",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "bypass": {
+            "name": "Central förbikopplad",
+            "state": {
+              "false": "Nej",
+              "true": "Ja"
+            }
+          },
+          "alarm": {
+            "name": "Larm",
+            "state": {
+              "none": "Inget larm",
+              "intruder": "Inkräktare",
+              "tamper": "Sabotage",
+              "panic": "Panik",
+              "fire": "Brand",
+              "emergency": "Nödläge",
+              "gas": "Gas",
+              "flood": "Översvämning"
+            }
+          },
+          "trouble": {
+            "name": "Problem",
+            "state": {
+              "none": "Inga problem",
+              "general": "Allmänt",
+              "communication": "Kommunikationsavbrott",
+              "battery": "Batteri",
+              "power": "Ström",
+              "jamming": "Störning",
+              "telephone": "Telefonlinjefel"
+            }
+          },
+          "lasteventname": {
+            "name": "Senaste händelsens namn"
+          },
+          "lasteventaction": {
+            "name": "Senaste händelsens åtgärd"
+          },
+          "lasteventpartition": {
+            "name": "Senaste händelsens partition"
+          },
+          "lasteventtime": {
+            "name": "Senaste händelsens tid"
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "alarm_command": {
+      "options": {
+        "disarm": "Frånkoppla",
+        "arm_home": "Tillkoppla hemmaläge",
+        "arm_home_instant": "Tillkoppla hemmaläge omedelbart",
+        "arm_home_bypass": "Tillkoppla hemmaläge med förbikoppling",
+        "arm_away": "Tillkoppla bortaläge",
+        "arm_away_instant": "Tillkoppla bortaläge omedelbart",
+        "arm_away_bypass": "Tillkoppla bortaläge med förbikoppling",
+        "mute": "Tysta sirenen",
+        "trigger": "Utlös siren",
+        "fire": "Brandlarm",
+        "emergency": "Nödlarm",
+        "panic": "Paniklarm"
+      }
+    },
+    "bypass_command": {
+      "options": {
+        "off": "Aktiv",
+        "on": "Förbikoppla"
+      }
+    },
+    "switch_command": {
+      "options": {
+        "off": "Av",
+        "on": "På",
+        "dimmer": "Sänk ljusstyrkan",
+        "brighten": "Öka ljusstyrkan"
+      }
+    },
+    "siren_sounding": {
+      "options": {
+        "intruder": "Inkräktare",
+        "tamper": "Sabotage",
+        "fire": "Brand",
+        "emergency": "Nödläge",
+        "gas": "Gas",
+        "flood": "Översvämning",
+        "switch": "Brytare",
+        "panic": "Panik"
+      }
+    },
+    "panel_state_notifications": {
+      "options": {
+        "siren_sounding": "Sirenen ljuder",
+        "panel_reset": "Återställning av centralsystemet",
+        "invalid_pin": "Koden avvisades av centralen",
+        "panel_operation": "Centralhantering",
+        "connection_problem": "Anslutningsproblem",
+        "bypass_problem": "Problem med sensorförbikoppling",
+        "image_problem": "Problem med bildhämtning",
+        "eventlog_problem": "Problem med händelseloggen",
+        "command_not_sent": "Kommandot skickades inte till centralen",
+        "switch_problem": "Brytarproblem"
+      }
+    }
+  },
+  "exceptions": {
+    "no_panel_connection": {
+      "message": "Visonic-integrationen för {myname} är inte ansluten till centralen."
+    },
+    "invalid_arm_state": {
+      "message": "Ogiltigt: Det går inte att ange tillkopplingsläget {option}. Tillåtna lägen är: {options}"
+    },
+    "invalid_arm_state_no_option": {
+      "message": "Tillkopplingsläget är inte definierat. Tillåtna lägen är: {options}"
+    },
+    "invalid_disarm_state_code": {
+      "message": "Frånkoppling begärdes utan giltig användarkod: {entity}"
+    },
+    "number_in_config_not_unique": {
+      "message": "Visonic-konfigurationen har ett {ident}-nummer {ref} som inte är unikt. Det går inte att fortsätta eftersom konfigurationen är ogiltig."
+    },
+    "panel_initial_connection_failure": {
+      "message": "Den första Visonic-anslutningen till central nummer {panel_id} misslyckades."
+    },
+    "panel_authorisation_failure": {
+      "message": "Inloggning till molnet misslyckades för central nummer {panel_id}."
+    },
+    "no_unique_number_in_config": {
+      "message": "Visonic-konfigurationen innehåller inget {ident}-nummer. Det går inte att fortsätta eftersom konfigurationen är ogiltig."
+    },
+    "invalid_config_entry": {
+      "message": "Visonic-konfigurationen saknar anslutningstyp eller innehåller en typ som inte stöds."
+    },
+    "panel_coordinator_missing": {
+      "message": "Visonic-centralens samordnare för den här konfigurationsposten hittades inte vid avlastning."
+    },
+    "no_entity_specified_in_service": {
+      "message": "Visonic-tjänsten {service}: entiteten är ogiltig."
+    },
+    "entity_not_attached_to_device": {
+      "message": "Visonic-tjänsten {service}: entiteten {entity_id} är inte kopplad till en enhet"
+    },
+    "entity_not_in_registry": {
+      "message": "Visonic-tjänsten {service}: entiteten {entity_id} hittades inte i registret"
+    },
+    "invalid_device_for_entity": {
+      "message": "Visonic-tjänsten {service}: ogiltig enhet för entiteten {entity_id}"
+    },
+    "device_not_linked_to_configuration": {
+      "message": "Visonic-tjänsten {service}: enheten {entity_id} är inte kopplad till en konfigurationspost"
+    },
+    "service_operation_failed": {
+      "message": "Visonic-tjänsten {service} misslyckades: {reason}"
+    },
+    "config_entry_not_found": {
+      "message": "Visonic-tjänsten {service}: konfigurationspost för entiteten {entity_id} hittades inte"
+    }
+  },
+  "entity_component": {
+    "event_name": {
+      "state": {
+        "startup": "Start",
+        "system": "System",
+        "zone": "Zon",
+        "fob": "Fjärrkontroll",
+        "user": "Användare",
+        "pad": "Knappsats",
+        "siren": "Siren",
+        "2pad": "2Pad",
+        "switch": "Brytare",
+        "pgm": "PGM",
+        "gsm": "GSM",
+        "powerlink": "P-LINK",
+        "ptag": "PTag",
+        "repeater": "Repeater",
+        "undefined": "Okänd"
+      }
+    },
+    "event_action": {
+      "state": {
+        "000": "Normal",
+        "001": "Inomhuslarm",
+        "002": "Skalskyddslarm",
+        "003": "Fördröjt larm",
+        "004": "Tyst 24-timmarslarm",
+        "005": "Ljudligt 24-timmarslarm",
+        "006": "Sabotage",
+        "007": "Manipulering av larmcentralen",
+        "008": "Sabotagelarm",
+        "009": "Sabotagelarm",
+        "010": "Kommunikationsavbrott",
+        "011": "Panik från fjärrkontrollen",
+        "012": "Panik från kontrollpanelen",
+        "013": "Överfall",
+        "014": "Bekräfta larm",
+        "015": "Allmänt problem",
+        "016": "Allmänt problem åtgärdat",
+        "017": "Inomhuslarm återställt",
+        "018": "Skalskyddslarm återställt",
+        "019": "Fördröjning återställd",
+        "020": "Tyst 24-timmarslarm återställt",
+        "021": "Ljudligt 24-timmarslarm återställt",
+        "022": "Sabotaget återställt",
+        "023": "Manipulering av larmcentralen återställd",
+        "024": "Sabotaget återställt",
+        "025": "Sabotaget återställt",
+        "026": "Kommunikation återställd",
+        "027": "Allmänt återställt",
+        "028": "Avbryt larm",
+        "029": "Problem åtgärdat",
+        "030": "Används inte",
+        "031": "Nyligen stängd",
+        "032": "Brand",
+        "033": "Brandlarm återställt",
+        "034": "Inte aktiv",
+        "035": "Nödläge",
+        "036": "Ta bort användare",
+        "037": "Frånkoppla Latchkey",
+        "038": "Bekräfta nödlarm",
+        "039": "Övervakning (inaktiv)",
+        "040": "Övervakning återställd (aktiv)",
+        "041": "Låg batterinivå",
+        "042": "Batterinivå återställd",
+        "043": "Strömavbrott",
+        "044": "Strömförsörjning återställd",
+        "045": "Låg batterinivå i larmcentralen",
+        "046": "Larmcentralens batteri återställt",
+        "047": "Radiofrekvensstörning",
+        "048": "Radiofrekvensstörning återställd",
+        "049": "Kommunikationsfel",
+        "050": "Kommunikation återställd",
+        "051": "Telefonlinjefel",
+        "052": "Telefonlinjen återställd",
+        "053": "Automatiskt test",
+        "054": "Säkringsfel",
+        "055": "Säkring återställd",
+        "056": "Låg batterinivå i fjärrkontrollen",
+        "057": "Fjärrkontrollens batteri återställt",
+        "058": "Teknikeråterställning",
+        "059": "Batteri frånkopplat",
+        "060": "Låg batterinivå i enkelriktad knappsats",
+        "061": "Batteriet i den enkelriktade knappsatsen återställt",
+        "062": "Enkelriktad knappsats inaktiv",
+        "063": "Enkelriktad knappsats aktiv",
+        "064": "Låg batterinivå bekräftad",
+        "065": "Rengör mig",
+        "066": "Brandproblem",
+        "067": "Låg batterinivå",
+        "068": "Batteri återställt",
+        "069": "Strömavbrott",
+        "070": "Strömförsörjning återställd",
+        "071": "Övervakning (inaktiv)",
+        "072": "Övervakning återställd (aktiv)",
+        "073": "Gasvarning",
+        "074": "Gasvarning återställd",
+        "075": "Gasproblem",
+        "076": "Gasproblem åtgärdat",
+        "077": "Översvämningsvarning",
+        "078": "Översvämningsvarning återställd",
+        "079": "X-10-problem",
+        "080": "X-10-problem åtgärdat",
+        "081": "Tillkopplad, hemmaläge",
+        "082": "Tillkopplad, bortaläge",
+        "083": "Snabb tillkoppling, hemmaläge",
+        "084": "Snabb tillkoppling, bortaläge",
+        "085": "Frånkopplad",
+        "086": "Automatisk tillkoppling misslyckades",
+        "087": "Öppna testläge",
+        "088": "Avsluta testläge",
+        "089": "Tvångstillkoppla",
+        "090": "Automatisk tillkoppling",
+        "091": "Tillkoppla omedelbart",
+        "092": "Förbikoppla",
+        "093": "Tillkoppling misslyckades",
+        "094": "Dörr öppen",
+        "095": "Kommunikation upprättad av larmcentralen",
+        "096": "Systemåterställning",
+        "097": "Installatörsprogrammering",
+        "098": "Fel lösenord",
+        "099": "Inte en systemhändelse",
+        "100": "Inte en systemhändelse",
+        "101": "Varning för extrem värme",
+        "102": "Varning för extrem värme återställd",
+        "103": "Frostvarning",
+        "104": "Frostvarning återställd",
+        "105": "Varning för låg temperatur för människor",
+        "106": "Varning för låg temperatur för människor återställd",
+        "107": "Varning för hög temperatur för människor",
+        "108": "Varning för hög temperatur för människor återställd",
+        "109": "Problem med temperatursensor",
+        "110": "Problem med temperatursensor åtgärdat",
+        "111": "PIR-maskering",
+        "112": "PIR-maskering återställd",
+        "113": "Låg batterinivå i repeatern",
+        "114": "Repeaterns batteri återställt",
+        "115": "Repeatern är inaktiv",
+        "116": "Repeatern är aktiv igen",
+        "117": "Sabotage på repeatern",
+        "118": "Sabotage på repeatern återställt",
+        "119": "Sirenprovet avslutat",
+        "120": "Enhetstest avslutat",
+        "121": "Problem med enkelriktad kommunikation",
+        "122": "Problem med enkelriktad kommunikation åtgärdat",
+        "123": "Utomhussensorlarm",
+        "124": "Utomhussensorlarm återställt",
+        "125": "Skyddssensor utlöst larm",
+        "126": "Skyddssensorns larm återställt",
+        "127": "Ändring av datum och tid",
+        "128": "Systemet stängdes av",
+        "129": "Systemet startade",
+        "130": "Missad påminnelse",
+        "131": "Test av bärbar sändare misslyckades",
+        "132": "Enkel knappsats inaktiv",
+        "133": "Enkel knappsats åter aktiv",
+        "134": "Manipulering av enkel knappsats",
+        "135": "Manipulering av enkel knappsats återställd",
+        "136": "Värme",
+        "137": "Värme återställd",
+        "138": "LE-värmeproblem",
+        "139": "Kolmonoxidlarm",
+        "140": "Kolmonoxidlarm återställt",
+        "141": "Problem med kolmonoxid",
+        "142": "Problem med kolmonoxid åtgärdat",
+        "143": "Avsluta installatörsläge",
+        "144": "Öppna installatörsläge",
+        "145": "Problem med självtest",
+        "146": "Självtest återställt",
+        "147": "Bekräfta panikhändelse",
+        "148": "inte tillgängligt",
+        "149": "Uthållighetstest misslyckades",
+        "150": "Brandtest misslyckades",
+        "151": "Gastest misslyckades"
+      }
+    }
+  },
+  "system_health": {
+    "info": {
+      "configured_panels": "Konfigurerade centraler",
+      "connection_types": "Anslutningstyper",
+      "cloud_api_connection": "PowerManage-anslutning",
+      "panel_reporting": "Centralen rapporterar",
+      "direct_panel_connection": "Direkt anslutning till centralen"
+    }
+  }
+}
