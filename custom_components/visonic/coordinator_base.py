@@ -5,6 +5,7 @@ This class contains abstract methods that the coordinator in "cloud" and "direct
 
 from abc import abstractmethod
 import asyncio
+from collections.abc import Generator
 import contextlib
 import copy
 from copy import deepcopy
@@ -143,6 +144,9 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         self.cloud_api_connected: bool | None = None
         self.panel_cloud_connected: bool | None = None
         self._coordinator_update_timer: Callable[[], None] | None = None
+        self._stopping = False
+        self._refresh_tasks: set[asyncio.Task[Any]] = set()
+        self._command_lock = asyncio.Lock()
         self._last_my_state = None
 
         # This is the alarm control entity that is first created.
@@ -188,13 +192,17 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     def start_coordinator_update_timer(self, delay: float) -> None:
         """Update timer for sequential update control."""
+        if self._stopping:
+            return
         if self._coordinator_update_timer is not None:
             #self.log.logstate_debug("coordinator update timer - cancelled old timer")
             self._coordinator_update_timer()
             self._coordinator_update_timer = None
         if delay <= 0.0:
             #self.log.logstate_debug("coordinator update timer - create task straight away, no delay")
-            self.hass.async_create_task(self.async_state_changed_callback())
+            task = self.hass.async_create_task(self.async_state_changed_callback())
+            self._refresh_tasks.add(task)
+            task.add_done_callback(self._refresh_tasks.discard)
             return
         #self.log.logstate_debug(f"coordinator update timer {delay=}")
         self._coordinator_update_timer = async_call_later(
@@ -206,14 +214,51 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
     @callback
     def _coordinator_update_timer_callback(self, _now: datetime) -> None:
         self._coordinator_update_timer = None
+        if self._stopping:
+            return
         #self.log.logstate_debug("coordinator update timer - create task")
-        self.hass.async_create_task(self.async_state_changed_callback())
+        task = self.hass.async_create_task(self.async_state_changed_callback())
+        self._refresh_tasks.add(task)
+        task.add_done_callback(self._refresh_tasks.discard)
+
+    @contextlib.contextmanager
+    def _track_refresh(self) -> Generator[None]:
+        """Track an active refresh so shutdown can cancel and await it."""
+        if self._stopping:
+            raise asyncio.CancelledError
+        task = asyncio.current_task()
+        if task is not None:
+            self._refresh_tasks.add(task)
+        try:
+            yield
+        finally:
+            if task is not None:
+                self._refresh_tasks.discard(task)
+
+    async def async_prepare_shutdown(self) -> None:
+        """Stop new work and cancel coordinator refreshes before unloading platforms."""
+        if self._stopping:
+            return
+        self._stopping = True
+        if self._coordinator_update_timer is not None:
+            self._coordinator_update_timer()
+            self._coordinator_update_timer = None
+        await self.async_shutdown()
+        current_task = asyncio.current_task()
+        refresh_tasks = tuple(
+            task for task in self._refresh_tasks if task is not current_task
+        )
+        for task in refresh_tasks:
+            task.cancel()
+        await asyncio.gather(*refresh_tasks, return_exceptions=True)
 
     async def async_state_changed_callback(self) -> None:
         """An async version of state_changed_callback."""
-        self.log.logstate_debug("doing async_state_changed_callback")
-        data = await self.create_state_snapshot()
-        self.async_set_updated_data(data)
+        with self._track_refresh():
+            self.log.logstate_debug("doing async_state_changed_callback")
+            data = await self.create_state_snapshot()
+            if not self._stopping:
+                self.async_set_updated_data(data)
 
     def state_changed_callback(self, delay: float = 0.2) -> None:
         """Client calls this when the panel data has changed."""
@@ -225,6 +270,11 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     async def my_update_data(self) -> VisonicCoordinatorData:
         """Override the parent function."""
+        with self._track_refresh():
+            return await self._my_update_data()
+
+    async def _my_update_data(self) -> VisonicCoordinatorData:
+        """Fetch coordinator data while the refresh task is tracked."""
         if self._coordinator_update_timer is not None:
             # If a timer is in progress to perform a data update then cancel it
             self.log.logstate_debug("start timer - cancelled timer as doing update_data")
@@ -386,6 +436,8 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     async def send_get_sensor_image(self, devid: int | None, eid: str | None, duration: int):
         """Send the command to the panel to get a camera image/video, after a few basic checks."""
+        if self._stopping:
+            return
         cr = CommandResult(
             status=AlarmCommandStatus.FAIL_ENTITY_INCORRECT,
             notify=AvailableNotifications.IMAGE,
@@ -409,6 +461,8 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     def _service_image_queue(self) -> None:
         """On (re)connect drop stale image state; while idle and connected, dispatch the next queued request."""
+        if self._stopping:
+            return
         connected = self.is_connected()
         if connected and not self._prev_panel_connected:
             self.image_manager.reset_image_state()
@@ -595,7 +649,7 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     async def check_the_basics(self, call: ServiceCall, message: str) -> bool:
         """Common checker to check if panel is connected and user permissions."""
-        if not self.disable_all_panel_commands:
+        if not self._stopping and not self.disable_all_panel_commands:
             # Commands are enabled
             self._event_logger.logstate_debug(f"Received {message} request")
             if call.context.user_id:

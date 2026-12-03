@@ -9,7 +9,8 @@ from homeassistant.components.alarm_control_panel.const import (
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, HomeAssistantError, callback
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify
@@ -114,10 +115,10 @@ class VisonicAlarm(
         #self.log_state(f"disarm, {code=}")
         if self.code_format is not None and code is None:
             # Code required but user has selected the green tick without entering a string
-            raise HomeAssistantError(
+            raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key=TRANSLATE_EXCEPTION_DISARM_CODE_NOT_ENTERED,
-                translation_placeholders={"entity": self.name},
+                translation_placeholders={"entity": self.entity_id},
             )
         cr = await self.coordinator.send_command(
             slugify(self._panel_ident), AlarmPanelCommand.DISARM, code, self._partition_set

@@ -1,6 +1,7 @@
 """Visonic Coordinator class."""
 
 import asyncio
+from dataclasses import replace
 from typing import Any
 
 from homeassistant.auth.permissions.const import POLICY_CONTROL
@@ -141,15 +142,24 @@ class VisonicDirectCoordinator(VisonicCoordinator):
 
     async def async_panel_connect(self) -> bool:
         """Make the client connection to the panel."""
+        if self._stopping:
+            return False
         # Refresh the data for the first pass
         await self.async_config_entry_first_refresh()
+        if self._stopping:
+            return False
         self.platform_manager.set_alarm_device_information()
         await asyncio.sleep(0.0)
         self.platform_manager.create_alarm_panel()
-        return self._client.connect()
+        async with self._command_lock:
+            if self._stopping:
+                return False
+            return self._client.connect()
 
     async def async_service_panel_reconnect(self, call: ServiceCall | None):
         """Service call to re-connect the comms connection."""
+        if self._stopping:
+            return
         # This is callable from frontend and checks user permission
         try:
             if call is not None and call.context.user_id:
@@ -162,7 +172,10 @@ class VisonicDirectCoordinator(VisonicCoordinator):
                     + "."
                     + slugify(getAlarmPanelUniqueIdent(self.panel_id)),
                 )
-            await self._client.async_restart(True)
+            async with self._command_lock:
+                if self._stopping:
+                    return
+                await self._client.async_restart(True)
         except (OSError, TimeoutError) as ex:
             # Do not cause a full Home Assistant Exception, keep it local here
             self._event_logger.logstate_warning(
@@ -172,8 +185,10 @@ class VisonicDirectCoordinator(VisonicCoordinator):
 
     async def async_panel_stop(self):
         """Redirector to stop and unload the hub."""
+        await self.async_prepare_shutdown()
         self.async_set_updated_data(None)  # clears update cycle
-        await self._client.async_panel_stop()
+        async with self._command_lock:
+            await self._client.async_panel_stop()
 
     # =======================================================================================================
     # ==== These 3 functions are commanded from alarm_control_panel and the 3 async service calls below =====
@@ -188,6 +203,14 @@ class VisonicDirectCoordinator(VisonicCoordinator):
         partition_set: set[int] | None,  # needs to already be 0 based
     ) -> CommandResult:
         """Common send command function."""
+        if self._stopping:
+            return CommandResult(
+                AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                AvailableNotifications.COMMAND,
+                message="Panel coordinator is stopping",
+                partitions=partition_set,
+                eid=entity_id,
+            )
         did_bypass = False
 
         is_valid, code = self.get_panel_pin_code(code=code)
@@ -202,7 +225,17 @@ class VisonicDirectCoordinator(VisonicCoordinator):
             )
 
         if self._client.is_power_master() and command in POWERMASTER_COMMANDS:
-            return await self._client.send_command(entity_id, command, code, None)
+            async with self._command_lock:
+                if self._stopping:
+                    return CommandResult(
+                        AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                        AvailableNotifications.COMMAND,
+                        message="Panel coordinator is stopping",
+                        eid=entity_id,
+                    )
+                return await self._client.send_command(
+                    entity_id, command, code, None
+                )
 
         if command in ARM_DISARM_COMMANDS:
             if not (
@@ -248,9 +281,18 @@ class VisonicDirectCoordinator(VisonicCoordinator):
                 )
                 did_bypass = True
 
-            result: CommandResult = await self._client.send_command(
-                entity_id, command, code, partition_set
-            )
+            async with self._command_lock:
+                if self._stopping:
+                    return CommandResult(
+                        AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                        AvailableNotifications.COMMAND,
+                        message="Panel coordinator is stopping",
+                        partitions=partition_set,
+                        eid=entity_id,
+                    )
+                result: CommandResult = await self._client.send_command(
+                    entity_id, command, code, partition_set
+                )
             result.message = (
                 f"Sent Command success {command}   entity_id {entity_id}"
                 if result.status == AlarmCommandStatus.SUCCESS
@@ -276,6 +318,13 @@ class VisonicDirectCoordinator(VisonicCoordinator):
         code: str | None,
     ) -> CommandResult:
         """Send bypass command."""
+        if self._stopping:
+            return CommandResult(
+                AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                AvailableNotifications.BYPASS,
+                message="Panel coordinator is stopping",
+                eid=entity_id,
+            )
         # Get pin code simple
         is_valid, code = self.get_panel_pin_code(code=code)
         if not is_valid:
@@ -288,16 +337,32 @@ class VisonicDirectCoordinator(VisonicCoordinator):
         partition_state: PanelStateData = self.get_panel_and_partition_state(
             PARTITION_ID_WHEN_BASE
         )
-        result: CommandResult = await self._client.send_bypass(
-            entity_id, devid, bypass, code, partition_state.panel_state
-        )
+        async with self._command_lock:
+            if self._stopping:
+                return CommandResult(
+                    AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                    AvailableNotifications.BYPASS,
+                    message="Panel coordinator is stopping",
+                    eid=entity_id,
+                )
+            result: CommandResult = await self._client.send_bypass(
+                entity_id, devid, bypass, code, partition_state.panel_state
+            )
         return result
 
     async def send_switch(
         self, entity_id: str, devid: int, command: AlarmSwitchCommand
     ) -> CommandResult:
         """Set the Switch/PGM switch."""
-        return await self._client.send_switch(entity_id, devid, command)
+        async with self._command_lock:
+            if self._stopping:
+                return CommandResult(
+                    AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                    AvailableNotifications.SWITCH,
+                    message="Panel coordinator is stopping",
+                    eid=entity_id,
+                )
+            return await self._client.send_switch(entity_id, devid, command)
 
     # =======================================================================================================
     # ======== Functions below this are the service calls and the Frontend controls from Home Assistant =====
@@ -321,13 +386,26 @@ class VisonicDirectCoordinator(VisonicCoordinator):
 
     async def send_get_event_log(self, code: str | None) -> CommandResult:
         """Send get event log."""
-        await self._client.send_get_event_log(code=code)
+        async with self._command_lock:
+            if self._stopping:
+                return CommandResult(
+                    AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                    AvailableNotifications.EVENTLOG,
+                    message="Panel coordinator is stopping",
+                )
+            await self._client.send_get_event_log(code=code)
+        return None
 
     async def send_command_sensor_image(
         self, devid: int | None, eid: str | None, duration: int
     ) -> AlarmCommandStatus:
         """Send the command to the panel to get a camera image."""
-        return await self._client.send_client_get_sensor_image(devid, eid, duration)
+        async with self._command_lock:
+            if self._stopping:
+                return AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION
+            return await self._client.send_client_get_sensor_image(
+                devid, eid, duration
+            )
 
     async def create_state_snapshot(self) -> VisonicCoordinatorData:
         """Return complete snapshot of current state."""
@@ -344,12 +422,19 @@ class VisonicDirectCoordinator(VisonicCoordinator):
             ),
         }
         if not self._client.is_panel_connected():
-            return VisonicCoordinatorData(
+            disconnected = VisonicCoordinatorData(
                 connected=False,
                 statusdict={
                     TEXT_DISCONNECTION_COUNT: self._client.panel_disconnection_counter,
                     **connection_attributes,
                 },
+            )
+            if self.data is None:
+                return disconnected
+            return replace(
+                self.data,
+                connected=False,
+                statusdict={**self.data.statusdict, **disconnected.statusdict},
             )
 
         partition_armcode = {

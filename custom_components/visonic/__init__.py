@@ -87,12 +87,11 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 async def terminate_coordinator(coordinator: VisonicCoordinator | None):
     """Terinate the coordinator."""
     if coordinator is not None:
+        await coordinator.async_prepare_shutdown()
         if coordinator.data is not None:
             coordinator.data = None  # stop all activity in the hub
         _LOGGER.debug("........... Terminating Panel Connection")
         await coordinator.async_panel_stop()
-        _LOGGER.debug("........... Terminating Home Assistant Coordinator")
-        await coordinator.async_shutdown()
 
 
 async def async_setup(hass: HomeAssistant, _base_config: dict[str, Any]) -> bool:
@@ -116,6 +115,8 @@ async def async_setup_client(
     """
 
     async def close_connection(data: VisonicDomainData, coordinator):
+        if coordinator is not None:
+            await coordinator.async_prepare_shutdown()
         await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
         await terminate_coordinator(coordinator)
         if data:
@@ -490,6 +491,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         vcd: VisonicPanelData | None = (
             data[PANELS].get(entry.entry_id) if data is not None else None
         )
+        if vcd is not None and vcd.coordinator is not None:
+            await vcd.coordinator.async_prepare_shutdown()
         _LOGGER.debug("........... Unloading Platforms")
         try:
             await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
