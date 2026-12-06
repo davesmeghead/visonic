@@ -110,15 +110,6 @@
           "retry_connection_delay": "Forsinkelse (sekunder) mellom omlastingsforsøk"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "Innstillinger for alarmsentralens soner og sensorer",
-        "data": {
-          "motion_off_delay": "Forsinkelse før bevægelse/kamera slukkes (sekunder)",
-          "magnet_closed_delay": "Forsinkelse ved lukking av magnetisk/fast tilkoblet bryter (sekunder)",
-          "emergency_off_delay": "Forsinkelse før røyk/brann slukkes (sekunder)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "Innstillinger for til- og frakobling av alarmsentralen",
@@ -189,15 +180,6 @@
           "siren_sounding": "Liste over utløsere for sirenen",
           "panel_state_notifications": "Liste over utløsere for Home Assistant-notifikationer",
           "retry_connection_delay": "Forsinkelse (sekunder) mellom omlastingsforsøk"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "Innstillinger for alarmsentralens soner og sensorer",
-        "data": {
-          "motion_off_delay": "Forsinkelse før bevægelse/kamera slukkes (sekunder)",
-          "magnet_closed_delay": "Forsinkelse ved lukking av magnetisk/fast tilkoblet bryter (sekunder)",
-          "emergency_off_delay": "Forsinkelse før røyk/brann slukkes (sekunder)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "Seneste hendelses tidspunkt"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "Utløser",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "Utløst"
+            }
           }
         }
       }

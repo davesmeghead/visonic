@@ -32,6 +32,7 @@ from pyvisonicalarm.devices import (
 )
 from pyvisonicalarm.exceptions import (
     Error,
+    PanelNotConnectedError,
     SessionTokenError,
     UnauthorizedError,
     UserAuthRequiredError,
@@ -85,7 +86,6 @@ from .visonic_entity_types import (
     AlarmSensorType,
     DeviceState,
     PanelState,
-    SensorOnTimeout,
     SensorState,
     SwitchState,
     VisonicBinarySensorKey,
@@ -137,60 +137,20 @@ MAP_ALARM_TYPE = {
     "ALARM_IN_MEMORY": TriggerAlarmType.INTRUDER,
 }
 
-# These are used to create the lists below
-TAMPER_NO_TIMEOUT = (VisonicBinarySensorKey.ZONE_TAMPER, SensorOnTimeout.NO_TIMEOUT)
-PROBLEM_NO_TIMEOUT = (VisonicBinarySensorKey.ZONE_PROBLEM, SensorOnTimeout.NO_TIMEOUT)
-BATTERY_NO_TIMEOUT = (VisonicBinarySensorKey.ZONE_BATTERY, SensorOnTimeout.NO_TIMEOUT)
-STATUS_TIMEOUT = (VisonicBinarySensorKey.ZONE_STATUS, SensorOnTimeout.STATE)
-CONTACT_TIMEOUT = (VisonicBinarySensorKey.ZONE_CONTACT, SensorOnTimeout.STATE)
-TRIGGER_MOTION = (VisonicBinarySensorKey.ZONE_TRIGGER, SensorOnTimeout.MOTION)
-TRIGGER_OTHER = (VisonicBinarySensorKey.ZONE_TRIGGER, SensorOnTimeout.OTHER)
-TEMP_NO_TIMEOUT = (VisonicFloatSensorKey.ZONE_TEMP, SensorOnTimeout.NO_TIMEOUT)
-LUX_NO_TIMEOUT = (VisonicFloatSensorKey.ZONE_LUX, SensorOnTimeout.NO_TIMEOUT)
+# These are used to create the cloud sensor lists below.
+TAMPER = VisonicBinarySensorKey.ZONE_TAMPER
 
-# Create the lists of entities used for each sensor type.  This gives flexibility as sensors are added to define the HA entities.
-#   All sensors have TAMPER and PROBLEM entities (so these are not in the variable names)
-#   Trigger and Status cannot appear in the same setting row (as they are both called "Zone")
-#   Trigger and Contact are in the same row for SHOCK sensors that have both trigger and state, CONTACT is used as a different name (i.e. not "Zone")
-BASIC_STATUS = [TAMPER_NO_TIMEOUT, PROBLEM_NO_TIMEOUT]
-BATTERY_NO_TRIGGER = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-]
-BATTERY_AND_STATUS_TIMEOUT = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-    STATUS_TIMEOUT,
-]
-BATTERY_AND_TRIGGER_MOTION = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-    TRIGGER_MOTION,
-]
-BATTERY_AND_TRIGGER_OTHER = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-    TRIGGER_OTHER,
-]
-# BATTERY_TEMP_LUX              = [TAMPER_NO_TIMEOUT, PROBLEM_NO_TIMEOUT, BATTERY_NO_TIMEOUT, TRIGGER_MOTION, TEMP_NO_TIMEOUT, LUX_NO_TIMEOUT]  # used for camera entries
-BATTERY_TRIGGER_STATUS = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-    TRIGGER_OTHER,
-    CONTACT_TIMEOUT,
-]  # Trigger and State for SHOCK sensors
-STATUS_ONLY_TIMEOUT = [TAMPER_NO_TIMEOUT, PROBLEM_NO_TIMEOUT, STATUS_TIMEOUT]
-BATTERY_AND_TEMP = [
-    TAMPER_NO_TIMEOUT,
-    PROBLEM_NO_TIMEOUT,
-    BATTERY_NO_TIMEOUT,
-    TEMP_NO_TIMEOUT,
-]
+PROBLEM = VisonicBinarySensorKey.ZONE_PROBLEM
+BATTERY = VisonicBinarySensorKey.ZONE_BATTERY
+STATUS = VisonicBinarySensorKey.ZONE_STATUS
+CONTACT = VisonicBinarySensorKey.ZONE_CONTACT
+TEMP = VisonicFloatSensorKey.ZONE_TEMP
+LUX = VisonicFloatSensorKey.ZONE_LUX
+BASIC_STATUS = [TAMPER, PROBLEM]
+BATTERY_NO_TRIGGER = [TAMPER, PROBLEM, BATTERY]
+BATTERY_AND_STATUS = [TAMPER, PROBLEM, BATTERY, STATUS]
+BATTERY_AND_TEMP = [TAMPER, PROBLEM, BATTERY, TEMP]
+BATTERY_CONTACT_STATUS = [TAMPER, PROBLEM, BATTERY, CONTACT]
 
 
 class VisonicCloudCoordinator(VisonicCoordinator):
@@ -372,12 +332,25 @@ class VisonicCloudCoordinator(VisonicCoordinator):
     async def get_diagnostic_data(self) -> dict[str, Any]:
         """Build and return the diagnostics data for this panel."""
         try:
-            data = await self.create_state_snapshot()
-            # Add sensors, switches, and logs
+            data: VisonicCoordinatorData | None = self.data
             return {
-                "integration connected": "yes",
-                "panel connected": ("yes" if data.connected else "no"),
-                "visonic": data.as_dict(convert_to_name=True),
+                "integration connected": (
+                    "yes"
+                    if self.cloud_api_connected is True
+                    else "no"
+                    if self.cloud_api_connected is False
+                    else "unknown"
+                ),
+                "panel connected": (
+                    "yes"
+                    if data is not None and data.connected
+                    else "no"
+                    if data is not None
+                    else "unknown"
+                ),
+                "visonic": data.as_dict(convert_to_name=True)
+                if data is not None
+                else None,
                 "cloud_device_types": [
                     {
                         "device_type": device_type,
@@ -390,7 +363,8 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                         self._cloud_device_type_inventory.items()
                     )
                 ],
-                "history": self._event_logger.get_str_log(),
+                "deep_history": self._event_logger.get_important_strlog(),
+                "recent_history": self._event_logger.get_str_log(),
             }
         except Exception as err:
             raise VisonicException(
@@ -408,7 +382,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 continue
             self._logged_cloud_device_type_pairs.add((device_type, subtype))
             mapped = get_device_definition(device_type, subtype) is not None
-            self._event_logger.logstate_debug(
+            self._event_logger.logstate_info(
                 "Observed cloud device pair: device_type=%s subtype=%s mapped=%s "
                 "device_count=%s",
                 device_type,
@@ -442,13 +416,18 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 attempts -= 1
                 await asyncio.sleep(1.0)
                 processes = await self.cloud_alarm.get_process_status(process_token)
-                self._event_logger.logstate_info(
-                    "        process_token %s  response count %s",
-                    process_token,
-                    len(processes),
-                )
+                if not processes:
+                    self._event_logger.logstate_debug(
+                        "Process status token=%s returned no processes", process_token
+                    )
                 for process in processes:
-                    self._event_logger.logstate_info(f"          process {process}")
+                    self._event_logger.logstate_debug(
+                        "Process status token=%s status=%s message=%s error=%s",
+                        process_token,
+                        process.status,
+                        process.message,
+                        process.error,
+                    )
                     if process.status == "succeeded":
                         return AlarmCommandStatus.SUCCESS
                     if process.status == "handled":
@@ -457,12 +436,6 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                         return AlarmCommandStatus.FAIL_INVALID_STATE
                     if process.status == "error":
                         return AlarmCommandStatus.FAIL_INVALID_STATE
-                    self._event_logger.logstate_info(
-                        "             process return status not failed or handled, it is %s   message %s   error %s",
-                        process.status,
-                        process.message,
-                        process.error,
-                    )
             return AlarmCommandStatus.FAIL_INVALID_RETURN
         return AlarmCommandStatus.FAIL_INVALID_PROCESS_TOKEN
 
@@ -472,10 +445,19 @@ class VisonicCloudCoordinator(VisonicCoordinator):
         """Renew an expired session once and check the same operation token."""
         try:
             return await self._wait_for_process_status_locked(process_token, attempts)
+        except PanelNotConnectedError:
+            self._mark_panel_not_connected()
+            return AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION
         except _SESSION_ERRORS:
             if not await self._async_panel_reconnect():
                 return AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION
-            return await self._wait_for_process_status_locked(process_token, attempts)
+            try:
+                return await self._wait_for_process_status_locked(
+                    process_token, attempts
+                )
+            except PanelNotConnectedError:
+                self._mark_panel_not_connected()
+                return AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION
 
     async def _async_call_with_session_recovery_locked(
         self, api_call: Callable[[], Awaitable[_T]]
@@ -483,10 +465,28 @@ class VisonicCloudCoordinator(VisonicCoordinator):
         """Retry one API request after replacing an expired session."""
         try:
             return await api_call()
+        except PanelNotConnectedError:
+            self._mark_panel_not_connected()
+            raise
         except _SESSION_ERRORS:
             if not await self._async_panel_reconnect():
                 raise VisonicException("Cloud session could not be restored") from None
-            return await api_call()
+            try:
+                return await api_call()
+            except PanelNotConnectedError:
+                self._mark_panel_not_connected()
+                raise
+
+    def _mark_panel_not_connected(self) -> None:
+        """Update panel reporting after PowerManage explicitly reports it offline."""
+        self.cloud_api_connected = True
+        self.panel_cloud_connected = False
+        if self.data is not None and self.data.connected:
+            self.data = replace(self.data, connected=False)
+        self._event_logger.logstate_warning(
+            "PowerManage reports that the alarm panel is not connected"
+        )
+        self.async_update_listeners()
 
     def get_panel_pin_code(self, code: str | None) -> tuple[bool, str | None]:
         """Get code code."""
@@ -544,6 +544,14 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     return await self._send_command_locked(
                         entity_id, command, code, partition_set
                     )
+        except PanelNotConnectedError:
+            return CommandResult(
+                AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                AvailableNotifications.COMMAND,
+                message="Alarm panel is not connected to PowerManage",
+                partitions=partition_set,
+                eid=entity_id,
+            )
         except TimeoutError:
             self._event_logger.logstate_warning(
                 "Cloud command timed out while waiting for panel confirmation"
@@ -616,7 +624,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             process_token = None
             user_settings_prevented = False
             panel_settings_prevented = False
-            self._event_logger.logstate_info(f"Sending panel command {command}")
+            self._event_logger.logstate_info(f"Sending panel command {command.name}")
             match command:
                 case AlarmPanelCommand.ARM_AWAY_BYPASS:
                     if conf_remote_arm:
@@ -624,8 +632,10 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                         if result.status != AlarmCommandStatus.SUCCESS:
                             return result
                         did_bypass = True
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_away(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_away(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
@@ -635,43 +645,55 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                         if result.status != AlarmCommandStatus.SUCCESS:
                             return result
                         did_bypass = True
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_home(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_home(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
                 case AlarmPanelCommand.DISARM:
                     if conf_disarm:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().disarm(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().disarm(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
                 case AlarmPanelCommand.ARM_AWAY:
                     if conf_remote_arm:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_away(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_away(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
                 case AlarmPanelCommand.ARM_HOME:
                     if conf_remote_arm and conf_arm_home:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_home(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_home(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
                 case AlarmPanelCommand.ARM_AWAY_INSTANT:
                     if conf_remote_arm:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_away_instant(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_away_instant(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
                 case AlarmPanelCommand.ARM_HOME_INSTANT:
                     if conf_remote_arm and conf_arm_home:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().arm_home_instant(part)
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().arm_home_instant(part)
+                            )
                         )
                     else:
                         user_settings_prevented = True
@@ -682,17 +704,21 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     | AlarmPanelCommand.PANIC
                 ):
                     if self.siren_arm:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().activate_siren(
-                                mode=command.name.lower()
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().activate_siren(
+                                    mode=command.name.lower()
+                                )
                             )
                         )
                     else:
                         panel_settings_prevented = True
                 case AlarmPanelCommand.MUTE:
                     if self.siren_disarm:
-                        process_token = await self._async_call_with_session_recovery_locked(
-                            lambda: self._get_cloud_alarm().disable_siren()
+                        process_token = (
+                            await self._async_call_with_session_recovery_locked(
+                                lambda: self._get_cloud_alarm().disable_siren()
+                            )
                         )
                     else:
                         panel_settings_prevented = True
@@ -794,6 +820,13 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     acs = await self._wait_for_process_status_with_reauth_locked(
                         process_token
                     )
+            except PanelNotConnectedError:
+                return CommandResult(
+                    AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                    AvailableNotifications.BYPASS,
+                    message="Alarm panel is not connected to PowerManage",
+                    eid=entity_id,
+                )
             except Error as err:
                 return CommandResult(
                     AlarmCommandStatus.FAIL_INVALID_RETURN,
@@ -903,9 +936,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             async with self._cloud_session_lock:
                 return await self._send_get_event_log_locked(code)
 
-    async def _send_get_event_log_locked(
-        self, code: str | None
-    ) -> CommandResult:
+    async def _send_get_event_log_locked(self, code: str | None) -> CommandResult:
         """Fetch and process events while holding the cloud session lock."""
         if self._stopping:
             return CommandResult(
@@ -931,9 +962,17 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             )
 
         self._event_logger.logstate_info("Sending panel get panel event log")
-        events: list[Event] = await self._async_call_with_session_recovery_locked(
-            lambda: self._get_cloud_alarm().get_events()
-        )
+        try:
+            events: list[Event] = await self._async_call_with_session_recovery_locked(
+                lambda: self._get_cloud_alarm().get_events()
+            )
+        except PanelNotConnectedError:
+            return CommandResult(
+                AlarmCommandStatus.FAIL_PANEL_NO_CONNECTION,
+                AvailableNotifications.EVENTLOG,
+                message="Alarm panel is not connected to PowerManage",
+                panel=PanelCondition.CHECK_EVENT_LOG_COMMAND,
+            )
         sensors = self.platform_manager.sensor_state()
         success = True
         for count, event in enumerate(events, start=1):
@@ -1128,7 +1167,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             # when the panel is offline or the response has no usable status.
             self.cloud_api_connected = True
             self.panel_cloud_connected = panel_connected
-            self._event_logger.logstate_info(
+            self._event_logger.logstate_debug(
                 "Updating data - cloud status: request_succeeded=%s status_received=%s panel_connected=%s",
                 True,
                 response_received,
@@ -1142,10 +1181,10 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     # not less than 60 seconds, but allow 2 tries at updating before it's considered a timeout
                     timeout = min(90, 4.5 * self.update_interval.total_seconds())
                     if delta_time > timedelta(seconds=timeout):
-                        self._event_logger.logstate_info(
+                        self._event_logger.logstate_debug(
                             "Updating data - panel has not reported to the cloud within the timeout"
                         )
-                    self._event_logger.logstate_info(
+                    self._event_logger.logstate_debug(
                         "Updating data - panel is not reporting to PowerManage"
                     )
                     return VisonicCoordinatorData(
@@ -1157,7 +1196,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     )
                 # Keep the last-known values but report that the panel is disconnected.
                 data: VisonicCoordinatorData = self.data
-                self._event_logger.logstate_info(
+                self._event_logger.logstate_debug(
                     "Updating data - returning cached data with connected=False"
                 )
                 return replace(data, connected=False)
@@ -1388,7 +1427,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             except _SESSION_ERRORS:
                 raise
             except Error as err:
-                self._event_logger.logstate_debug(
+                self._event_logger.logstate_info(
                     "Unable to fetch cloud %s: %s", name, err
                 )
             else:
@@ -1406,9 +1445,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
         except _SESSION_ERRORS:
             raise
         except Error as err:
-            self._event_logger.logstate_debug(
-                "Unable to fetch cloud events: %s", err
-            )
+            self._event_logger.logstate_info("Unable to fetch cloud events: %s", err)
         else:
             self._update_last_cloud_event(events)
             self._event_logger.logstate_debug("Cloud events: %s", events)
@@ -1499,7 +1536,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 if warnings == []
                 else type(warnings).__name__
             )
-            self._event_logger.logstate_debug(
+            self._event_logger.logstate_info(
                 "Initial cloud sensor data: device=%s subtype=%s warnings_state=%s "
                 "warnings=%s library_state=%s low_battery=%s tamper=%s trouble=%s",
                 device.device_number,
@@ -1512,7 +1549,6 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                 device.trouble,
             )
 
-        triggered = False
         temperature = None
         luminance = None
 
@@ -1521,24 +1557,23 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             if device.subtype == "HW_ZONE_CONNECTED_DIRECTLY_TO_THE_PANEL":
                 # Wired, so no battery
                 sensor_type = ZoneSensorDetails(
-                    "Wired", AlarmSensorType.MAGNET, STATUS_ONLY_TIMEOUT
+                    "Wired", AlarmSensorType.MAGNET, [TAMPER, PROBLEM, STATUS]
                 )
             else:
                 sensor_type = ZoneSensorDetails(
-                    "Contact", AlarmSensorType.MAGNET, BATTERY_AND_STATUS_TIMEOUT
+                    "Contact", AlarmSensorType.MAGNET, BATTERY_AND_STATUS
                 )
-            triggered = to_bool(device.state)
 
         elif isinstance(device, SmokeDevice):
             sensor_type_id = 10
             sensor_type = ZoneSensorDetails(
-                "Smoke", AlarmSensorType.SMOKE, BATTERY_AND_TRIGGER_OTHER
+                "Smoke", AlarmSensorType.SMOKE, BATTERY_NO_TRIGGER
             )
 
         elif isinstance(device, FloodDevice):
             sensor_type_id = 0x19
             sensor_type = ZoneSensorDetails(
-                "Flood", AlarmSensorType.FLOOD, BATTERY_AND_STATUS_TIMEOUT
+                "Flood", AlarmSensorType.FLOOD, BATTERY_AND_STATUS
             )
 
         elif isinstance(device, CameraDevice):
@@ -1550,7 +1585,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
         elif isinstance(device, ShockDevice):
             sensor_type_id = 0x35
             sensor_type = ZoneSensorDetails(
-                "Shock", AlarmSensorType.SHOCK, BATTERY_TRIGGER_STATUS
+                "Shock", AlarmSensorType.SHOCK, BATTERY_CONTACT_STATUS
             )
 
         elif isinstance(device, MotionDevice):
@@ -1572,9 +1607,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             sensor_type_id=sensor_type_id,
             # sensor=device.device_number,
             partition={
-                partition - 1
-                for partition in device.partitions
-                if partition > 0
+                partition - 1 for partition in device.partitions if partition > 0
             },
             location=(loc, loc),
             zonetype=zonetype,
@@ -1586,7 +1619,6 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             tamper=to_bool(device.tamper),
             enabled=not device.preenroll
             and bool(device.enrollment_id),  # fully enrolled and a valid id
-            triggered=triggered,
             zonetamper=to_bool(device.tamper),
             temperature=temperature,
             luminance=luminance,
@@ -1736,7 +1768,7 @@ class VisonicCloudCoordinator(VisonicCoordinator):
                     panelstate.partition = partition_list
 
             if not panel_found:
-                self._event_logger.logstate_debug(
+                self._event_logger.logstate_info(
                     "Cloud panel device missing from device snapshot; trouble defaults to none"
                 )
 

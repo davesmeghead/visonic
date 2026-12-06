@@ -59,7 +59,6 @@ from .const import (
     FORM_DEVICE_NO_PANEL,
     FORM_ETHERNET,
     FORM_PARAM10,
-    FORM_PARAM11,
     FORM_PARAM12,
     FORM_PARAM13,
     FORM_PARAM14,
@@ -90,7 +89,7 @@ from .visonic_types import DeviceType, EmulationMode
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_TITLE = "Visonic Security System"
-VISONIC_CONFIG_VERSION = 7
+VISONIC_CONFIG_VERSION = 8
 
 MAP_DEVICE_TO_CONFIG_STEP: dict[DeviceType, str] = {
     DeviceType.ETHERNET: FORM_ETHERNET,
@@ -291,15 +290,12 @@ class VisonicHandler:
         device_type = self.config_data.get(CONF_TYPE)
         if device_type is not None:
             match DeviceType(device_type):
-                case (
-                    DeviceType.ETHERNET | DeviceType.SERIAL
-                ):
+                case DeviceType.ETHERNET | DeviceType.SERIAL:
                     match s:
                         case EmulationMode.POWERLINK:
                             if exclude_powerlink:
                                 return [
                                     FORM_PARAM10,
-                                    FORM_PARAM11,
                                     FORM_PARAM12,
                                     FORM_PARAM13,
                                     FORM_PARAM15,
@@ -307,7 +303,6 @@ class VisonicHandler:
                             return [
                                 FORM_POWERLINK,
                                 FORM_PARAM10,
-                                FORM_PARAM11,
                                 FORM_PARAM12,
                                 FORM_PARAM13,
                                 FORM_PARAM15,
@@ -315,15 +310,14 @@ class VisonicHandler:
                         case EmulationMode.STANDARD:
                             return [
                                 FORM_PARAM10,
-                                FORM_PARAM11,
                                 FORM_PARAM12,
                                 FORM_PARAM13,
                                 FORM_PARAM15,
                             ]
                         case EmulationMode.MINIMAL:
-                            return [FORM_PARAM10, FORM_PARAM11]
+                            return [FORM_PARAM10]
                 case DeviceType.CLOUD:
-                    return [FORM_PARAM14, FORM_PARAM11, FORM_PARAM12, FORM_PARAM13]
+                    return [FORM_PARAM14, FORM_PARAM12, FORM_PARAM13]
         return []
 
     def _goto_next_step(
@@ -366,12 +360,6 @@ class VisonicHandler:
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Parameters step 10."""
-        return self._goto_next_step(user_input)
-
-    async def async_step_parameters11(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
-        """Parameters step 11."""
         return self._goto_next_step(user_input)
 
     async def async_step_parameters12(

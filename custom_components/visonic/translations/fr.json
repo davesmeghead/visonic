@@ -110,15 +110,6 @@
           "retry_connection_delay": "Délai (en secondes) entre les tentatives de reconnexion"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "Paramètres des zones et capteurs de la centrale d'alarme",
-        "data": {
-          "motion_off_delay": "Délai du mouvement/de la caméra (secondes)",
-          "magnet_closed_delay": "Délai de fermeture magnétique/filaire (secondes)",
-          "emergency_off_delay": "Délai de fumée/incendie (secondes)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "Paramètres d’armement/désarmement de la Centrale d’alarme",
@@ -189,15 +180,6 @@
           "siren_sounding": "Liste des déclencheurs de la Sirène",
           "panel_state_notifications": "Liste des déclencheurs pour les notifications de Home Assistant",
           "retry_connection_delay": "Délai (en secondes) entre les tentatives de reconnexion"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "Paramètres des zones et capteurs de la centrale d'alarme",
-        "data": {
-          "motion_off_delay": "Délai du mouvement/de la caméra (secondes)",
-          "magnet_closed_delay": "Délai de fermeture magnétique/filaire (secondes)",
-          "emergency_off_delay": "Délai de fumée/incendie (secondes)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "Heure du dernier événement"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "Déclencheur",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "Déclenché"
+            }
           }
         }
       }

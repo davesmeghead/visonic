@@ -78,40 +78,48 @@ class logEvents:
         self.hass = hass
         self.entry = entry
         self.strlog: list[str] = []
+        self.important_strlog: list[str] = []
         self.panel_entity_name: dict[int, str] = {}
 
+    def _append(self, log: list[str], msg: str) -> None:
+        """Append a log message."""
+        log.append(msg)
+        while len(log) > MAX_CLIENT_LOG_ENTRIES:
+            log.pop(0)
     def logstate_debug(self, msg: str, *args: object, **kwargs: object) -> None:
         """Log debug state."""
         s: str = "P" + str(self.panel_id) + "  " + ((msg % args % kwargs) if (args or kwargs) else msg)
         # s = self.logger.info("P%s  " + msg, self.panel_id, *args)
         self.logger.debug(s)
-        self.strlog.append(str(datetime.now(UTC).astimezone()) + "  D " + s)
-        while len(self.strlog) > MAX_CLIENT_LOG_ENTRIES:
-            self.strlog.pop(0)
+        self._append(self.strlog, str(datetime.now(UTC).astimezone()) + "  D " + s)
 
     def logstate_info(self, msg: str, *args: object, **kwargs: object) -> None:
         """Log info state."""
         s: str = "P" + str(self.panel_id) + "  " + ((msg % args % kwargs) if (args or kwargs) else msg)
         self.logger.info(" %s", s)
-        self.strlog.append(str(datetime.now(UTC).astimezone()) + "  I " + s)
-        while len(self.strlog) > MAX_CLIENT_LOG_ENTRIES:
-            self.strlog.pop(0)
+        s = str(datetime.now(UTC).astimezone()) + "  I " + s
+        self._append(self.strlog, s)
+        self._append(self.important_strlog, s)
 
     def logstate_warning(self, msg: str, *args: object, **kwargs: object) -> None:
         """Log warning state."""
         s: str = "P" + str(self.panel_id) + "  " + ((msg % args % kwargs) if (args or kwargs) else msg)
         self.logger.warning(s)
-        self.strlog.append(str(datetime.now(UTC).astimezone()) + "  W " + s)
-        while len(self.strlog) > MAX_CLIENT_LOG_ENTRIES:
-            self.strlog.pop(0)
+        s = str(datetime.now(UTC).astimezone()) + "  W " + s
+        self._append(self.strlog, s)
+        self._append(self.important_strlog, s)
 
     def logstate_error(self, msg: str, *args: object, **kwargs: object) -> None:
         """Log error state."""
         s: str = "P" + str(self.panel_id) + "  " + ((msg % args % kwargs) if (args or kwargs) else msg)
         self.logger.error(s)
-        self.strlog.append(str(datetime.now(UTC).astimezone()) + "  E " + s)
-        while len(self.strlog) > MAX_CLIENT_LOG_ENTRIES:
-            self.strlog.pop(0)
+        s = str(datetime.now(UTC).astimezone()) + "  E " + s
+        self._append(self.strlog, s)
+        self._append(self.important_strlog, s)
+
+    def get_important_strlog(self):
+        """Get important string log."""
+        return self.important_strlog
 
     def get_str_log(self):
         """Get string log."""

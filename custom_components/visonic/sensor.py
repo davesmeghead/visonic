@@ -6,13 +6,19 @@ VisonicAlarmSensor: a read-only sensor entity that reports alarm status only.
 VisonicFloatEntity: A generic floating point entity.
 """
 
-#import logging
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import partial
+from types import MappingProxyType
 
-import logging
-
-from homeassistant.components.sensor import SensorEntity
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+)
+from homeassistant.components.sensor.const import SensorStateClass
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import Platform
+from homeassistant.const import LIGHT_LUX, Platform, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -22,14 +28,54 @@ from .const import DOMAIN, VISONIC_TRANSLATION_KEY
 from .sensor_base_logic import VisonicBaseEntity
 from .visonic_data_types import VisonicPanelData
 from .visonic_entity_types import (
-    FLOAT_SENSOR_DEFINITIONS,
     AlarmPanelData,
+    EntityDataType,
     FloatSensorData,
-    FloatSensorDefinition,
+    StateField,
     VisonicFloatSensorKey,
+    VisonicSensorDefinition,
+    evaluate_float_normal,
+    sensor_subset_attributes,
 )
 
-_LOGGER = logging.getLogger(__name__)
+
+@dataclass(frozen=True, kw_only=True)
+class FloatSensorDefinition(VisonicSensorDefinition, SensorEntityDescription):
+    """Describe a Visonic numeric sensor entity."""
+FLOAT_SENSOR_DEFINITIONS: Mapping[VisonicFloatSensorKey, FloatSensorDefinition] = (
+    MappingProxyType(
+        {
+            VisonicFloatSensorKey.ZONE_TEMP: FloatSensorDefinition(
+                key="zone_temp",
+                device_class=SensorDeviceClass.TEMPERATURE,
+                state_class=SensorStateClass.MEASUREMENT,
+                native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+                suggested_display_precision=1,
+                source=EntityDataType.ZONE,
+                data_key=StateField.TEMPERATURE,
+                unique_extension="_temp",
+                translation_key=VISONIC_TRANSLATION_KEY,
+                value_fn=evaluate_float_normal,
+                attributes_fn=partial(sensor_subset_attributes, lst=[]),
+                friendly_name="Temperature",
+            ),
+            VisonicFloatSensorKey.ZONE_LUX: FloatSensorDefinition(
+                key="zone_luminance",
+                device_class=SensorDeviceClass.ILLUMINANCE,
+                state_class=SensorStateClass.MEASUREMENT,
+                native_unit_of_measurement=LIGHT_LUX,
+                suggested_display_precision=1,
+                source=EntityDataType.ZONE,
+                data_key=StateField.LUMINANCE,
+                unique_extension="_luminance",
+                translation_key=VISONIC_TRANSLATION_KEY,
+                value_fn=evaluate_float_normal,
+                attributes_fn=partial(sensor_subset_attributes, lst=[]),
+                friendly_name="Luminance",
+            ),
+        }
+    )
+)
 
 SensorData = AlarmPanelData | FloatSensorData
 
@@ -91,9 +137,9 @@ class VisonicAlarmSensor(AlarmBaseLogic, SensorEntity):
         )
 
     # Implement the abstract class
-    def update_local(self, entry: ConfigEntry):
+    def update_local(self, entry: ConfigEntry) -> None:
         """Update the sensor's state from coordinator data."""
-        self._attr_available = self.panel_state_data.connected #  and self.panel_state_data.panel_state not in [AlarmPanelStatus.UNKNOWN, AlarmPanelStatus.USER_TEST, AlarmPanelStatus.DOWNLOADING]
+        self._attr_available = self.panel_state_data.connected
         self._attr_native_value = self.panel_state_data.alarm_state
         if self.panel_state_data.connected:
             self._attr_extra_state_attributes = self.panel_state_data.attributes
@@ -105,14 +151,23 @@ class VisonicFloatEntity(VisonicBaseEntity, SensorEntity):
 
     entity_description: FloatSensorDefinition
 
-    def __init__(self, entry: ConfigEntry, sensor_id: int, identifier:str, initial_state: bool, definition: VisonicFloatSensorKey) -> None:
+    def __init__(
+        self,
+        entry: ConfigEntry,
+        sensor_id: int,
+        identifier: str,
+        initial_state: float | None,
+        definition: VisonicFloatSensorKey,
+    ) -> None:
         """Initialize the sensor."""
         self.entity_description = FLOAT_SENSOR_DEFINITIONS[definition]
         if self.entity_description.translation_key is None:
             self._attr_translation_key = VISONIC_TRANSLATION_KEY
-        super().__init__(entry, sensor_id, identifier, initial_state, self.entity_description)
+        super().__init__(
+            entry, sensor_id, identifier, initial_state, self.entity_description
+        )
 
     @property
-    def native_value(self) -> float:
+    def native_value(self) -> float | None:
         """Return the state of the sensor."""
         return self.current_value

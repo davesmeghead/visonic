@@ -7,7 +7,7 @@ from homeassistant.const import Platform
 
 # The client version and domain information for the integration
 DOMAIN = "visonic"
-CLIENT_VERSION: Final = "0.13.1.5"
+CLIENT_VERSION: Final = "0.13.1.7"
 MANUFACTURER: Final = "Visonic"
 VISONIC_UNIQUE_NAME: Final = "Visonic Alarm"
 VISONIC_PANEL: Final = "Visonic Panel"
@@ -170,6 +170,7 @@ PLATFORMS: Final = [
     Platform.ALARM_CONTROL_PANEL,
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
+    Platform.EVENT,
     Platform.IMAGE,
     Platform.SELECT,
     Platform.SENSOR,
@@ -202,7 +203,6 @@ FORM_SERIAL: Final = "form_serial"
 FORM_CLOUD: Final = "form_cloud"
 FORM_POWERLINK: Final = "form_powerlink"
 FORM_PARAM10: Final = "parameters10"
-FORM_PARAM11: Final = "parameters11"
 FORM_PARAM12: Final = "parameters12"
 FORM_PARAM13: Final = "parameters13"
 FORM_PARAM14: Final = "parameters14"

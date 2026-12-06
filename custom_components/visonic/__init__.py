@@ -47,7 +47,6 @@ from .const import (
     FORM_DEVICE_NO_PANEL,
     FORM_ETHERNET,
     FORM_PARAM10,
-    FORM_PARAM11,
     FORM_PARAM12,
     FORM_PARAM13,
     FORM_PARAM14,
@@ -277,12 +276,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
             del options[CONF_AUTO_SYNC_TIME]
         _LOGGER.debug(" Updated config settings to remove unused data")
 
-        if CONF_MOTION_OFF_DELAY in options:
-            # Add the 2 new timeouts with the same values as the old setting
-            options[CONF_MAGNET_CLOSED_DELAY] = options[CONF_MOTION_OFF_DELAY]
-            options[CONF_EMER_OFF_DELAY] = options[CONF_MOTION_OFF_DELAY]
-            _LOGGER.info("   Added additional trigger delay settings")
-
         options[CONF_ALARM_NOTIFICATIONS] = [
             AvailableNotifications.CONNECTION,
             AvailableNotifications.SIREN,
@@ -326,7 +319,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
         ]
         option_items = [
             FORM_PARAM10,
-            FORM_PARAM11,
             FORM_PARAM12,
             FORM_PARAM13,
             FORM_PARAM14,
@@ -447,6 +439,15 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
         version = 7
         changed = True
 
+    if version == 7:
+        for option in (
+            CONF_MOTION_OFF_DELAY,
+            CONF_MAGNET_CLOSED_DELAY,
+            CONF_EMER_OFF_DELAY,
+        ):
+            options.pop(option, None)
+        version = 8
+        changed = True
     if changed:
         hass.config_entries.async_update_entry(
             entry, data=data, options=options, version=version

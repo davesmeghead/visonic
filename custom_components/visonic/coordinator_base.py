@@ -624,7 +624,7 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
                     panel=PanelCondition.CHECK_BYPASS_COMMAND,
                 )
             for s in sl:
-                self._event_logger.logstate_debug(f"Attempting to bypass sensor: {s}")
+                self._event_logger.logstate_info(f"Attempting to bypass sensor: {s}")
                 status = await self.send_bypass(None, s, True, None)
                 if status.status != AlarmCommandStatus.SUCCESS:
                     return CommandResult(

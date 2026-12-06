@@ -110,15 +110,6 @@
           "retry_connection_delay": "Time delay (seconds) between reload attempts"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "Alarm Panel Zone/Sensor Settings",
-        "data": {
-          "motion_off_delay": "Motion/Camera off delay time (seconds)",
-          "magnet_closed_delay": "Magnet/Wired closed delay time (seconds)",
-          "emergency_off_delay": "Smoke/Fire off delay time (seconds)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "Alarm Panel Arm/Disarm Settings",
@@ -189,15 +180,6 @@
           "siren_sounding": "List of triggers for the siren",
           "panel_state_notifications": "List of triggers for Home Assistant Notifications",
           "retry_connection_delay": "Time delay (seconds) between reload attempts"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "Alarm Panel Zone/Sensor Settings",
-        "data": {
-          "motion_off_delay": "Motion/Camera off delay time (seconds)",
-          "magnet_closed_delay": "Magnet/Wired closed delay time (seconds)",
-          "emergency_off_delay": "Smoke/Fire off delay time (seconds)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "Last event time"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "Trigger",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "Triggered"
+            }
           }
         }
       }

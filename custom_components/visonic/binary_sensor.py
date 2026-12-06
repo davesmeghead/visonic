@@ -2,13 +2,17 @@
 
 A Data Driven Binary Sensor Class for Visonic Sensors
 """
-import asyncio
+from collections.abc import Mapping
+from dataclasses import dataclass
+from functools import partial
 import logging
+from types import MappingProxyType
 from typing import Any
 
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
+    BinarySensorEntityDescription,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import EntityCategory, Platform
@@ -27,23 +31,202 @@ from .const import (
 )
 from .coordinator_base import VisonicCoordinator
 from .sensor_base_logic import VisonicBaseEntity
-from .utils import kill_asyncio_task
 from .visonic_data_types import VisonicPanelData
 from .visonic_entity_types import (
-    BINARY_SENSOR_DEFINITIONS,
     STYPE_TO_HA_SENSOR_MAP,
     BinaryImageDownloadData,
     BinarySensorData,
-    BinarySensorDefinition,
     DeviceState,
+    EntityDataType,
     PanelState,
-    SensorOnTimeout,
     SensorState,
+    StateField,
     VisonicBinarySensorKey,
+    VisonicSensorDefinition,
+    device_basic_attributes,
+    empty_attributes,
+    evaluate_binary_state_normal,
+    evaluate_trouble,
+    panel_trouble_attributes,
+    sensor_full_attributes,
+    sensor_subset_attributes,
 )
 
 _LOGGER = logging.getLogger(__name__)
 
+@dataclass(frozen=True, kw_only=True)
+class BinarySensorDefinition(VisonicSensorDefinition, BinarySensorEntityDescription):
+    """Describe a Visonic binary sensor entity."""
+BINARY_SENSOR_DEFINITIONS: Mapping[
+    VisonicBinarySensorKey,
+    BinarySensorDefinition,
+] = MappingProxyType(
+    {
+        VisonicBinarySensorKey.ZONE_STATUS: BinarySensorDefinition(
+            key="zone_status",
+            device_class=None,  # When set to None then the class uses STYPE_TO_HA_SENSOR_MAP and the sensor type from ZoneSensorDetails
+            source=EntityDataType.ZONE,  # use the "zones"
+            data_key=StateField.STATUS,
+            unique_extension="_status",
+            translation_key=VISONIC_TRANSLATION_KEY,
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=sensor_full_attributes,
+            friendly_name="Zone",
+        ),
+        VisonicBinarySensorKey.ZONE_CONTACT: BinarySensorDefinition(  # Much the same as previous but names have changed to live at the same time as Trigger
+            key="zone_contact",
+            device_class=BinarySensorDeviceClass.WINDOW,  # Default contact sensors to Window, user must change to door, garage door etc if needed
+            source=EntityDataType.ZONE,  # use the "zones"
+            data_key=StateField.STATUS,
+            unique_extension="_contact",
+            translation_key=VISONIC_TRANSLATION_KEY,
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=sensor_full_attributes,
+            friendly_name="Contact",
+        ),
+        VisonicBinarySensorKey.ZONE_BATTERY: BinarySensorDefinition(
+            key="zone_battery",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.BATTERY,
+            source=EntityDataType.ZONE,  # use the "zones"
+            data_key=StateField.LOW_BATTERY,
+            unique_extension="_battery",
+            translation_key=VISONIC_TRANSLATION_KEY,
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=partial(sensor_subset_attributes, lst=[]),
+            friendly_name="Battery",
+        ),
+        VisonicBinarySensorKey.DEVICE_BATTERY: BinarySensorDefinition(
+            key="device_battery",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.BATTERY,
+            source=EntityDataType.DEVICE,  # use the "device"
+            data_key=StateField.LOW_BATTERY,
+            unique_extension="_battery",
+            translation_key=VISONIC_TRANSLATION_KEY,
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=device_basic_attributes,
+            friendly_name="Battery",
+        ),
+        VisonicBinarySensorKey.DEVICE_TAMPER: BinarySensorDefinition(
+            key="device_tamper",
+            device_class=BinarySensorDeviceClass.TAMPER,
+            source=EntityDataType.DEVICE,
+            data_key=StateField.TAMPER,
+            unique_extension="_tamper",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_tamper",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=device_basic_attributes,
+            friendly_name="Tamper",
+        ),
+        VisonicBinarySensorKey.DEVICE_PROBLEM: BinarySensorDefinition(
+            key="device_problem",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.DEVICE,
+            data_key=StateField.TROUBLE,
+            unique_extension="_problem",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_trouble",
+            value_fn=evaluate_trouble,
+            attributes_fn=device_basic_attributes,
+            friendly_name="Trouble",
+        ),
+        VisonicBinarySensorKey.PANEL_BATTERY: BinarySensorDefinition(
+            key="panel_battery",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.BATTERY,
+            source=EntityDataType.PANEL,  # use the panelstate
+            data_key=StateField.BATTERY_LEVEL,  # use this key to get the value from the panelstate
+            unique_extension="_battery",
+            translation_key=VISONIC_TRANSLATION_KEY,
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=empty_attributes,
+            friendly_name="Battery",
+        ),
+        VisonicBinarySensorKey.ZONE_TAMPER: BinarySensorDefinition(
+            key="zone_tamper",
+            device_class=BinarySensorDeviceClass.TAMPER,
+            source=EntityDataType.ZONE,
+            data_key=StateField.ZONETAMPER,
+            unique_extension="_tamper",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_tamper",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=partial(sensor_subset_attributes, lst=[]),
+            friendly_name="Tamper",
+        ),
+        VisonicBinarySensorKey.PANEL_TAMPER: BinarySensorDefinition(
+            key="panel_tamper",
+            device_class=BinarySensorDeviceClass.TAMPER,
+            source=EntityDataType.PANEL,
+            data_key=StateField.TAMPER,
+            unique_extension="_tamper",
+            translation_key=VISONIC_TRANSLATION_KEY + "_panel_tamper",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=empty_attributes,
+            friendly_name="Tamper",
+        ),
+        VisonicBinarySensorKey.ZONE_PROBLEM: BinarySensorDefinition(
+            key="zone_problem",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.ZONE,
+            data_key=StateField.PROBLEM,
+            unique_extension="_problem",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_trouble",
+            value_fn=lambda value: evaluate_trouble(value),
+            attributes_fn=partial(sensor_subset_attributes, lst=["zone_trouble"]),
+            friendly_name="Trouble",
+        ),
+        VisonicBinarySensorKey.ZONE_MISSING: BinarySensorDefinition(
+            key="zone_missing",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.ZONE,
+            data_key=StateField.ISMISSING,
+            unique_extension="_missing",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_missing",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_missing"
+            friendly_name="Missing",
+        ),
+        VisonicBinarySensorKey.ZONE_ONEWAY: BinarySensorDefinition(
+            key="zone_oneway",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.ZONE,
+            data_key=StateField.ISONEWAY,
+            unique_extension="_oneway",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_oneway",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_oneway"
+            friendly_name="One-Way",
+        ),
+        VisonicBinarySensorKey.ZONE_INACTIVE: BinarySensorDefinition(
+            key="zone_inactive",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.ZONE,
+            data_key=StateField.ISINACTIVE,
+            unique_extension="_inactive",
+            translation_key=VISONIC_TRANSLATION_KEY + "_zone_inactive",
+            value_fn=evaluate_binary_state_normal,
+            attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_inactive"
+            friendly_name="Inactive",
+        ),
+        VisonicBinarySensorKey.PANEL_PROBLEM: BinarySensorDefinition(
+            key="panel_problem",
+            entity_category=EntityCategory.DIAGNOSTIC,
+            device_class=BinarySensorDeviceClass.PROBLEM,
+            source=EntityDataType.PANEL,
+            data_key=StateField.TROUBLE,
+            unique_extension="_problem",
+            translation_key=VISONIC_TRANSLATION_KEY + "_panel_trouble",
+            value_fn=lambda value: evaluate_trouble(value),
+            attributes_fn=panel_trouble_attributes,
+            friendly_name="Trouble",
+        ),
+    }
+)
 SensorData = BinaryImageDownloadData | BinarySensorData
 
 async def async_setup_entry(
@@ -65,7 +248,13 @@ async def async_setup_entry(
 
         for sensor in sensor_data:
             if isinstance(sensor, BinarySensorData):
-                vbs = VisonicBinaryEntity(entry, sensor.device_id, sensor.identifier, sensor.initial_state, sensor.sensor_definition, sensor.timeout_type)
+                vbs = VisonicBinaryEntity(
+                    entry,
+                    sensor.device_id,
+                    sensor.identifier,
+                    sensor.initial_state,
+                    sensor.sensor_definition,
+                )
                 entities.append(vbs)
             elif isinstance(sensor, BinaryImageDownloadData):
                 vbs = VisonicImageDownloadBinarySensor(entry, sensor.identifier)
@@ -76,7 +265,9 @@ async def async_setup_entry(
 
     entry.async_on_unload(
         async_dispatcher_connect(
-            hass, f"{DOMAIN}_{entry.entry_id}_add_{Platform.BINARY_SENSOR}", async_add_binary_sensor
+            hass,
+            f"{DOMAIN}_{entry.entry_id}_add_{Platform.BINARY_SENSOR}",
+            async_add_binary_sensor,
         )
     )
 
@@ -85,9 +276,7 @@ async def async_setup_entry(
         """Add the cloud API and panel reporting diagnostics."""
         async_add_entities(
             [
-                VisonicCloudConnectionBinarySensor(
-                    entry, identifier, "power_manage"
-                ),
+                VisonicCloudConnectionBinarySensor(entry, identifier, "power_manage"),
                 VisonicCloudConnectionBinarySensor(entry, identifier, "panel"),
             ]
         )
@@ -231,133 +420,47 @@ class VisonicConnectionBinarySensor(
 
 
 class VisonicBinaryEntity(VisonicBaseEntity, BinarySensorEntity):
-    """Binary sensor entity."""
-
-    # Explain the algorithm, there are 3 ways to use this class:
-    #  State based sensors - Simple sensors such as Battery, Tamper, Trouble:
-    #      Input: The returned self.definition.value_fn is a boolean
-    #             Uses various paramaters from the SensorState, SwitchState, PanelState classes
-    #      There is no timer, the output directly reflects the input.
-    #  State based sensors - Magnet/Wired:
-    #      Input: The returned self.definition.value_fn is a boolean
-    #             Uses "status" from the SensorState class
-    #      This uses the STATE timeout configuration setting
-    #      The timer is only initiated on False to True transitions, to hold the value True for the timeout period
-    #          ignoring any transitions to False in that timeout period (including toggling changes between True/False)
-    #      At the end of the timeout period, the output is set to the "live" latest value (True or False), so it could remain True
-    #          The timer is then initiated on the next False to True transition
-    #  Trigger based sensors - Motion/Camera/Gas/Shock etc:
-    #      There are 2 timeout values that can be used: MOTION and OTHER
-    #      Input: The returned self.definition.value_fn is not a boolean, currently it is an integer that changes on "trigger"
-    #             Uses "trigger" from the SensorState class
-    #                 (the current trigger implementation is a counter 0 to 99 that rolls over, but we cannot rely on this in this class)
-    #      A change in value indicates a trigger i.e. to change the output from False to True
-    #      The timer is only initiated on False to True transitions, to hold the output True for the timeout period
-    #          ignoring any input value changes i.e. triggers, in that timeout period
-    #      At the end of the timeout period, the output state is set to False, waiting for the next input change in value
-    #          At the end of the timeout period the current input value is saved, waiting again for a change in value.
+    """Binary sensor that reports the latest value received from the panel."""
 
     entity_description: BinarySensorDefinition
 
-    def __init__(self, entry: ConfigEntry, sensor_id: int | str, identifier:str, initial_state: bool, definition: VisonicBinarySensorKey, timeout_type: SensorOnTimeout) -> None:
-        """Initialize the sensor."""
+    def __init__(
+        self,
+        entry: ConfigEntry,
+        sensor_id: int | str,
+        identifier: str,
+        initial_state: bool | None,
+        definition: VisonicBinarySensorKey,
+    ) -> None:
+        """Initialize the binary sensor."""
         self.entity_description = BINARY_SENSOR_DEFINITIONS[definition]
         if self.entity_description.translation_key is None:
             self._attr_translation_key = VISONIC_TRANSLATION_KEY
-        super().__init__(entry, sensor_id, identifier, initial_state, self.entity_description)
+        super().__init__(
+            entry, sensor_id, identifier, initial_state, self.entity_description
+        )
         self._attr_available = False
-        self.initial_state = initial_state
-        self.timeout_type = timeout_type
-        self.timerTask = None
-        self._reset_state()
+    def update_local(
+        self, state: SensorState | DeviceState | PanelState | None
 
-    # Called when an entity is about to be removed from Home Assistant. Example use: disconnect from the server or unsubscribe from updates.
-    async def async_will_remove_from_hass(self):
-        """Remove from hass."""
-        if self.timerTask is not None:
-            await kill_asyncio_task(self.timerTask)
-        await super().async_will_remove_from_hass()
-
-    def _reset_state(self):
-        # reset
-        if self.timerTask is not None:
-            # Just cancel it, no need to wait
-            self.timerTask.cancel()
-        self.timerTask = None
-        if self.current_value != self.initial_state:
-            _LOGGER.debug("[binary sensor] reset data to %s", self.initial_state)
-        self.current_value = self.initial_state
-        self.save_state = self.initial_state
-
-    def _set_current_data(self, state: SensorState | DeviceState | PanelState | None, force_non_bool_to_false: bool = False):
-        # Create the current_value, with optional timer
-        #   Get the data value and process it through the value function
-        data_raw = getattr(state, self.definition.data_key.value, None)
-        data = self.definition.value_fn(data_raw)
-        # data may be a bool, int or float
-        # If bool then use directly
-        # If not bool then use a change of value
-        from_value = self.current_value
-        if data is None:
-            self._reset_state()
-#            self.current_value = None
-        elif isinstance(data, bool):
-            # Used for "state" to set the current_value from a bool
-            self.current_value = data
-        elif force_non_bool_to_false:
-            # Used for post "trigger" to set values ready for next time
-            self.current_value = False  # set the output to False
-            self.save_state = data      # save the current input value
-        else:
-            # Used for "trigger"
-            # Set the current_value from a float/int, has the data changed
-            changed : bool = False if self.save_state is None else self.save_state != data
-            self.current_value = changed
-            self.save_state = data
-        if from_value != self.current_value:
-            _LOGGER.debug("[binary sensor] %s set data from %s to %s", self.unique_id, from_value, self.current_value)
-
-    def update_local(self, state: SensorState | DeviceState | PanelState | None):
-        """Set settings for this class i.e. binary entity."""
-        if self.entity_description.device_class is None:
-            self._attr_device_class = STYPE_TO_HA_SENSOR_MAP[state.sensor_type.type]
-
-        if self.timerTask is None:
-            # The timer is not currently running, if the timer is already running then ignore any updates
-            old_value = self.current_value
-            # Update data
-            self._set_current_data(state=state)
-            if old_value is not True and self.current_value and self.timeout_type != SensorOnTimeout.NO_TIMEOUT:
-                # Transition from False/None to True, determine if a timeout is required
-                timeout = -1.0 # No timeout
-                match self.timeout_type:
-                    case SensorOnTimeout.MOTION:
-                        timeout = max(float(self.motion_timeout), 1.0) # at least 1 second for trigger based timeouts
-                    case SensorOnTimeout.STATE:
-                        timeout = max(float(self.magnet_timeout), 0.0) # For state based the timeout can be zero i.e. no timeout set
-                    case SensorOnTimeout.OTHER:
-                        timeout = max(float(self.other_timeout), 1.0) # at least 1 second for trigger based timeouts
-                if timeout >= 0.01:
-                    # kick off timer
-                    self.timerTask = self._entry.async_create_task(self.hass, self._retain_state_task(timeout), name=f"sensor_{self.sensor_id}_timeout_task")
-
-    async def _retain_state_task(self, timeout: float):
-        _LOGGER.debug(f"[binary sensor] in   id = {self.unique_id}   timeout = {timeout}    dc={self.device_class}")  # noqa: G004
-        await asyncio.sleep(timeout)
-        state: SensorState | None = self._get_data()
+    ) -> None:
+        """Update the entity from the latest panel state."""
         if state is None:
-            self._reset_state()
-        else:
-            # Set the very latest data value (after the timeout)
-            # State based then get latest value
-            # Trigger based, then force to False, waiting for next trigger
-            self._set_current_data(state=state, force_non_bool_to_false=True)
-            _LOGGER.debug(f"[binary sensor] out  id = {self.unique_id}   timeout = {timeout}    current = {self.current_value}")  # noqa: G004
-        self._attr_available = self.coordinator.is_connected()
-        self.timerTask = None
-        self.async_schedule_update_ha_state(True)
+
+            self.current_value = None
+            return
+        if self.entity_description.device_class is None and isinstance(
+            state, SensorState
+        ):
+
+            self._attr_device_class = STYPE_TO_HA_SENSOR_MAP[state.sensor_type.type]
+        data_raw = getattr(state, self.definition.data_key.value, None)
+
+
+        self.current_value = self.definition.value_fn(data_raw)
+
 
     @property
     def is_on(self) -> bool | None:
-        """Return true if the binary sensor is on."""
+        """Return the latest reported binary state."""
         return self.current_value

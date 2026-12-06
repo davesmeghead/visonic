@@ -110,15 +110,6 @@
           "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "Impostazioni Pannello di Allarme",
-        "data": {
-          "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
-          "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
-          "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "Impostazioni Inserimento/Disinserimento del Pannello di Allarme",
@@ -189,15 +180,6 @@
           "siren_sounding": "Elenco dei trigger per la sirena",
           "panel_state_notifications": "Elenco dei trigger per le notifiche di Home Assistant",
           "retry_connection_delay": "Tempo di ritardo (secondi) tra i tentativi di riconnessione"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "Impostazioni Pannello di Allarme",
-        "data": {
-          "motion_off_delay": "Tempo di ritardo spegnimento Movimento/Telecamera (secondi)",
-          "magnet_closed_delay": "Tempo di ritardo chiusura Magnetico/Cablato (secondi)",
-          "emergency_off_delay": "Tempo di ritardo spegnimento Emergenza Incendio/Fumo (secondi)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "Ora ultimo evento"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "Attivazione",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "Attivato"
+            }
           }
         }
       }

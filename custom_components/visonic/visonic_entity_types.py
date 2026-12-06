@@ -3,27 +3,15 @@
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field, fields
 from datetime import datetime
-from enum import Enum, IntFlag, auto
+from enum import IntFlag
 from functools import partial
 import logging
-from types import MappingProxyType
 from typing import Any, Protocol, Self
 
-from homeassistant.components.binary_sensor import (
-    BinarySensorDeviceClass,
-    BinarySensorEntityDescription,
-)
-from homeassistant.components.sensor import SensorDeviceClass, SensorEntityDescription
-from homeassistant.components.sensor.const import SensorStateClass
-from homeassistant.const import (
-    ATTR_ARMED,
-    ATTR_BATTERY_LEVEL,
-    LIGHT_LUX,
-    EntityCategory,
-    UnitOfTemperature,
-)
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass
+from homeassistant.const import ATTR_ARMED, ATTR_BATTERY_LEVEL
 
-from .const import DEVICE_ATTRIBUTE_NAME, VISONIC_TRANSLATION_KEY
+from .const import DEVICE_ATTRIBUTE_NAME
 from .utils import create_sensor_label, print_partition
 from .visonic_types import AlarmSensorType, VisonicStrEnum
 
@@ -60,8 +48,6 @@ STYPE_TO_HA_SENSOR_MAP: dict[AlarmSensorType, BinarySensorDeviceClass | None] = 
 
 class VisonicBinarySensorKey(VisonicStrEnum):
     """Keys for the BINARY_SENSOR_DEFINITIONS."""
-    # I could have separated them for float and binary but ... I didn't
-    ZONE_TRIGGER = "zone_trigger"
     ZONE_STATUS = "zone_status"
     ZONE_CONTACT = "zone_contact"
     ZONE_BATTERY = "zone_battery"
@@ -77,17 +63,14 @@ class VisonicBinarySensorKey(VisonicStrEnum):
     ZONE_ONEWAY = "zone_oneway"
     ZONE_INACTIVE = "zone_inactive"
 
+class VisonicEventKey(VisonicStrEnum):
+    """Keys for event entities."""
+    ZONE_TRIGGER = "zone_trigger"
+
 class VisonicFloatSensorKey(VisonicStrEnum):
     """Keys for the FLOAT_SENSOR_DEFINITIONS."""
     ZONE_TEMP = "zone_temp"
     ZONE_LUX = "zone_lux"
-
-class SensorOnTimeout(Enum): # Short for sensor class but abbreviated as used in the table a lot
-    """Which timeout the trigger sensor uses."""
-    NO_TIMEOUT = auto() # Do nothing
-    MOTION = auto()     # Create an entity and use motion timeout
-    STATE = auto()      # Create an entity and use magnet/state timeout
-    OTHER = auto()      # Create an entity and use other timeout
 
 @dataclass(slots=True, frozen=True)
 class ZoneSensorDetails:
@@ -95,7 +78,9 @@ class ZoneSensorDetails:
     # Default to a simple state based sensor.
     name: str = "Unknown"
     type: AlarmSensorType = AlarmSensorType.UNKNOWN    # AlarmSensorType Enum
-    entities: list[tuple[VisonicBinarySensorKey, SensorOnTimeout]] = field(default_factory=list)
+    entities: list[VisonicBinarySensorKey | VisonicFloatSensorKey | VisonicEventKey] = (
+        field(default_factory=list)
+    )
 
 class DataclassDictMixin:
     """Base class for dictionary conversions."""
@@ -166,7 +151,7 @@ class SensorState(BaseStateClass):
     bypass: bool = False
     low_battery: bool = False
     tamper: bool = False
-    triggered: bool = False
+    triggered: int | None = None
     zonetamper: bool = False
     temperature: float | None = None
     luminance: float | None = None
@@ -244,7 +229,13 @@ class FloatSensorData(BaseData):
     """Float / Integer values, Sensor Data."""
     device_id: int
     sensor_definition: VisonicFloatSensorKey
-    initial_state: float
+    initial_state: float | None
+
+@dataclass(slots=True)
+class EventData(BaseData):
+    """Event entity data for a zone."""
+    device_id: int
+    event_definition: VisonicEventKey
 
 @dataclass(slots=True)
 class BinaryImageDownloadData(BaseData):
@@ -255,8 +246,7 @@ class BinarySensorData(BaseData):
     """Binary (boolean) Sensor Data."""
     device_id: int | str
     sensor_definition: VisonicBinarySensorKey
-    initial_state: bool
-    timeout_type: SensorOnTimeout
+    initial_state: bool | None
 
 #@dataclass(slots=True)
 #class StringSensorData(ZoneSensorData):
@@ -278,7 +268,9 @@ class AttributesFn(Protocol):
 
 class ValueFn(Protocol):
     """Make a type defn protocol."""
-    def __call__(self, sensor_data: bool | float | str) -> bool | float | str | None: ...  # noqa: D102
+    def __call__(  # noqa: D102
+        self, sensor_data: bool | int | float | str | None  # noqa: PYI041
+    ) -> bool | int | float | str | None: ...
     """Value Function Protocol."""
 
 class StateField(VisonicStrEnum):
@@ -310,15 +302,6 @@ class VisonicSensorDefinition:
     friendly_name: str | None = None
     value_fn: ValueFn
     attributes_fn: AttributesFn
-
-@dataclass(frozen=True, kw_only=True)
-class BinarySensorDefinition(VisonicSensorDefinition, BinarySensorEntityDescription):
-    """Binary Entity Data definition for creation and data access in coordinator.data."""
-
-@dataclass(frozen=True, kw_only=True)
-class FloatSensorDefinition(VisonicSensorDefinition, SensorEntityDescription):
-    """Float Entity Data definition for creation and data access in coordinator.data."""
-
 
 def evaluate_binary_state(s: bool | float | str | None, invert: bool, match_value : str | None = None) -> bool | None:
     """Calculate a boolean/binary state from the inputs."""
@@ -465,220 +448,7 @@ def sensor_full_attributes(
 def empty_attributes(_):  # noqa: D103
     return {}
 
-FLOAT_SENSOR_DEFINITIONS: Mapping[
-    VisonicFloatSensorKey,
-    FloatSensorDefinition,
-] = MappingProxyType( {
-    VisonicFloatSensorKey.ZONE_TEMP: FloatSensorDefinition(
-        key="zone_temp",
-        device_class=SensorDeviceClass.TEMPERATURE,
-        state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
-        suggested_display_precision=1,
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.TEMPERATURE,        # use sensor.temperature
-        unique_extension="_temp",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_float_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),
-        friendly_name="Temperature"
-    ),
-    VisonicFloatSensorKey.ZONE_LUX: FloatSensorDefinition(
-        key="zone_luminance",
-        device_class=SensorDeviceClass.ILLUMINANCE,
-        state_class=SensorStateClass.MEASUREMENT,
-        native_unit_of_measurement=LIGHT_LUX,
-        suggested_display_precision=1,
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.LUMINANCE,
-        unique_extension="_luminance",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_float_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),
-        friendly_name="Luminance"
-    )
-})
 
-BINARY_SENSOR_DEFINITIONS: Mapping[
-    VisonicBinarySensorKey,
-    BinarySensorDefinition,
-] = MappingProxyType( {
-    VisonicBinarySensorKey.ZONE_TRIGGER: BinarySensorDefinition(
-        key="zone_trigger",
-        device_class=None, # When set to None then the class uses STYPE_TO_HA_SENSOR_MAP and the sensor type from ZoneSensorDetails
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.TRIGGERED,
-        unique_extension="_trigger",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        #value_fn=evaluate_binary_state_normal,
-        value_fn=lambda x: x,
-        attributes_fn=sensor_full_attributes,
-        friendly_name="Zone"
-    ),
-    VisonicBinarySensorKey.ZONE_STATUS: BinarySensorDefinition(
-        key="zone_status",
-        device_class=None, # When set to None then the class uses STYPE_TO_HA_SENSOR_MAP and the sensor type from ZoneSensorDetails
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.STATUS,
-        unique_extension="_status",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=sensor_full_attributes,
-        friendly_name="Zone"
-    ),
-    VisonicBinarySensorKey.ZONE_CONTACT: BinarySensorDefinition(   # Much the same as previous but names have changed to live at the same time as Trigger
-        key="zone_contact",
-        device_class=BinarySensorDeviceClass.WINDOW,               # Default contact sensors to Window, user must change to door, garage door etc if needed
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.STATUS,
-        unique_extension="_contact",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=sensor_full_attributes,
-        friendly_name="Contact"
-    ),
-    VisonicBinarySensorKey.ZONE_BATTERY: BinarySensorDefinition(
-        key="zone_battery",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.BATTERY,
-        source=EntityDataType.ZONE, # use the "zones"
-        data_key=StateField.LOW_BATTERY,
-        unique_extension="_battery",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),
-        friendly_name="Battery"
-    ),
-    VisonicBinarySensorKey.DEVICE_BATTERY: BinarySensorDefinition(
-        key="device_battery",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.BATTERY,
-        source=EntityDataType.DEVICE, # use the "device"
-        data_key=StateField.LOW_BATTERY,
-        unique_extension="_battery",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=device_basic_attributes,
-        friendly_name="Battery"
-    ),
-    VisonicBinarySensorKey.DEVICE_TAMPER: BinarySensorDefinition(
-        key="device_tamper",
-        device_class=BinarySensorDeviceClass.TAMPER,
-        source=EntityDataType.DEVICE,
-        data_key=StateField.TAMPER,
-        unique_extension="_tamper",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_tamper",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=device_basic_attributes,
-        friendly_name="Tamper",
-    ),
-    VisonicBinarySensorKey.DEVICE_PROBLEM: BinarySensorDefinition(
-        key="device_problem",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.DEVICE,
-        data_key=StateField.TROUBLE,
-        unique_extension="_problem",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_trouble",
-        value_fn=evaluate_trouble,
-        attributes_fn=device_basic_attributes,
-        friendly_name="Trouble",
-    ),
-    VisonicBinarySensorKey.PANEL_BATTERY: BinarySensorDefinition(
-        key="panel_battery",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.BATTERY,
-        source=EntityDataType.PANEL,  # use the panelstate
-        data_key=StateField.BATTERY_LEVEL,  # use this key to get the value from the panelstate
-        unique_extension="_battery",
-        translation_key=VISONIC_TRANSLATION_KEY,
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=empty_attributes,
-        friendly_name="Battery"
-    ),
-    VisonicBinarySensorKey.ZONE_TAMPER: BinarySensorDefinition(
-        key="zone_tamper",
-        device_class=BinarySensorDeviceClass.TAMPER,
-        source=EntityDataType.ZONE,
-        data_key=StateField.ZONETAMPER,
-        unique_extension="_tamper",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_tamper",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),
-        friendly_name="Tamper"
-    ),
-    VisonicBinarySensorKey.PANEL_TAMPER: BinarySensorDefinition(
-        key="panel_tamper",
-        device_class=BinarySensorDeviceClass.TAMPER,
-        source=EntityDataType.PANEL,
-        data_key=StateField.TAMPER,
-        unique_extension="_tamper",
-        translation_key=VISONIC_TRANSLATION_KEY + "_panel_tamper",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=empty_attributes,
-        friendly_name="Tamper"
-    ),
-    VisonicBinarySensorKey.ZONE_PROBLEM: BinarySensorDefinition(
-        key="zone_problem",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.ZONE,
-        data_key=StateField.PROBLEM,
-        unique_extension="_problem",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_trouble",
-        value_fn=lambda value: evaluate_trouble(value),
-        attributes_fn=partial(sensor_subset_attributes, lst=["zone_trouble"]),
-        friendly_name="Trouble",
-    ),
-    VisonicBinarySensorKey.ZONE_MISSING: BinarySensorDefinition(
-        key="zone_missing",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.ZONE,
-        data_key=StateField.ISMISSING,
-        unique_extension="_missing",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_missing",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_missing"
-        friendly_name="Missing",
-    ),
-    VisonicBinarySensorKey.ZONE_ONEWAY: BinarySensorDefinition(
-        key="zone_oneway",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.ZONE,
-        data_key=StateField.ISONEWAY,
-        unique_extension="_oneway",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_oneway",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_oneway"
-        friendly_name="One-Way",
-    ),
-    VisonicBinarySensorKey.ZONE_INACTIVE: BinarySensorDefinition(
-        key="zone_inactive",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.ZONE,
-        data_key=StateField.ISINACTIVE,
-        unique_extension="_inactive",
-        translation_key=VISONIC_TRANSLATION_KEY + "_zone_inactive",
-        value_fn=evaluate_binary_state_normal,
-        attributes_fn=partial(sensor_subset_attributes, lst=[]),  # "zone_inactive"
-        friendly_name="Inactive",
-    ),
-    VisonicBinarySensorKey.PANEL_PROBLEM : BinarySensorDefinition(
-        key="panel_problem",
-        entity_category=EntityCategory.DIAGNOSTIC,
-        device_class=BinarySensorDeviceClass.PROBLEM,
-        source=EntityDataType.PANEL,
-        data_key=StateField.TROUBLE,
-        unique_extension="_problem",
-        translation_key=VISONIC_TRANSLATION_KEY + "_panel_trouble",
-        value_fn=lambda value: evaluate_trouble(value),
-        attributes_fn=panel_trouble_attributes,
-        friendly_name="Trouble",
-    )
-})
 
 class SensorFeatures(IntFlag):
     """Sensor features when a sensor is created."""

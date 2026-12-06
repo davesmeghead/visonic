@@ -497,7 +497,7 @@ class HomeAssistantVisonicClient(PyVisonicClient):
         if event_id == PanelCondition.STARTUP_SUCCESS:
             self.platform_manager.rationalise_ha_devices(False)
             partitions = self.get_partitions_in_use()
-            self._event_logger.logstate_debug(
+            self._event_logger.logstate_info(
                 "Startup complete; partitions are %s",
                 print_partition(partitions) if partitions is not None else "none",
             )

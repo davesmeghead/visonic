@@ -110,15 +110,6 @@
           "retry_connection_delay": "השהיה (בשניות) בין ניסיונות טעינה מחדש"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "הגדרות אזורים וחיישנים של לוח האזעקה",
-        "data": {
-          "motion_off_delay": "השהיית כיבוי תנועה/מצלמה (שניות)",
-          "magnet_closed_delay": "השהיית סגירת חיישן מגנטי/חוטי (שניות)",
-          "emergency_off_delay": "השהיית כיבוי עשן/אש (שניות)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "הגדרות הפעלה ונטרול של לוח האזעקה",
@@ -189,15 +180,6 @@
           "siren_sounding": "רשימת גורמים להפעלת הסירנה",
           "panel_state_notifications": "רשימת גורמים להפעלת התראות Home Assistant",
           "retry_connection_delay": "השהיה (בשניות) בין ניסיונות טעינה מחדש"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "הגדרות אזורים וחיישנים של לוח האזעקה",
-        "data": {
-          "motion_off_delay": "השהיית כיבוי תנועה/מצלמה (שניות)",
-          "magnet_closed_delay": "השהיית סגירת חיישן מגנטי/חוטי (שניות)",
-          "emergency_off_delay": "השהיית כיבוי עשן/אש (שניות)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "שעת האירוע האחרון"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "טריגר",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "הופעל"
+            }
           }
         }
       }

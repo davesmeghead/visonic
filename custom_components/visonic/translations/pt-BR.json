@@ -110,15 +110,6 @@
           "retry_connection_delay": "Intervalo (segundos) entre tentativas de reinicialização"
         }
       },
-      "parameters11": {
-        "description": "",
-        "title": "Configurações de zonas/sensores da central de alarme",
-        "data": {
-          "motion_off_delay": "Retardo ao desconectar movimento/câmera (segundos)",
-          "magnet_closed_delay": "Retardo para fechar contacto magnético/com fio (segundos)",
-          "emergency_off_delay": "Retardo ao desconectar fumo/incêndio (segundos)"
-        }
-      },
       "parameters12": {
         "description": "",
         "title": "Configurações de arme/desarme da central de alarme",
@@ -189,15 +180,6 @@
           "siren_sounding": "Lista de disparadores para a sirene",
           "panel_state_notifications": "Lista de disparadores para notificações do Home Assistant",
           "retry_connection_delay": "Intervalo (segundos) entre tentativas de reinicialização"
-        }
-      },
-      "parameters11": {
-        "description": "",
-        "title": "Configurações de zonas/sensores da central de alarme",
-        "data": {
-          "motion_off_delay": "Retardo ao desconectar movimento/câmera (segundos)",
-          "magnet_closed_delay": "Retardo para fechar contacto magnético/com fio (segundos)",
-          "emergency_off_delay": "Retardo ao desconectar fumo/incêndio (segundos)"
         }
       },
       "parameters12": {
@@ -1052,6 +1034,18 @@
           },
           "lasteventtime": {
             "name": "Hora do último evento"
+          }
+        }
+      }
+    },
+    "event": {
+      "zone_trigger": {
+        "name": "Gatilho",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "triggered": "Acionado"
+            }
           }
         }
       }

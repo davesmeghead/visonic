@@ -116,18 +116,25 @@ class VisonicDirectCoordinator(VisonicCoordinator):
             return {
                 "integration connected": "no",
                 "panel connected": "no",
-                "history": self._event_logger.get_str_log(),
+                "deep_history": self._event_logger.get_important_strlog(),
+                "recent_history": self._event_logger.get_str_log(),
             }
         try:
-            data = await self.create_state_snapshot()
-            # Add sensors, switches, and logs
+            data: VisonicCoordinatorData | None = self.data
             return {
                 "integration connected": "yes",
                 "panel connected": (
-                    "yes" if self._client.is_panel_connected() else "no"
+                    "yes"
+                    if data is not None and data.connected
+                    else "no"
+                    if data is not None
+                    else "unknown"
                 ),
-                "visonic": data.as_dict(convert_to_name=True),
-                "history": self._event_logger.get_str_log(),
+                "visonic": data.as_dict(convert_to_name=True)
+                if data is not None
+                else None,
+                "deep_history": self._event_logger.get_important_strlog(),
+                "recent_history": self._event_logger.get_str_log(),
             }
         except Exception as err:
             raise VisonicException(

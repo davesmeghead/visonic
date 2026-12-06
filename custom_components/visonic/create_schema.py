@@ -33,7 +33,6 @@ from .const import (
     CONF_ARM_HOME_ENABLED,
     CONF_ARM_NIGHT_ENABLED,
     CONF_DOWNLOAD_CODE,
-    CONF_EMER_OFF_DELAY,
     CONF_EMULATION_MODE,
     CONF_ENABLE_KEYPAD_ALARM_ENTITY,
     CONF_ENABLE_REMOTE_ARM,
@@ -54,8 +53,6 @@ from .const import (
     CONF_LOG_MAX_ENTRIES,
     CONF_LOG_REVERSE,
     CONF_LOG_XML_FN,
-    CONF_MAGNET_CLOSED_DELAY,
-    CONF_MOTION_OFF_DELAY,
     CONF_PANEL_NUMBER,
     CONF_PANEL_SERIAL,
     CONF_RETRY_CONNECTION_DELAY,
@@ -71,7 +68,6 @@ from .const import (
     FORM_DEVICE_NO_PANEL,
     FORM_ETHERNET,
     FORM_PARAM10,
-    FORM_PARAM11,
     FORM_PARAM12,
     FORM_PARAM13,
     FORM_PARAM14,
@@ -107,7 +103,6 @@ FormItems: dict[str, list[str]] = {
     # Supporting forms to get the config
     #     parameters in entry.options
     FORM_PARAM10: [CONF_SIREN_SOUNDING, CONF_ALARM_NOTIFICATIONS, CONF_RETRY_CONNECTION_DELAY],
-    FORM_PARAM11: [CONF_MOTION_OFF_DELAY, CONF_MAGNET_CLOSED_DELAY, CONF_EMER_OFF_DELAY],
     FORM_PARAM12: [CONF_ARM_CODE_AUTO, CONF_ARM_CODE_AUTO_KEYPAD_ENTITY, CONF_ARM_HOME_ENABLED, CONF_ARM_NIGHT_ENABLED, CONF_INSTANT_ARM_AWAY, # CONF_FORCE_KEYPAD,
                    CONF_INSTANT_ARM_HOME, CONF_ENABLE_REMOTE_ARM, CONF_ENABLE_REMOTE_DISARM, CONF_ENABLE_SENSOR_BYPASS],
     FORM_PARAM13: [CONF_LOG_EVENT, CONF_LOG_DONE, CONF_LOG_REVERSE, CONF_LOG_CSV_TITLE, CONF_LOG_XML_FN, CONF_LOG_CSV_FN, CONF_LOG_MAX_ENTRIES],
@@ -149,15 +144,16 @@ def build_config_items() -> dict[str, ConfigItem]:
     """Build the config_item dictionary."""
 
     strlist = [
-        el.value
-        for el in AvailableNotifications
-        if el != AvailableNotifications.ALWAYS
+        el.value for el in AvailableNotifications if el != AvailableNotifications.ALWAYS
     ]
     alarm_type_members = [
         str(el.name).lower()
         for el in TriggerAlarmType
         if el
-        not in [TriggerAlarmType.NONE, TriggerAlarmType.UNKNOWN]  # Exclude UNKNOWN and NONE
+        not in [
+            TriggerAlarmType.NONE,
+            TriggerAlarmType.UNKNOWN,
+        ]  # Exclude UNKNOWN and NONE
     ]
     EMULATION_MODE_OPTIONS = [mode.value for mode in EmulationMode]  # noqa: N806
 
@@ -165,11 +161,11 @@ def build_config_items() -> dict[str, ConfigItem]:
         CONF_TYPE: ConfigItem(
             marker=req,
             validator=pro.In(
-                    [
-                        DeviceType.ETHERNET.title(),
-                        DeviceType.SERIAL.title(),
-                        DeviceType.CLOUD.title(),
-                    ]
+                [
+                    DeviceType.ETHERNET.title(),
+                    DeviceType.SERIAL.title(),
+                    DeviceType.CLOUD.title(),
+                ]
             ),
             default=DeviceType.ETHERNET.title(),
         ),
@@ -262,15 +258,14 @@ def build_config_items() -> dict[str, ConfigItem]:
         ),
         CONF_USER_CODE_SLOT: ConfigItem(
             marker=req,
-            validator=selector.NumberSelector
-                    (
-                        selector.NumberSelectorConfig(
-                            min=1,
-                            max=48,
-                            step=1,
-                            mode=selector.NumberSelectorMode.BOX,
-                        )
-                    ),
+            validator=selector.NumberSelector(
+                selector.NumberSelectorConfig(
+                    min=1,
+                    max=48,
+                    step=1,
+                    mode=selector.NumberSelectorMode.BOX,
+                )
+            ),
             default=1,
         ),
         CONF_EPROM_ATTRIBUTES: ConfigItem(
@@ -285,66 +280,39 @@ def build_config_items() -> dict[str, ConfigItem]:
         ),
         CONF_SIREN_SOUNDING: ConfigItem(
             marker=opt,
-            validator=selector.SelectSelector
-                (  # type: ignore[type-arg]
-                    selector.SelectSelectorConfig(
-                        options=alarm_type_members,
-                        multiple=True,
-                        sort=True,
-                        translation_key=CONF_SIREN_SOUNDING,
-                    ),
+            validator=selector.SelectSelector(  # type: ignore[type-arg]
+                selector.SelectSelectorConfig(
+                    options=alarm_type_members,
+                    multiple=True,
+                    sort=True,
+                    translation_key=CONF_SIREN_SOUNDING,
                 ),
+            ),
             default=["intruder"],
         ),
         CONF_ALARM_NOTIFICATIONS: ConfigItem(
             marker=opt,
-            validator=selector.SelectSelector
-                (  # type: ignore[type-arg]
-                    selector.SelectSelectorConfig(
-                        options=strlist,
-                        multiple=True,
-                        sort=True,
-                        translation_key=CONF_ALARM_NOTIFICATIONS,
-                    ),
+            validator=selector.SelectSelector(  # type: ignore[type-arg]
+                selector.SelectSelectorConfig(
+                    options=strlist,
+                    multiple=True,
+                    sort=True,
+                    translation_key=CONF_ALARM_NOTIFICATIONS,
                 ),
-            default=[AvailableNotifications.CONNECTION.value, AvailableNotifications.SIREN.value],
+            ),
+            default=[
+                AvailableNotifications.CONNECTION.value,
+                AvailableNotifications.SIREN.value,
+            ],
         ),
         CONF_RETRY_CONNECTION_DELAY: ConfigItem(
             marker=opt,
             validator=selector.NumberSelector(
-                selector.NumberSelectorConfig(min=5, max=1000, mode=selector.NumberSelectorMode.BOX)
+                selector.NumberSelectorConfig(
+                    min=5, max=1000, mode=selector.NumberSelectorMode.BOX
+                )
             ),
             default=90,
-        ),
-        CONF_MOTION_OFF_DELAY: ConfigItem(
-            marker=opt,
-            validator=selector.NumberSelector
-                (
-                    selector.NumberSelectorConfig(
-                        min=1, max=3000, mode=selector.NumberSelectorMode.BOX
-                    )
-                ),
-            default=30,
-        ),
-        CONF_MAGNET_CLOSED_DELAY: ConfigItem(
-            marker=opt,
-            validator=selector.NumberSelector
-                (
-                    selector.NumberSelectorConfig(
-                        min=0, max=3000, mode=selector.NumberSelectorMode.BOX
-                    )
-                ),  # type: ignore[type-arg]
-            default=5,
-        ),
-        CONF_EMER_OFF_DELAY: ConfigItem(
-            marker=opt,
-            validator=selector.NumberSelector
-                (
-                    selector.NumberSelectorConfig(
-                        min=1, max=3000, mode=selector.NumberSelectorMode.BOX
-                    )
-                ),  # type: ignore[type-arg]
-            default=30,
         ),
         CONF_ARM_HOME_ENABLED: ConfigItem(
             marker=opt,

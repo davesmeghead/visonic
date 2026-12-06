@@ -10,14 +10,7 @@ from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
-from .const import (
-    CONF_EMER_OFF_DELAY,
-    CONF_MAGNET_CLOSED_DELAY,
-    CONF_MOTION_OFF_DELAY,
-    DOMAIN,
-    MANUFACTURER,
-    PANEL_ATTRIBUTE_NAME,
-)
+from .const import DOMAIN, MANUFACTURER, PANEL_ATTRIBUTE_NAME
 from .coordinator_base import VisonicCoordinator
 from .visonic_data_types import VisonicCoordinatorData, VisonicPanelData
 from .visonic_entity_types import (
@@ -62,21 +55,6 @@ class VisonicBaseEntity(CoordinatorEntity[VisonicCoordinator]):
         """Use simple update of self.current_value for this class. Override me for more."""
         data_raw = getattr(state, self.definition.data_key.value, None)
         self.current_value = self.definition.value_fn(data_raw)
-
-    @property
-    def motion_timeout(self) -> bool:
-        """Motion timeout property."""
-        return int(self._entry.options.get(CONF_MOTION_OFF_DELAY, 120))
-
-    @property
-    def magnet_timeout(self) -> bool:
-        """Magnet timeout property."""
-        return int(self._entry.options.get(CONF_MAGNET_CLOSED_DELAY, 120))
-
-    @property
-    def other_timeout(self) -> bool:
-        """Other sensors timeout property."""
-        return int(self._entry.options.get(CONF_EMER_OFF_DELAY, 120))
 
     @callback
     def _handle_coordinator_update(self) -> None:
