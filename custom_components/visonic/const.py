@@ -7,7 +7,7 @@ from homeassistant.const import Platform
 
 # The client version and domain information for the integration
 DOMAIN = "visonic"
-CLIENT_VERSION: Final = "0.13.1.7"
+CLIENT_VERSION: Final = "0.13.1.8"
 MANUFACTURER: Final = "Visonic"
 VISONIC_UNIQUE_NAME: Final = "Visonic Alarm"
 VISONIC_PANEL: Final = "Visonic Panel"
@@ -56,11 +56,17 @@ DEFAULT_IMAGE_QUEUE_MAX: Final = 5  # requests queued behind an active download;
 
 # Text strings for entity attributes
 TEXT_DISCONNECTION_COUNT: Final = "disconnection_count"
+TEXT_LAST_DISCONNECTION_TIME: Final = "last_disconnection_time"
+TEXT_LAST_RECONNECTION_TIME: Final = "last_reconnection_time"
+TEXT_LAST_INTERRUPTION_DURATION: Final = "last_interruption_duration_seconds"
 TEXT_CLIENT_VERSION: Final = "Client Version"
 TEXT_RECONNECT_ATTEMPTS: Final = "consecutive_reconnect_failures"
 TEXT_RECONNECT_ATTEMPT_REASON: Final = "last_reconnect_failure_reason"
 CONNECTION_STATUS_ATTRIBUTES: Final = (
     TEXT_DISCONNECTION_COUNT,
+    TEXT_LAST_DISCONNECTION_TIME,
+    TEXT_LAST_RECONNECTION_TIME,
+    TEXT_LAST_INTERRUPTION_DURATION,
     TEXT_RECONNECT_ATTEMPTS,
     TEXT_RECONNECT_ATTEMPT_REASON,
 )

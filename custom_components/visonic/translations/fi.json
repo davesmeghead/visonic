@@ -569,6 +569,15 @@
           },
           "last_reconnect_failure_reason": {
             "name": "Viimeisimmän uudelleenyhdistämisen epäonnistumisen syy"
+          },
+          "last_disconnection_time": {
+            "name": "Viimeisimmän katkoksen ajankohta"
+          },
+          "last_reconnection_time": {
+            "name": "Viimeisimmän yhteyden palautumisen ajankohta"
+          },
+          "last_interruption_duration_seconds": {
+            "name": "Viimeisimmän katkoksen kesto (sekuntia)"
           }
         }
       },

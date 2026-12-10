@@ -569,6 +569,15 @@
           },
           "last_reconnect_failure_reason": {
             "name": "Raison du dernier échec de reconnexion"
+          },
+          "last_disconnection_time": {
+            "name": "Heure de la dernière déconnexion"
+          },
+          "last_reconnection_time": {
+            "name": "Heure du dernier rétablissement de la connexion"
+          },
+          "last_interruption_duration_seconds": {
+            "name": "Durée de la dernière interruption (secondes)"
           }
         }
       },

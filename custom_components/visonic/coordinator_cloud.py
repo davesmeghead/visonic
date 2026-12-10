@@ -31,6 +31,7 @@ from pyvisonicalarm.devices import (
     SmokeDevice,
 )
 from pyvisonicalarm.exceptions import (
+    ConnectionTimeoutError,
     Error,
     PanelNotConnectedError,
     SessionTokenError,
@@ -50,7 +51,10 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import device_registry as dr  # , entity_registry as er
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-from homeassistant.helpers.update_coordinator import UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    UpdateFailed,
+    UpdateFailedUnreachable,
+)
 
 from .const import (
     CONF_ARM_HOME_ENABLED,
@@ -479,13 +483,15 @@ class VisonicCloudCoordinator(VisonicCoordinator):
 
     def _mark_panel_not_connected(self) -> None:
         """Update panel reporting after PowerManage explicitly reports it offline."""
+        was_reporting = self.panel_cloud_connected is not False
         self.cloud_api_connected = True
         self.panel_cloud_connected = False
         if self.data is not None and self.data.connected:
             self.data = replace(self.data, connected=False)
-        self._event_logger.logstate_warning(
-            "PowerManage reports that the alarm panel is not connected"
-        )
+        if was_reporting:
+            self._event_logger.logstate_warning(
+                "PowerManage reports that the alarm panel is not connected"
+            )
         self.async_update_listeners()
 
     def get_panel_pin_code(self, code: str | None) -> tuple[bool, str | None]:
@@ -1086,9 +1092,16 @@ class VisonicCloudCoordinator(VisonicCoordinator):
 
     async def create_state_snapshot(self) -> VisonicCoordinatorData:
         """Fetch data from Visonic API with auto-reauth."""
-        async with asyncio.timeout(CLOUD_SNAPSHOT_TIMEOUT):
-            async with self._cloud_session_lock:
-                return await self._create_state_snapshot_locked()
+        try:
+            async with asyncio.timeout(CLOUD_SNAPSHOT_TIMEOUT):
+                async with self._cloud_session_lock:
+                    return await self._create_state_snapshot_locked()
+        except TimeoutError as err:
+            self.cloud_api_connected = False
+            self.panel_cloud_connected = None
+            raise UpdateFailedUnreachable(
+                "Timed out while communicating with Visonic Cloud"
+            ) from err
 
     async def _create_state_snapshot_locked(  # noqa: C901
         self, *, retry_session: bool = True
@@ -1373,6 +1386,19 @@ class VisonicCloudCoordinator(VisonicCoordinator):
             else:
                 self.platform_manager.rationalise_ha_devices(False)
             return new_data  # noqa: TRY300
+
+        except PanelNotConnectedError as err:
+            self._mark_panel_not_connected()
+            raise UpdateFailedUnreachable(
+                "PowerManage reports that the alarm panel is not connected"
+            ) from err
+
+        except (ConnectionTimeoutError, TimeoutError) as err:
+            self.cloud_api_connected = False
+            self.panel_cloud_connected = None
+            raise UpdateFailedUnreachable(
+                "Unable to reach Visonic Cloud"
+            ) from err
 
         except _SESSION_ERRORS as err:
             self.cloud_api_connected = False

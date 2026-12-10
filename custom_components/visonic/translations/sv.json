@@ -569,6 +569,15 @@
           },
           "last_reconnect_failure_reason": {
             "name": "Orsak till senaste misslyckade återanslutning"
+          },
+          "last_disconnection_time": {
+            "name": "Tidpunkt för senaste frånkoppling"
+          },
+          "last_reconnection_time": {
+            "name": "Tidpunkt för senaste återanslutning"
+          },
+          "last_interruption_duration_seconds": {
+            "name": "Varaktighet för senaste avbrott (sekunder)"
           }
         }
       },

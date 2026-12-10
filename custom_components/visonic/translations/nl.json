@@ -569,6 +569,15 @@
           },
           "last_reconnect_failure_reason": {
             "name": "Reden van laatste mislukte herverbinding"
+          },
+          "last_disconnection_time": {
+            "name": "Tijdstip van de laatste verbreking"
+          },
+          "last_reconnection_time": {
+            "name": "Tijdstip van het laatste herstel"
+          },
+          "last_interruption_duration_seconds": {
+            "name": "Duur van de laatste onderbreking (seconden)"
           }
         }
       },

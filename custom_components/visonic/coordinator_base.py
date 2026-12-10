@@ -32,6 +32,7 @@ from homeassistant.helpers.update_coordinator import (
     DataUpdateCoordinator,
     Debouncer,
     UpdateFailed,
+    UpdateFailedUnreachable,
 )
 from homeassistant.util import slugify
 
@@ -285,6 +286,12 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         _state_snapshot = None
         try:
             _state_snapshot = await self.create_state_snapshot()
+        except UpdateFailed:
+            raise
+        except TimeoutError as err:
+            raise UpdateFailedUnreachable(
+                "Timed out while updating panel data"
+            ) from err
         except Exception as err:
             raise UpdateFailed(str(err)) from err
         else:

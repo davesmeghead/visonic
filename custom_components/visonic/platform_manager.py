@@ -377,7 +377,10 @@ class PlatformManager:
             elif isinstance(ent, VisonicEventKey):
                 event_entities.append(
                     EventData(
-                        identifier=identifier, device_id=sensor.id, event_definition=ent
+                        identifier=identifier,
+                        device_id=sensor.id,
+                        event_definition=ent,
+                        sensor_type=sensor.sensor_type.type,
                     )
                 )
         if len(binary_entities) > 0:

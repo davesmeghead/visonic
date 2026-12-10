@@ -5,7 +5,11 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import override
 
-from homeassistant.components.event import EventEntity, EventEntityDescription
+from homeassistant.components.event import (
+    EventDeviceClass,
+    EventEntity,
+    EventEntityDescription,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant, callback
@@ -25,7 +29,7 @@ from .visonic_entity_types import (
     VisonicSensorDefinition,
     sensor_full_attributes,
 )
-from .visonic_types import DeviceType
+from .visonic_types import AlarmSensorType, DeviceType
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -84,6 +88,8 @@ class VisonicEventEntity(VisonicBaseEntity, EventEntity):
     def __init__(self, entry: ConfigEntry, event: EventData) -> None:
         """Initialize a zone event entity."""
         self.entity_description = EVENT_DEFINITIONS[event.event_definition]
+        if event.sensor_type in (AlarmSensorType.MOTION, AlarmSensorType.CAMERA):
+            self._attr_device_class = EventDeviceClass.MOTION
         self._last_trigger: int | None = None
         super().__init__(
             entry,

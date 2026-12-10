@@ -236,6 +236,7 @@ class EventData(BaseData):
     """Event entity data for a zone."""
     device_id: int
     event_definition: VisonicEventKey
+    sensor_type: AlarmSensorType = AlarmSensorType.UNKNOWN
 
 @dataclass(slots=True)
 class BinaryImageDownloadData(BaseData):

@@ -569,6 +569,15 @@
           },
           "last_reconnect_failure_reason": {
             "name": "הסיבה לכישלון האחרון בחיבור מחדש"
+          },
+          "last_disconnection_time": {
+            "name": "מועד הניתוק האחרון"
+          },
+          "last_reconnection_time": {
+            "name": "מועד חידוש התקשורת האחרון"
+          },
+          "last_interruption_duration_seconds": {
+            "name": "משך ההפרעה האחרונה (בשניות)"
           }
         }
       },

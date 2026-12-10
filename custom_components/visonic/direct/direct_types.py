@@ -120,7 +120,7 @@ pmZoneMaster: Final[dict[int, ZoneSensorDetails]] = {
 
 # Default Sensor Types if not found in the dictionaries above, this works for powermax but not sure about powermaster
 pmZoneGeneric: Final[dict[int, ZoneSensorDetails]] = {
-    0x0 : ZoneSensorDetails("Unknown", AlarmSensorType.VIB,    ALL_ENTITIES + BATTERY_AND_TRIGGER),
+    0x0 : ZoneSensorDetails("Unknown", AlarmSensorType.UNKNOWN, ALL_ENTITIES + [BATTERY, STATUS, TRIGGER]),
     0x2 : ZoneSensorDetails("Unknown", AlarmSensorType.SHOCK,  ALL_ENTITIES + BATTERY_TRIGGER_CONTACT),
     0x3 : ZoneSensorDetails("Unknown", AlarmSensorType.MOTION, ALL_ENTITIES + BATTERY_AND_TRIGGER),
     0x4 : ZoneSensorDetails("Unknown", AlarmSensorType.MOTION, ALL_ENTITIES + BATTERY_AND_TRIGGER),

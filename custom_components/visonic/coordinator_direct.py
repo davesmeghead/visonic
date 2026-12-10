@@ -2,6 +2,7 @@
 
 import asyncio
 from dataclasses import replace
+from datetime import datetime
 from typing import Any
 
 from homeassistant.auth.permissions.const import POLICY_CONTROL
@@ -15,6 +16,9 @@ from .const import (
     PARTITION_ID_WHEN_BASE,
     PIN_REGEX,
     TEXT_DISCONNECTION_COUNT,
+    TEXT_LAST_DISCONNECTION_TIME,
+    TEXT_LAST_INTERRUPTION_DURATION,
+    TEXT_LAST_RECONNECTION_TIME,
     TEXT_RECONNECT_ATTEMPT_REASON,
     TEXT_RECONNECT_ATTEMPTS,
 )
@@ -55,6 +59,11 @@ POWERMASTER_COMMANDS = {
     AlarmPanelCommand.EMERGENCY,
     AlarmPanelCommand.PANIC,
 }
+
+
+def _isoformat_timestamp(value: datetime | None) -> str | None:
+    """Serialize a library timestamp for Home Assistant state attributes."""
+    return value.isoformat() if value is not None else None
 
 
 class VisonicDirectCoordinator(VisonicCoordinator):
@@ -426,6 +435,15 @@ class VisonicDirectCoordinator(VisonicCoordinator):
             ),
             TEXT_RECONNECT_ATTEMPT_REASON: getattr(
                 self._client, "reconnect_attempt_reason", None
+            ),
+            TEXT_LAST_DISCONNECTION_TIME: _isoformat_timestamp(
+                getattr(self._client, "last_disconnection_time", None)
+            ),
+            TEXT_LAST_RECONNECTION_TIME: _isoformat_timestamp(
+                getattr(self._client, "last_reconnection_time", None)
+            ),
+            TEXT_LAST_INTERRUPTION_DURATION: getattr(
+                self._client, "last_interruption_duration", None
             ),
         }
         if not self._client.is_panel_connected():
