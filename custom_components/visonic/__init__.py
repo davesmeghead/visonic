@@ -68,7 +68,7 @@ from .create_schema import FormItems, build_config_items
 from .exceptions import VisonicAuthException, VisonicException
 from .log_events import logEvents
 from .services import async_register_services
-from .utils import format_int_list
+from .utils import format_int_list, getAlarmPanelUniqueIdent
 from .visonic_data_types import (
     VisonicDomainData,
     VisonicEntryKey,
@@ -91,6 +91,18 @@ async def terminate_coordinator(coordinator: VisonicCoordinator | None):
             coordinator.data = None  # stop all activity in the hub
         _LOGGER.debug("........... Terminating Panel Connection")
         await coordinator.async_panel_stop()
+
+
+async def stop_cloud_uplink(vcd: VisonicPanelData | None) -> None:
+    """Stop the PowerLink 3.1 cloud uplink if there is one; never raises."""
+    uplink = vcd.cloud_uplink if vcd is not None else None
+    if uplink is None:
+        return
+    vcd.cloud_uplink = None
+    try:
+        await uplink.async_stop()
+    except Exception:  # noqa: BLE001  optional feature, the alarm must unload without it
+        _LOGGER.exception("cloud uplink: stop failed; alarm functions are unaffected")
 
 
 async def async_setup(hass: HomeAssistant, _base_config: dict[str, Any]) -> bool:
@@ -143,6 +155,15 @@ async def async_setup_client(
         if await coordinator.async_panel_connect():
             if isinstance(coordinator, VisonicCloudCoordinator):
                 coordinator.start_polling()
+            elif device_type == DeviceType.ETHERNET:
+                try:
+                    from .cloud_uplink import async_setup_cloud_uplink  # noqa: PLC0415
+
+                    vcd.cloud_uplink = await async_setup_cloud_uplink(
+                        hass, entry, getAlarmPanelUniqueIdent(panel_id)
+                    )
+                except Exception:  # noqa: BLE001  optional feature, the alarm must load without it
+                    _LOGGER.exception("cloud uplink: setup failed; alarm functions are unaffected")
             # Set the runtime data defaults
             return True
         await close_connection(data, coordinator)
@@ -494,6 +515,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         vcd: VisonicPanelData | None = (
             data[PANELS].get(entry.entry_id) if data is not None else None
         )
+        await stop_cloud_uplink(vcd)
         if vcd is not None and vcd.coordinator is not None:
             await vcd.coordinator.async_prepare_shutdown()
         _LOGGER.debug("........... Unloading Platforms")
@@ -522,3 +544,13 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
         translation_domain=DOMAIN,
         translation_key=TRANSLATE_EXCEPTION_INVALID_CONFIG_ENTRY,
     )
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Remove the data kept for a deleted config entry."""
+    try:
+        from .cloud_uplink import async_remove_cloud_uplink_store  # noqa: PLC0415
+
+        await async_remove_cloud_uplink_store(hass, entry)
+    except Exception:  # noqa: BLE001  optional feature
+        _LOGGER.exception("cloud uplink: store removal failed")

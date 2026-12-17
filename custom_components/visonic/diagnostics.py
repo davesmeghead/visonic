@@ -19,6 +19,9 @@ from homeassistant.core import HomeAssistant
 from .const import (
     CONF_CLOUD_APP_ID,
     CONF_CLOUD_SESSION_TOKEN,
+    CONF_CLOUD_UPLINK_AES_KEY,
+    CONF_CLOUD_UPLINK_PANEL_ID,
+    CONF_CLOUD_UPLINK_UPDATE_URL,
     CONF_CLOUD_USER_TOKEN,
     CONF_DOWNLOAD_CODE,
     CONF_PANEL_SERIAL,
@@ -31,6 +34,9 @@ REDACT_ME = (
     CONF_CODE,
     CONF_CLOUD_APP_ID,
     CONF_CLOUD_SESSION_TOKEN,
+    CONF_CLOUD_UPLINK_AES_KEY,
+    CONF_CLOUD_UPLINK_PANEL_ID,
+    CONF_CLOUD_UPLINK_UPDATE_URL,
     CONF_CLOUD_USER_TOKEN,
     CONF_DEVICE,
     CONF_DOWNLOAD_CODE,
@@ -89,6 +95,7 @@ async def async_get_config_entry_diagnostics(
         identifier
         for identifier in (
             entry.data.get(CONF_PANEL_SERIAL),
+            entry.options.get(CONF_CLOUD_UPLINK_PANEL_ID),
             getattr(coordinator, "panel_serial", None),
         )
         if isinstance(identifier, str) and identifier
