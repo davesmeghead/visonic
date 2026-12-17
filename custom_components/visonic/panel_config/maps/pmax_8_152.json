@@ -1,0 +1,66 @@
+{"extends":"pmax_8_163","panel_type":8,"revision":152,"source":"PowerMaster-30 type 8 revision 152","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_SOAK_TEST_TIME",
+"EE_PIAZZO_MODE_PART_1",
+"EE_PIAZZO_MODE_PART_2",
+"EE_PIAZZO_MODE_PART_3",
+"EE_RESET_OPTION",
+"EE_HOME_AUTO_SERVICE",
+"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2",
+"EE_BS_DEF_PARAMS_CP01_ABORT_TIME",
+"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL",
+"EE_OPERATION_MODE",
+"EE_ACCOUNT_TEL2",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_ZONE_DESCRIPT+0","EE_ZONE_DESCRIPT+1","EE_ZONE_DESCRIPT+2","EE_ZONE_DESCRIPT+3","EE_ZONE_DESCRIPT+4","EE_ZONE_DESCRIPT+5","EE_ZONE_DESCRIPT+6","EE_ZONE_DESCRIPT+7","EE_ZONE_DESCRIPT+8","EE_ZONE_DESCRIPT+9","EE_ZONE_DESCRIPT+10","EE_ZONE_DESCRIPT+11","EE_ZONE_DESCRIPT+12","EE_ZONE_DESCRIPT+13","EE_ZONE_DESCRIPT+14","EE_ZONE_DESCRIPT+15","EE_ZONE_DESCRIPT+16","EE_ZONE_DESCRIPT+17","EE_ZONE_DESCRIPT+18","EE_ZONE_DESCRIPT+19","EE_ZONE_DESCRIPT+20","EE_ZONE_DESCRIPT+21","EE_ZONE_DESCRIPT+22","EE_ZONE_DESCRIPT+23","EE_ZONE_DESCRIPT+24","EE_ZONE_DESCRIPT+25","EE_ZONE_DESCRIPT+26","EE_ZONE_DESCRIPT+27","EE_ZONE_DESCRIPT+28","EE_ZONE_DESCRIPT+29","EE_ZONE_DESCRIPT+30","EE_ZONE_DESCRIPT+31","EE_ZONE_DESCRIPT+32","EE_ZONE_DESCRIPT+33","EE_ZONE_DESCRIPT+34","EE_ZONE_DESCRIPT+35","EE_ZONE_DESCRIPT+36","EE_ZONE_DESCRIPT+37","EE_ZONE_DESCRIPT+38","EE_ZONE_DESCRIPT+39","EE_ZONE_DESCRIPT+40","EE_ZONE_DESCRIPT+41","EE_ZONE_DESCRIPT+42","EE_ZONE_DESCRIPT+43","EE_ZONE_DESCRIPT+44","EE_ZONE_DESCRIPT+45","EE_ZONE_DESCRIPT+46","EE_ZONE_DESCRIPT+47","EE_ZONE_DESCRIPT+48","EE_ZONE_DESCRIPT+49","EE_ZONE_DESCRIPT+50","EE_ZONE_DESCRIPT+51","EE_ZONE_DESCRIPT+52","EE_ZONE_DESCRIPT+53","EE_ZONE_DESCRIPT+54","EE_ZONE_DESCRIPT+55","EE_ZONE_DESCRIPT+56","EE_ZONE_DESCRIPT+57","EE_ZONE_DESCRIPT+58","EE_ZONE_DESCRIPT+59","EE_ZONE_DESCRIPT+60","EE_ZONE_DESCRIPT+61","EE_ZONE_DESCRIPT+62","EE_ZONE_DESCRIPT+63","EE_16_PGM_OUTPUTS_LOCATION+1","EE_16_PGM_OUTPUTS_LOCATION+2","EE_16_PGM_OUTPUTS_LOCATION+3","EE_16_PGM_OUTPUTS_LOCATION+4","EE_16_PGM_OUTPUTS_LOCATION+5","EE_16_PGM_OUTPUTS_LOCATION+6","EE_16_PGM_OUTPUTS_LOCATION+7","EE_16_PGM_OUTPUTS_LOCATION+8","EE_16_PGM_OUTPUTS_LOCATION+9","EE_16_PGM_OUTPUTS_LOCATION+10","EE_16_PGM_OUTPUTS_LOCATION+11","EE_16_PGM_OUTPUTS_LOCATION+12","EE_16_PGM_OUTPUTS_LOCATION+13","EE_16_PGM_OUTPUTS_LOCATION+14","EE_16_PGM_OUTPUTS_LOCATION+15"],{"options":{"0":"Loft","1":"Back door","2":"Cellar","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Conservatory","7":"Play room","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","12":"Front door","13":"Garage","14":"Garage door","15":"Office","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Study","23":"Upstairs","24":"Utility room","25":"Garden","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5","31":"Not installed"}}],
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_ZONE_TYPE+30","EE_ZONE_TYPE+31","EE_ZONE_TYPE+32","EE_ZONE_TYPE+33","EE_ZONE_TYPE+34","EE_ZONE_TYPE+35","EE_ZONE_TYPE+36","EE_ZONE_TYPE+37","EE_ZONE_TYPE+38","EE_ZONE_TYPE+39","EE_ZONE_TYPE+40","EE_ZONE_TYPE+41","EE_ZONE_TYPE+42","EE_ZONE_TYPE+43","EE_ZONE_TYPE+44","EE_ZONE_TYPE+45","EE_ZONE_TYPE+46","EE_ZONE_TYPE+47","EE_ZONE_TYPE+48","EE_ZONE_TYPE+49","EE_ZONE_TYPE+50","EE_ZONE_TYPE+51","EE_ZONE_TYPE+52","EE_ZONE_TYPE+53","EE_ZONE_TYPE+54","EE_ZONE_TYPE+55","EE_ZONE_TYPE+56","EE_ZONE_TYPE+57","EE_ZONE_TYPE+58","EE_ZONE_TYPE+59","EE_ZONE_TYPE+60","EE_ZONE_TYPE+61","EE_ZONE_TYPE+62","EE_ZONE_TYPE+63"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","17":"18.Outdoor","19":"19.Interior-delay","18":"20.Gas CO","20":"21.Tamper","21":"22.Line Fail","22":"23.PSU Fail","23":"24.Panic","24":"25.Freezer Trbl","255":"N/A"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]}]
+],
+"add":[
+[3810,[
+{"from":"EE_OPERATION_MODE","options":{"2":"EN-50131","1":"DD243","3":"BS8243"}},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","BS8243 SETUP"],"addr":3021,"options":{"2":"entry/DD devs","0":"anytime/all dev","4":"entry/BS devs","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","label":"entry alarm","addr":3022,"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"EN standart"},"base":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","label":"end exit mode","addr":3023,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","label":"fob/kp panic","addr":3024,"options":{"0":"BS8243","2":"all"},"base":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","label":"confirm alarm","addr":3025,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","label":"confirm panic","addr":3026,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3027,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_1","label":"entry delay 1","addr":3028,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_BS8243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_2","label":"entry delay 2","addr":3029,"base":"EE_BS8243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_BS8243_ABORT_TIME","label":"Abort Time","addr":3030,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_BS8243_ABORT_TIME"},
+{"from":-1,"key":"EE_BS8243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3031,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_BS8243_ALARM_CANCEL_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"entry alarm","addr":496,"options":{"3":"DD243","0":"EN standart"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[3841,[
+{"from":"EE_SOAK_TEST_TIME"},
+{"from":"EE_PIAZZO_MODE_PART_1"},
+{"from":"EE_PIAZZO_MODE_PART_2"},
+{"from":"EE_PIAZZO_MODE_PART_3"},
+{"from":"EE_RESET_OPTION","options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}},
+{"from":-1,"key":"EE_CODE_VERSION","label":"Technist. Code Version","addr":271,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"},
+{"from":"EE_HOME_AUTO_SERVICE"}
+]],
+[3871,[
+{"from":"EE_ACCOUNT_TEL2"}
+]],
+[3931,[
+{"from":"PP_INSTALLER_DOWNLOAD_CODE"}
+]]
+]}

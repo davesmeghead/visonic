@@ -225,6 +225,13 @@
           "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
           "image_single_frame": "Do not create mp4 videos, keep all images separate"
         }
+      },
+      "parameters17": {
+        "description": "Read and change the panel's installer settings from Home Assistant, and enrol or remove devices. It adds configuration entities for the panel and its devices, a refresh button and the panel configuration actions. While it reads or writes it opens short extra client connections on the ethernet serial bridge and puts the panel in installer mode for a few seconds. Needs Powerlink or Standard Plus mode. Off by default.",
+        "title": "Visonic Panel Configuration",
+        "data": {
+          "panel_config": "Enable panel configuration (installer settings, enrol and remove devices)"
+        }
       }
     }
   },
@@ -354,6 +361,122 @@
         "code": {
           "name": "User Code",
           "description": "An optional alarm user code (depending on your settings) to send to the panel."
+        }
+      }
+    },
+    "panel_config_refresh": {
+      "name": "Refresh Panel Configuration",
+      "description": "Read the panel configuration again from the Alarm Panel. The panel must be disarmed. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        },
+        "scope": {
+          "name": "Scope",
+          "description": "'enabled' reads the zone tables and the settings of the enabled configuration entities. 'all-zone-settings' also reads every setting of every enrolled zone, which takes longer."
+        }
+      }
+    },
+    "panel_config_get": {
+      "name": "Read Panel Setting",
+      "description": "Read one configuration setting, or the device record and all settings of a zone, from the Alarm Panel. Codes and other protected settings are never returned. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        },
+        "key": {
+          "name": "Setting",
+          "description": "The setting key from the panel's settings map, for example EE_BELL_TIME. With a zone number this can be the zone setting's base key or label, for example EE_ZONE_CHIME or Chime."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Zone number, starting at 1. Without a setting, everything about the zone is read."
+        }
+      }
+    },
+    "panel_config_set": {
+      "name": "Change Panel Setting",
+      "description": "Change one configuration setting on the Alarm Panel and read it back to confirm it. The panel must be disarmed. Codes and other protected settings cannot be changed. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        },
+        "key": {
+          "name": "Setting",
+          "description": "The setting key from the panel's settings map, for example EE_BELL_TIME. With a zone number this can be the zone setting's base key or label, for example EE_ZONE_CHIME or Chime."
+        },
+        "value": {
+          "name": "Value",
+          "description": "The new value: the number the panel stores, or the text of one of the setting's options."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "Zone number, starting at 1, when the setting is given as a zone setting's base key or label."
+        }
+      }
+    },
+    "panel_config_dump": {
+      "name": "Dump Panel Configuration",
+      "description": "Read every configuration setting from the Alarm Panel, except codes and other protected settings. The panel must be disarmed. This takes several minutes. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        }
+      }
+    },
+    "panel_enrol_device": {
+      "name": "Enrol Device",
+      "description": "Pre-enrol a sensor on an empty zone of the Alarm Panel. The panel must be disarmed. Afterwards press the enrol button on the device, or re-insert its battery, so that it joins the panel. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        },
+        "enrol_id": {
+          "name": "Enrolment ID",
+          "description": "The seven digit ID printed on the device, for example 104-6329."
+        },
+        "zone": {
+          "name": "Zone",
+          "description": "The empty zone to put the device on, starting at 1."
+        },
+        "zone_type": {
+          "name": "Zone Type",
+          "description": "Optional zone type, as a number or as text (for example Perimeter). Enrolling resets the zone type, so set it here."
+        },
+        "location": {
+          "name": "Location",
+          "description": "Optional location, as a number or as text (for example Front door). Enrolling resets the location, so set it here."
+        },
+        "chime": {
+          "name": "Chime",
+          "description": "Optional chime setting, as a number or as text (for example melody-chime)."
+        },
+        "partitions": {
+          "name": "Partitions",
+          "description": "Optional list of the partitions (1 to 3) the device belongs to."
+        }
+      }
+    },
+    "panel_remove_device": {
+      "name": "Remove Device",
+      "description": "Remove a device from the Alarm Panel. The panel must be disarmed. The response describes what was removed, which is what you need to enrol it again. Administrators only.",
+      "fields": {
+        "entity_id": {
+          "name": "Visonic Panel",
+          "description": "Name (Entity ID) of the visonic panel."
+        },
+        "kind": {
+          "name": "Device Kind",
+          "description": "What to remove: zone, keyfob, keypad, siren or pendant."
+        },
+        "number": {
+          "name": "Number",
+          "description": "The zone number, or the number of the keyfob, keypad, siren or pendant, starting at 1."
         }
       }
     }

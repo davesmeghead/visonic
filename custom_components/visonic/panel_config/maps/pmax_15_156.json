@@ -1,0 +1,37 @@
+{"extends":"pmax_15_151","panel_type":15,"revision":156,"source":"PowerMaster-33 type 15 revision 156","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_REQUEST_OPERATOR",
+"EE_BLACK_OPERATOR_1",
+"EE_BLACK_OPERATOR_2",
+"EE_BLACK_OPERATOR_3",
+"EE_BLACK_OPERATOR_4",
+"EE_BLACK_OPERATOR_5",
+"EE_KIDS_COME_HOME"
+],
+"change":[
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"roam enable","1":"roam disable"}}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text","0":"contact  ID"}}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[3928,[
+{"from":-1,"key":"EE_ACCOUNT_TEL2","label":"Receiver 2 Account No.","type":"ACCOUNT","addr":307,"bits":24,"default":"005678","sensitive":true,"base":"EE_ACCOUNT_TEL2"}
+]],
+[3948,[
+{"from":-1,"key":"EE_FLAGS4_SEND_CS_WAS_ALARM","label":"Send 2wv Code","path":["COMMUNICATION SETTINGS","Central Station Reporting","2 Way Voice Define"],"type":"BITS","addr":280,"bits":1,"bitoff":6,"options":{"0":"disable","1":"enable"},"base":"EE_FLAGS4_SEND_CS_WAS_ALARM"},
+{"from":-1,"key":"EE_CS_2_WAY_V_TIME","label":"Two-Way Voice To Central Stations","type":"BYTE","addr":366,"bits":8,"bitoff":0,"options":{"0":"disable","10":"timeout 10 s","45":"timeout 45 s","60":"timeout 60 s","90":"timeout 90 s","120":"timeout  2 m","1":"ringback"},"base":"EE_CS_2_WAY_V_TIME"},
+{"from":-1,"key":"EE_RING_BACK_TIME","label":"Ringback Time","addr":358,"options":{"1":"1  minute","3":"3  minutes","5":"5  minutes","10":"10 minutes"},"base":"EE_RING_BACK_TIME"},
+{"from":-1,"key":"EE_MIC_AGC_ENABLE","label":"Ambient Level","addr":388,"options":{"0":"high","1":"low"},"base":"EE_MIC_AGC_ENABLE"},
+{"from":-1,"key":"EE_PRIVATE_REPORT","label":"Voice Reported To Private","path":["COMMUNICATION SETTINGS","Private Reporting","Voice Report"],"addr":361,"options":{"15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl","0":"disable report"},"base":"EE_PRIVATE_REPORT"},
+{"from":-1,"key":"EE_PRIVTEL1","label":"1st Tel. No.","type":"PHONE","addr":310,"bits":64,"options":null,"default":"ffffffffffffffff","base":"EE_PRIVTEL1"},
+{"from":-1,"key":"EE_PRIVTEL2","label":"2nd Tel. No.","addr":318,"base":"EE_PRIVTEL2"},
+{"from":-1,"key":"EE_PRIVTEL3","label":"3rd Tel. No.","addr":326,"base":"EE_PRIVTEL3"},
+{"from":-1,"key":"EE_PRIVTEL4","label":"4th Tel. No.","addr":334,"base":"EE_PRIVTEL4"},
+{"from":-1,"key":"EE_PRV_DIAL_ATT","label":"Private Telephone Dialing Attempts","type":"BYTE","addr":365,"bits":8,"options":{"1":"1 attempt","2":"2 attempts","3":"3 attempts","4":"4 attempts"},"default":null,"base":"EE_PRV_DIAL_ATT"},
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"1":"enable two-way","0":"disable two-way"},"base":"EE_FLAGS7_TWO_WAY_VOICE"},
+{"from":-1,"key":"EE_FLAGS9_DIALER_ALL_PHONES","label":"Private Telephone Acknowledge","addr":285,"bitoff":1,"options":{"0":"by single ack","1":"by all ack"},"base":"EE_FLAGS9_DIALER_ALL_PHONES"}
+]]
+]}

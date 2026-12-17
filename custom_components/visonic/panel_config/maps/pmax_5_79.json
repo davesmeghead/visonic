@@ -1,0 +1,39 @@
+{"extends":"pmax_5_77","panel_type":5,"revision":79,"source":"PowerMax Complete Part type 5 revision 79","title":"PowerMax Complete Part type 5 revision 79",
+"remove":[
+"EE_FLAGS6_EXIT_MODE",
+"EE_RESET_OPTION",
+"EE_CONFIRM_ALARM_TIME",
+"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2",
+"EE_BS_DEF_PARAMS_CP01_ABORT_TIME",
+"EE_BS_DEF_PARAMS_CP01_CANCEL_TIME"
+],
+"change":[
+[["EE_FLAGS4_PGM_BY_LINE_FAILER"],{"options":{"0":"by line fail NO","1":"by line fail YES"}}],
+[["EE_OPERATION_MODE"],{"label":"select mode","path":["British Standard_active_mode"],"options":{"0":"EN-50131","1":"DD243","3":"BS8243"}}]
+],
+"add":[
+[270,[
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","path":["PANEL DEFINITION"],"addr":271,"bits":8,"bitoff":0,"options":null,"default":"0","sensitive":true,"show_if":[],"base":"EE_CODE_VERSION"},
+{"from":"EE_RESET_OPTION","options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}}
+]],
+[450,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","label":"01:disarm option","path":["British Standard_active_mode","British Standard_8243"],"addr":3021,"options":{"2":"entry/DD devs","0":"anytime/all dev","4":"entry/BS devs","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","label":"02:entry alarm","addr":3022,"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"EN-50131"},"base":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","label":"03:end exit mode","addr":3023,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","label":"04:fob/kp panic","addr":3024,"options":{"0":"BS8243","1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","label":"05:confirm alarm","addr":3025,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","label":"06:confirm panic","addr":3026,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM","label":"07:rpt cnfm alrm","addr":3027,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"01:disarm option","path":["British Standard_active_mode","British Standard_243"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"02:entry alarm","addr":496,"options":{"3":"DD243","0":"EN Standard"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"03:end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"04:fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"05:confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"06:confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"07:rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"}
+]]
+]}

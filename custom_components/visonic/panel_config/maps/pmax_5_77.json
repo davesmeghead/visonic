@@ -1,0 +1,22 @@
+{"extends":"pmax_5_80","panel_type":5,"revision":77,"source":"PowerMax Complete Part type 5 revision 77","title":"PowerMax Complete Part type 5 revision 77",
+"remove":[
+"EE_FLAGS4_SEND_CS_WAS_ALARM",
+"EE_CS_2_WAY_V_TIME",
+"EE_RING_BACK_TIME",
+"EE_MIC_AGC_ENABLE"
+],
+"add":[
+[286,[
+{"from":-1,"key":"EE_FLAGS9","label":"Transfer Protocol","type":"BITS","addr":285,"bits":1,"bitoff":3,"options":{"0":"TCP","1":"UDP"},"base":"EE_FLAGS9"}
+]],
+[450,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select mode","path":["Security Standard active mode"],"addr":480,"options":{"0":"factory default","4":"CP-01"},"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"Cancel anounce","path":["Security Standard active mode","CP-01 Setup"],"addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"Abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"End exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"Entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"Entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"Abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_TIME","label":"Alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_TIME"}
+]]
+]}

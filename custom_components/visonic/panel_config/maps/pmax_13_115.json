@@ -1,0 +1,26 @@
+{"extends":"pmax_13_125","panel_type":13,"revision":115,"source":"PowerMaster-360 type 13 revision 115","title":"PM30 ver 18.0xx Rev2","rf_classes_by_kind":{"zone":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"keyfob":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"300","name":"keyfob"},"2":{"prefix":"301","name":"keyfob arm led"},"3":{"prefix":null,"name":"keyfob arming station"},"255":{"prefix":null,"name":"Invalid Subtype"}},"pendant":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"320","name":"Panic Btn."},"3":{"prefix":"322","name":"2 Btn.Panic"},"255":{"prefix":null,"name":null}},"keypad":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"370","name":"Keypad 140"},"2":{"prefix":"371","name":"Prox Keypad 141"},"5":{"prefix":"374","name":"KP160 (Arming Station)"},"6":{"prefix":"375","name":"KP250"},"255":{"prefix":null,"name":"Invalid Subtype"}},"siren":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"410","name":"Siren Outdoor"},"2":{"prefix":"400","name":"Siren Indoor"},"3":{"prefix":"411","name":"Siren Outdoor AC"},"255":{"prefix":null,"name":"Invalid Subtype"}}},
+"remove":[
+"EE_REQUEST_OPERATOR",
+"EE_BLACK_OPERATOR_1",
+"EE_BLACK_OPERATOR_2",
+"EE_BLACK_OPERATOR_3",
+"EE_BLACK_OPERATOR_4",
+"EE_BLACK_OPERATOR_5",
+"EE_SERVER1_ADDR_NAME",
+"EE_SERVER2_ADDR_NAME",
+"EE_SMS_PERMISSION"
+],
+"change":[
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","16":"17.Guard keybox","18":"18.Gas CO","17":"19.Outdoor","254":"Wired Sensor","255":"N/A"}}],
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"roam enable","1":"roam disable"}}],
+[["EE_SIREN_SUBTYPE+0","EE_SIREN_SUBTYPE+10","EE_SIREN_SUBTYPE+20","EE_SIREN_SUBTYPE+30"],{"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"}}],
+[["EE_SIRENS_EXIT_ENTRY_BEEPS+0","EE_SIRENS_SOUNDER_VOLUME+0","EE_SIRENS_AUTO_TAMPER_ALARM+0"],{"show_if":[["EE_SIREN_SUBTYPE+0",1],["EE_SIREN_SUBTYPE+0",2],["EE_SIREN_SUBTYPE+0",3]]}],
+[["EE_SIRENS_EXIT_ENTRY_BEEPS+1","EE_SIRENS_SOUNDER_VOLUME+1","EE_SIRENS_AUTO_TAMPER_ALARM+1"],{"show_if":[["EE_SIREN_SUBTYPE+10",1],["EE_SIREN_SUBTYPE+10",2],["EE_SIREN_SUBTYPE+10",3]]}],
+[["EE_SIRENS_EXIT_ENTRY_BEEPS+2","EE_SIRENS_SOUNDER_VOLUME+2","EE_SIRENS_AUTO_TAMPER_ALARM+2"],{"show_if":[["EE_SIREN_SUBTYPE+20",1],["EE_SIREN_SUBTYPE+20",2],["EE_SIREN_SUBTYPE+20",3]]}],
+[["EE_SIRENS_EXIT_ENTRY_BEEPS+3","EE_SIRENS_SOUNDER_VOLUME+3","EE_SIRENS_AUTO_TAMPER_ALARM+3"],{"show_if":[["EE_SIREN_SUBTYPE+30",1],["EE_SIREN_SUBTYPE+30",2],["EE_SIREN_SUBTYPE+30",3]]}]
+],
+"add":[
+[1343,[
+{"from":-1,"key":"EE_FLAGS6_SIREN_WHENLINE_FAILER","label":"Siren On Line","addr":282,"options":{"0":"disable on fail","1":"enable  on fail"},"show":false,"base":"EE_FLAGS6_SIREN_WHENLINE_FAILER"}
+]]
+]}

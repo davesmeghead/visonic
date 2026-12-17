@@ -1,0 +1,22 @@
+{"extends":"pmax_7_115","panel_type":7,"revision":125,"source":"PowerMaster-10 type 7 revision 125","title":"PM10 ver 18.0xx Rev2",
+"change":[
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","16":"17.Guard keybox","17":"18.Outdoor","19":"19.Interior-delay","18":"20.Gas CO","254":"Wired Sensor","255":"N/A"}}],
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"modem roam enable","1":"roam disable","2":"manual roam en","3":"lock network"}}]
+],
+"add":[
+[1415,[
+{"from":-1,"key":"EE_REQUEST_OPERATOR","label":"REQUEST OPERATOR","type":"PIN","addr":2178,"bits":24,"options":null,"default":"ffffff","sensitive":true,"base":"EE_REQUEST_OPERATOR"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_1","label":"OPERATOR #1","path":["COMMUNICATION SETTINGS","GSM/GPRS/SMS","OP. BLACK LIST"],"addr":2181,"base":"EE_BLACK_OPERATOR_1"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_2","label":"OPERATOR #2","addr":2184,"base":"EE_BLACK_OPERATOR_2"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_3","label":"OPERATOR #3","addr":2187,"base":"EE_BLACK_OPERATOR_3"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_4","label":"OPERATOR #4","addr":2190,"base":"EE_BLACK_OPERATOR_4"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_5","label":"OPERATOR #5","addr":2193,"base":"EE_BLACK_OPERATOR_5"}
+]],
+[1434,[
+{"from":-1,"key":"EE_SERVER1_ADDR_NAME","label":"RCVR 1 DNS","type":"STRING","addr":55040,"bits":264,"default":"","base":"EE_SERVER1_ADDR_NAME"},
+{"from":-1,"key":"EE_SERVER2_ADDR_NAME","label":"RCVR 2 DNS","addr":55073,"base":"EE_SERVER2_ADDR_NAME"}
+]],
+[1461,[
+{"from":-1,"key":"EE_SMS_PERMISSION","label":"SMS Permition","type":"BYTE","addr":467,"bits":8,"options":{"1":"from private #","0":"from any"},"default":null,"base":"EE_SMS_PERMISSION"}
+]]
+]}

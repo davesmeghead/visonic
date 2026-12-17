@@ -1,0 +1,29 @@
+{"extends":"pmax_8_32","panel_type":8,"revision":33,"source":"PowerMaster-30 type 8 revision 33","title":"PowerMaster-30 type 8 revision 33",
+"remove":[
+"EE_RESET_OPTION"
+],
+"add":[
+[2795,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","British Standard Active Mode"],"addr":480,"options":{"0":"EN-50131","1":"DD243","3":"BS8243"},"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","label":"01:disarm option","path":["PANEL DEFINITION","British Standard Active Mode","British Standard_BS8243"],"addr":3021,"options":{"2":"entry/DD devs","0":"anytime/all dev","4":"entry/BS devs","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","label":"02:entry alarm","addr":3022,"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"EN Standard"},"base":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","label":"03:end exit mode","addr":3023,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","label":"04:fob/kp panic","addr":3024,"options":{"0":"BS8243","1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","label":"05:confirm alarm","addr":3025,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","label":"06:confirm panic","addr":3026,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM","label":"07:rpt cnfm alrm","addr":3027,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_1","label":"08:entry delay 1","addr":3028,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_BS8243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_2","label":"09:entry delay 2","addr":3029,"base":"EE_BS8243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"01:disarm option","path":["PANEL DEFINITION","British Standard Active Mode","British Standard_DD243"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"02:entry alarm","addr":496,"options":{"3":"DD243","0":"EN standard"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"03:end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"04:fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"05:confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"06:confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"07:rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"08:entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"09:entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","path":["PANEL DEFINITION"],"addr":271,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"},
+{"from":"EE_RESET_OPTION","label":"Reset Option","options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}}
+]]
+]}

@@ -167,6 +167,9 @@ CONF_CLOUD_APP_ID: Final = "cloud_app_id"
 CONF_CLOUD_USER_TOKEN: Final = "cloud_user_token"
 CONF_CLOUD_SESSION_TOKEN: Final = "cloud_session_token"
 
+# Panel configuration (direct ethernet connections only), opt-in, in entry.options
+CONF_PANEL_CONFIG: Final = "panel_config"
+
 TEXT_TITLE: Final = "title"
 TEXT_PANEL_MODEL = "panel_model"
 
@@ -213,3 +216,4 @@ FORM_PARAM12: Final = "parameters12"
 FORM_PARAM13: Final = "parameters13"
 FORM_PARAM14: Final = "parameters14"
 FORM_PARAM15: Final = "parameters15"
+FORM_PARAM17: Final = "parameters17"

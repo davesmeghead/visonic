@@ -1,0 +1,21 @@
+{"extends":"pmax_7_59","panel_type":7,"revision":55,"source":"PowerMaster-10 type 7 revision 55","title":"PowerMaster-10 type 7 revision 55",
+"add":[
+[1376,[
+{"from":-1,"key":"EE_PRIVATE_REPORT","label":"Voice Reported To Private","path":["COMMUNICATION SETTINGS","Private Reporting","Voice Report"],"addr":361,"options":{"3":"alarms+alerts","1":"alarms","2":"alerts","0":"disable report"},"base":"EE_PRIVATE_REPORT"},
+{"from":-1,"key":"EE_PRIVTEL1","label":"1st Tel. No.","type":"PHONE","addr":310,"bits":64,"options":null,"default":"ffffffffffffffff","base":"EE_PRIVTEL1"},
+{"from":-1,"key":"EE_PRIVTEL2","label":"2nd Tel. No.","addr":318,"base":"EE_PRIVTEL2"},
+{"from":-1,"key":"EE_PRIVTEL3","label":"3rd Tel. No.","addr":326,"base":"EE_PRIVTEL3"},
+{"from":-1,"key":"EE_PRIVTEL4","label":"4th Tel. No.","addr":334,"base":"EE_PRIVTEL4"},
+{"from":-1,"key":"EE_PRV_DIAL_ATT","label":"Private Telephone Dialing Attempts","type":"BYTE","addr":365,"bits":8,"options":{"1":"1 attempt","2":"2 attempts","3":"3 attempts","4":"4 attempts"},"default":null,"base":"EE_PRV_DIAL_ATT"},
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"1":"enable two-way","0":"disable two-way"},"show":false,"base":"EE_FLAGS7_TWO_WAY_VOICE"},
+{"from":-1,"key":"EE_FLAGS9_DIALER_ALL_PHONES","label":"Private Telephone Acknowledge","addr":285,"bitoff":1,"options":{"0":"by single ack","1":"by all ack"},"show":true,"base":"EE_FLAGS9_DIALER_ALL_PHONES"},
+{"from":-1,"key":"EE_SMS_REPORT","label":"SMS Reported Events","path":["COMMUNICATION SETTINGS","Private Reporting","SMS Report"],"type":"BYTE","addr":393,"bits":8,"bitoff":0,"options":{"15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl","0":"disable report"},"base":"EE_SMS_REPORT"},
+{"from":-1,"key":"EE_SMS_TEL1","label":"1st SMS Tel. No.","type":"PHONE","addr":396,"bits":64,"options":null,"default":"ffffffffffffffff","base":"EE_SMS_TEL1"},
+{"from":-1,"key":"EE_SMS_TEL2","label":"2nd SMS Tel. No.","addr":404,"base":"EE_SMS_TEL2"},
+{"from":-1,"key":"EE_SMS_TEL3","label":"3rd SMS Tel. No.","addr":412,"base":"EE_SMS_TEL3"},
+{"from":-1,"key":"EE_SMS_TEL4","label":"4th SMS Tel. No.","addr":420,"base":"EE_SMS_TEL4"}
+]],
+[1425,[
+{"from":-1,"key":"EE_VOICE_OPTIONS","label":"Set Voice Option","path":["USER SETTINGS"],"type":"BYTE","addr":763,"bits":8,"options":{"1":"enable prompts","0":"disable prompts"},"default":null,"show":false,"base":"EE_VOICE_OPTIONS"}
+]]
+]}

@@ -1,0 +1,6 @@
+{"extends":"pmax_7_172","panel_type":7,"revision":171,"source":"PowerMaster-10 type 7 revision 171","title":"PM10 ver 18.0xx Rev2",
+"add":[
+[2020,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]]
+]}

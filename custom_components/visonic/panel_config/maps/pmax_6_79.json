@@ -1,0 +1,14 @@
+{"extends":"pmax_6_69","panel_type":6,"revision":79,"source":"PowerMax Express type 6 revision 79","title":"PowerMax Express type 6 revision 79",
+"change":[
+[["EE_KEYFOBE_4PB","EE_KFB_AUX2_FUNC"],{"options":{"1":"status","2":"instant","3":"skip exit delay","4":"PGM/X-10"}}],
+[["EE_PRIVATE_REPORT"],{"options":{"0":"disable report","1":"alarms","2":"alerts","3":"alarms+alerts"}}],
+[["EE_FLAGS4_PGM_BY_LINE_FAILER"],{"options":{"0":"by line fail NO","1":"by line failYES"}}]
+],
+"add":[
+[324,[
+{"from":-1,"key":"EE_SMS_REPORT","label":"SMS REPORT","addr":393,"options":{"0":"disable report","15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl"},"base":"EE_SMS_REPORT"}
+]],
+[349,[
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by SIREN","type":"BYTE","addr":746,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON/OFF by SIREN"},"base":"EE_PGM_BY_EXT_SIREN"}
+]]
+]}

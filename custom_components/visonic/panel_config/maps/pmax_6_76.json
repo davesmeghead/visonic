@@ -1,0 +1,5 @@
+{"extends":"pmax_6_81","panel_type":6,"revision":76,"source":"PowerMax Express type 6 revision 76","title":"PowerMax Express type 6 revision 76",
+"change":[
+[["EE_FLAGS6_EXIT_MODE","EE_CONFIRM_ALARM_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"show":false}],
+[["EE_X10_ACT_BY_ZONES_A","EE_X10_ACT_BY_ZONES_B","EE_X10_ACT_BY_ZONES_C"],{"max":30}]
+]}

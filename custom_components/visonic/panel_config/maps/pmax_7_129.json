@@ -1,0 +1,23 @@
+{"extends":"pmax_7_127","panel_type":7,"revision":129,"source":"PowerMaster-10 type 7 revision 129","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS6_SIREN_WHENLINE_FAILER",
+"EE_AREA_CODE",
+"EE_OUTSIDE_ACCESS_DIGIT",
+"EE_FLAGS9_DIALER_METHODE",
+"EE_PSTN_RPRT_RETRY",
+"EE_LINE_FAIL_DELAY",
+"EE_KIDS_COME_HOME",
+"PP_INSTALLER_DOWNLOAD_CODE",
+"EE_FLAGS4_PGM_BY_LINE_FAILER"
+],
+"change":[
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"modem roam enable","1":"roam disable"}}],
+[["EE_REP_PRIORITY_METHOD_1","EE_REP_PRIORITY_METHOD_2","EE_REP_PRIORITY_METHOD_3"],{"options":{"1":"cellular","2":"broadband","0":"disable"}}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","3":"broadband & cellular"}}],
+[["EE_FLAGS9_DIALER_REMOTE_ACCESS","PP_DOWNLOAD_CODE","EE_FLAGS6_DOWNLOAD_WHEN_ARM"],{"path":["COMMUNICATION SETTINGS","UP/Download","Up/Down parametrs"]}]
+],
+"add":[
+[1443,[
+{"from":"PP_INSTALLER_DOWNLOAD_CODE","path":["COMMUNICATION SETTINGS","UP/Download","Up/Down parametrs"]}
+]]
+]}

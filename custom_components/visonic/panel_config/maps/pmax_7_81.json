@@ -1,0 +1,4 @@
+{"extends":"pmax_7_88","panel_type":7,"revision":81,"source":"PowerMaster-10 type 7 revision 81","title":"PM10 ver 18.0xx Rev2",
+"change":[
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","1":"PSTN & broadband","2":"PSTN & cellular"}}]
+]}

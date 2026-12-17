@@ -1,0 +1,17 @@
+{"extends":"pmax_8_92","panel_type":8,"revision":90,"source":"PowerMaster-30 type 8 revision 90","title":"PowerMaster-30 type 8 revision 90",
+"change":[
+[["PP_MASTER_INSTALLER_CODE"],{"label":"Master Installer Code"}],
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_ZONE_TYPE+30","EE_ZONE_TYPE+31","EE_ZONE_TYPE+32","EE_ZONE_TYPE+33","EE_ZONE_TYPE+34","EE_ZONE_TYPE+35","EE_ZONE_TYPE+36","EE_ZONE_TYPE+37","EE_ZONE_TYPE+38","EE_ZONE_TYPE+39","EE_ZONE_TYPE+40","EE_ZONE_TYPE+41","EE_ZONE_TYPE+42","EE_ZONE_TYPE+43","EE_ZONE_TYPE+44","EE_ZONE_TYPE+45","EE_ZONE_TYPE+46","EE_ZONE_TYPE+47","EE_ZONE_TYPE+48","EE_ZONE_TYPE+49","EE_ZONE_TYPE+50","EE_ZONE_TYPE+51","EE_ZONE_TYPE+52","EE_ZONE_TYPE+53","EE_ZONE_TYPE+54","EE_ZONE_TYPE+55","EE_ZONE_TYPE+56","EE_ZONE_TYPE+57","EE_ZONE_TYPE+58","EE_ZONE_TYPE+59","EE_ZONE_TYPE+60","EE_ZONE_TYPE+61","EE_ZONE_TYPE+62","EE_ZONE_TYPE+63"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","18":"18.Gas CO","17":"19.Outdoor","254":"Wired Sensor","255":"N/A"}}],
+[["EE_STROBE_TIMER"],{"options":{"250":"250 minutes","60":"60 minutes"}}]
+],
+"add":[
+[2848,[
+{"from":-1,"key":"EE_FLAGS5_LOW_BATTERY_ACK","label":"Low Battery Acknowledge","addr":281,"bitoff":3,"options":{"0":"OFF","1":"ON"},"base":"EE_FLAGS5_LOW_BATTERY_ACK"}
+]],
+[2860,[
+{"from":-1,"key":"EE_RESET_OPTION","label":"Reset Option","addr":270,"options":{"0":"user reset","1":"engineer reset"},"base":"EE_RESET_OPTION"}
+]],
+[2931,[
+{"from":-1,"key":"PP_DOWNLOAD_CODE","label":"Master Download Code","type":"CODE_HEX","addr":526,"bits":16,"bitoff":0,"options":null,"default":"aaaa","sensitive":true,"base":"PP_DOWNLOAD_CODE"}
+]]
+]}

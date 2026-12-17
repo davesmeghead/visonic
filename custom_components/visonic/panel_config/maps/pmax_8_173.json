@@ -1,0 +1,14 @@
+{"extends":"pmax_8_171","panel_type":8,"revision":173,"source":"PowerMaster-30 type 8 revision 173","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS5_TIME_FORMAT",
+"EE_FLAGS5_DATE_FORMAT"
+],
+"add":[
+[4261,[
+{"from":"EE_FLAGS5_TIME_FORMAT","path":["PANEL DEFINITION"]},
+{"from":"EE_FLAGS5_DATE_FORMAT","path":["PANEL DEFINITION"]}
+]],
+[4274,[
+{"from":-1,"key":"EE_BELL_TIME_2","label":"Siren Time 2","addr":478,"options":{"1":"1 minute","255":"90 seconds","3":"3 minutes","4":"4 minutes","8":"8 minutes","10":"10 minutes","15":"15 minutes","20":"20 minutes"},"base":"EE_BELL_TIME_2"}
+]]
+]}

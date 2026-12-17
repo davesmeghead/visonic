@@ -1,0 +1,20 @@
+{"extends":"pmax_7_35","panel_type":7,"revision":34,"source":"PowerMaster-10 type 7 revision 34","title":"PowerMaster-10 type 7 revision 34",
+"remove":[
+"PP_INSTALLER_CODE",
+"EE_OPERATION_MODE",
+"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE",
+"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1",
+"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2",
+"EE_BS_DEF_PARAMS_CP01_ABORT_TIME",
+"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL",
+"PP_DOWNLOAD_CODE",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_FLAGS6_EXIT_MODE"],{"options":{"0":"normal","1":"restart>reentry","2":"end by exit"}}],
+[["EE_REP_PRIORITY_METHOD_1","EE_REP_PRIORITY_METHOD_2","EE_REP_PRIORITY_METHOD_3"],{"options":{"1":"cellular","2":"broadband","3":"PSTN","0":"disable"}}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","1":"PSTN & broadband","2":"PSTN & cellular","3":"broadband & cellular"}}],
+[["EE_CHANGE_24_HOURS_TYPE"],{"path":["COMMUNICATION SETTINGS","Central Station Reporting"]}]
+]}

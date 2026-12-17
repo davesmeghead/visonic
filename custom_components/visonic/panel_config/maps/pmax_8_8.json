@@ -1,0 +1,8 @@
+{"extends":"pmax_8_3","panel_type":8,"revision":8,"source":"PowerMaster-30 type 8 revision 8","title":"PowerMaster-30 type 8 revision 8",
+"change":[
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"roam disable","1":"roam enable"}}],
+[["EE_PRIVTEL1"],{"label":"Alarm Tel.number"}],
+[["EE_PRIVTEL2"],{"label":"1st Tel. No."}],
+[["EE_PRIVTEL3"],{"label":"2nd  Tel. No."}],
+[["EE_PRIVTEL4"],{"label":"3rd Tel. No."}]
+]}

@@ -44,6 +44,14 @@ async def async_setup_entry(
         )
     )
 
+    # Optional panel configuration refresh button. Guarded: the alarm must load without it.
+    try:
+        from .panel_config.entities import async_setup_buttons  # noqa: PLC0415
+
+        async_setup_buttons(hass, entry, async_add_entities)
+    except Exception:  # noqa: BLE001
+        _LOGGER.exception("panel_config: button setup failed; continuing without config entities")
+
 
 class VisonicImageRequestButton(CoordinatorEntity[VisonicCoordinator], ButtonEntity):
     """A button to request an image from a camera PIR sensor."""

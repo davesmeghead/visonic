@@ -1,0 +1,34 @@
+{"extends":"pmax_8_141","panel_type":8,"revision":142,"source":"PowerMaster-30 type 8 revision 142","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_REQUEST_OPERATOR",
+"EE_BLACK_OPERATOR_1",
+"EE_BLACK_OPERATOR_2",
+"EE_BLACK_OPERATOR_3",
+"EE_BLACK_OPERATOR_4",
+"EE_BLACK_OPERATOR_5",
+"EE_TEL1",
+"EE_KIDS_COME_HOME"
+],
+"change":[
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_ZONE_TYPE+30","EE_ZONE_TYPE+31","EE_ZONE_TYPE+32","EE_ZONE_TYPE+33","EE_ZONE_TYPE+34","EE_ZONE_TYPE+35","EE_ZONE_TYPE+36","EE_ZONE_TYPE+37","EE_ZONE_TYPE+38","EE_ZONE_TYPE+39","EE_ZONE_TYPE+40","EE_ZONE_TYPE+41","EE_ZONE_TYPE+42","EE_ZONE_TYPE+43","EE_ZONE_TYPE+44","EE_ZONE_TYPE+45","EE_ZONE_TYPE+46","EE_ZONE_TYPE+47","EE_ZONE_TYPE+48","EE_ZONE_TYPE+49","EE_ZONE_TYPE+50","EE_ZONE_TYPE+51","EE_ZONE_TYPE+52","EE_ZONE_TYPE+53","EE_ZONE_TYPE+54","EE_ZONE_TYPE+55","EE_ZONE_TYPE+56","EE_ZONE_TYPE+57","EE_ZONE_TYPE+58","EE_ZONE_TYPE+59","EE_ZONE_TYPE+60","EE_ZONE_TYPE+61","EE_ZONE_TYPE+62","EE_ZONE_TYPE+63"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","16":"17.Guard keybox","17":"18.Outdoor","19":"19.Interior-delay","18":"20.Gas CO","20":"21.Tamper","21":"22.Line Fail","22":"23.PSU Fail","23":"24.Panic","24":"25.Freezer Trbl","255":"N/A"}}],
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"roam enable","1":"roam disable"}}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text","0":"contact  ID"}}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[3032,[
+{"from":-1,"key":"EE_DURES_LOW","label":"Duress","type":"CODE","addr":273,"bits":16,"options":null,"default":"0000","sensitive":true,"base":"EE_DURES_LOW"}
+]],
+[3100,[
+{"from":"EE_TEL1"}
+]],
+[3103,[
+{"from":-1,"key":"EE_ACCOUNT_TEL2","label":"Receiver 2 Account No.","type":"ACCOUNT","addr":307,"bits":24,"default":"005678","sensitive":true,"base":"EE_ACCOUNT_TEL2"}
+]],
+[3163,[
+{"from":-1,"key":"PP_INSTALLER_DOWNLOAD_CODE","label":"Installer Download Code","addr":528,"default":"bbbb","base":"PP_INSTALLER_DOWNLOAD_CODE"}
+]]
+]}

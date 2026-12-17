@@ -1,0 +1,6 @@
+{"extends":"pmax_16_156","panel_type":16,"revision":154,"source":"PowerMaster-360R type 16 revision 154","title":"PM30 ver 18.0xx Rev2",
+"add":[
+[3817,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]]
+]}

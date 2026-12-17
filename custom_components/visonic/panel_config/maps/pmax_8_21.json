@@ -1,0 +1,26 @@
+{"extends":"pmax_8_18","panel_type":8,"revision":21,"source":"PowerMaster-30 type 8 revision 21","title":"PowerMaster-30 type 8 revision 21",
+"remove":[
+"EE_CONFIRM_ALARM_TIME",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM",
+"EE_SMS_REPORT",
+"EE_SMS_TEL1",
+"EE_SMS_TEL2",
+"EE_SMS_TEL3",
+"EE_SMS_TEL4"
+],
+"change":[
+[["EE_PRIVTEL1"],{"label":"Alarm Tel. number"}],
+[["EE_PRIVTEL2"],{"label":"1st Tel. No."}],
+[["EE_PRIVTEL3"],{"label":"2nd Tel. No."}],
+[["EE_PRIVTEL4"],{"label":"4rd Tel. No."}],
+[["EE_CAMERAS_IN_FIRE"],{"path":["COMMUNICATION SETTINGS","Motion Camera","Image On Demand"]}]
+],
+"add":[
+[2132,[
+{"from":"EE_SMS_REPORT"},
+{"from":"EE_SMS_TEL1"},
+{"from":"EE_SMS_TEL2"},
+{"from":"EE_SMS_TEL3"},
+{"from":"EE_SMS_TEL4"}
+]]
+]}

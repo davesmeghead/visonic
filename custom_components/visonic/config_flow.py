@@ -63,6 +63,7 @@ from .const import (
     FORM_PARAM13,
     FORM_PARAM14,
     FORM_PARAM15,
+    FORM_PARAM17,
     FORM_POWERLINK,
     FORM_SERIAL,
     TEXT_TITLE,
@@ -386,6 +387,11 @@ class VisonicHandler:
         """Parameters step 15."""
         return self._goto_next_step(user_input)
 
+    async def async_step_parameters17(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Parameters step 17, panel configuration (opt-in)."""
+        return self._goto_next_step(user_input)
 
 @HANDLERS.register(DOMAIN)
 class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
@@ -914,6 +920,9 @@ class VisonicOptionsFlowHandler(VisonicHandler, OptionsFlow):
                     return self.async_abort(reason=TRANSLATE_ABORT_EMULATION_MODE)
                 # Start the editing sequence of forms
                 self.step_sequence = self._create_step_sequence(cem, True)
+                if t == DeviceType.ETHERNET and self.step_sequence:
+                    # Panel configuration, through the same TCP serial bridge
+                    self.step_sequence.append(FORM_PARAM17)
                 if len(self.step_sequence) > 0:
                     return self._goto_next_step()
 

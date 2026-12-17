@@ -1,0 +1,16 @@
+{"extends":"pmax_8_52","panel_type":8,"revision":59,"source":"PowerMaster-30 type 8 revision 59","title":"PowerMaster-30 type 8 revision 59",
+"remove":[
+"EE_PRIVATE_REPORT",
+"EE_PRIVTEL1",
+"EE_PRIVTEL2",
+"EE_PRIVTEL3",
+"EE_PRIVTEL4",
+"EE_PRV_DIAL_ATT",
+"EE_FLAGS7_TWO_WAY_VOICE",
+"EE_FLAGS9_DIALER_ALL_PHONES",
+"EE_SMS_REPORT",
+"EE_SMS_TEL1",
+"EE_SMS_TEL2",
+"EE_SMS_TEL3",
+"EE_SMS_TEL4"
+]}

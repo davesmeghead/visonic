@@ -132,3 +132,164 @@ alarm_sensor_image:
           max: 5
           step: 1
           mode: slider
+
+panel_config_refresh:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+    scope:
+      required: false
+      example: "enabled"
+      default: "enabled"
+      selector:
+        select:
+          options:
+            - "enabled"
+            - "all-zone-settings"
+
+panel_config_get:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+    key:
+      required: false
+      example: "EE_ZONE_CHIME"
+      selector:
+        text:
+    zone:
+      required: false
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 64
+          step: 1
+          mode: box
+
+panel_config_set:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+    key:
+      required: true
+      example: "EE_ZONE_CHIME"
+      selector:
+        text:
+    value:
+      required: true
+      example: "melody-chime"
+      selector:
+        text:
+    zone:
+      required: false
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 64
+          step: 1
+          mode: box
+
+panel_config_dump:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+
+panel_enrol_device:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+    enrol_id:
+      required: true
+      example: "104-6329"
+      selector:
+        text:
+    zone:
+      required: true
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 64
+          step: 1
+          mode: box
+    zone_type:
+      required: false
+      example: "Perimeter"
+      selector:
+        text:
+    location:
+      required: false
+      example: "Front door"
+      selector:
+        text:
+    chime:
+      required: false
+      example: "melody-chime"
+      selector:
+        text:
+    partitions:
+      required: false
+      example: "[1]"
+      selector:
+        select:
+          multiple: true
+          options:
+            - "1"
+            - "2"
+            - "3"
+
+panel_remove_device:
+  fields:
+    entity_id:
+      required: true
+      example: 'alarm_control_panel.visonic_alarm'
+      selector:
+        entity:
+          integration: visonic
+          domain: alarm_control_panel
+    kind:
+      required: true
+      example: "zone"
+      selector:
+        select:
+          options:
+            - "zone"
+            - "keyfob"
+            - "keypad"
+            - "siren"
+            - "pendant"
+    number:
+      required: true
+      example: 5
+      selector:
+        number:
+          min: 1
+          max: 64
+          step: 1
+          mode: box

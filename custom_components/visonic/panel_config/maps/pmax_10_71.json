@@ -1,0 +1,17 @@
+{"extends":"pmax_10_64","panel_type":10,"revision":71,"source":"PowerMaster-33 type 10 revision 71","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_OPERATION_MODE",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM"
+],
+"change":[
+[["EE_STROBE_TIMER"],{"options":{"5":"5 minutes","10":"10 minutes","20":"20 minutes","40":"40 minutes","60":"60 minutes"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME"],{"path":["PANEL DEFINITION"]}]
+],
+"add":[
+[2847,[
+{"from":-1,"key":"EE_USER_PERMIT","label":"User Permit","addr":276,"options":{"0":"disable","1":"enable"},"base":"EE_USER_PERMIT"}
+]],
+[2904,[
+{"from":"EE_FLAGS9_REPORT_CONFIRM_ALARM","path":["COMMUNICATION SETTINGS","Central Station Reporting"]}
+]]
+]}

@@ -1,0 +1,13 @@
+{"extends":"pmax_8_147","panel_type":8,"revision":143,"source":"PowerMaster-30 type 8 revision 143","title":"PM30 ver 18.0xx Rev2",
+"change":[
+[["EE_STROBE_TIMER"],{"options":{"5":"5 minutes","10":"10 minutes","20":"20 minutes","40":"40 minutes","60":"60 minutes"}}],
+[["EE_GPRS_REPORT_ENABLE","EE_GSM_REPORT_ENABLE","EE_SMS_REPORT_ENABLE","EE_CELL_NET_APN","EE_CELL_NET_USER_CODE","EE_CELL_NET_PASS","EE_PIN_CODE_NUMBER","EE_FORCE_HOME_NETWORK","EE_FLAGS9","EE_COMM_FLAGS","EE_GSM_NETWORK_TYPE"],{"path":["COMMUNICATION SETTINGS","CELLULAR"]}],
+[["EE_GSM_AUTO_TEST"],{"label":"CELL Keep Alive","path":["COMMUNICATION SETTINGS","CELLULAR"]}],
+[["EE_GSM_FAIL_TIMEOUT"],{"label":"CELL FAIL"}],
+[["EE_BBA_LINE_FAIL_REPORT"],{"label":"BROADBANDL FAIL"}]
+],
+"add":[
+[3045,[
+{"from":-1,"key":"EE_USER_PERMIT","label":"User Permit","addr":276,"options":{"0":"disable","1":"enable"},"base":"EE_USER_PERMIT"}
+]]
+]}

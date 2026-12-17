@@ -1,0 +1,5 @@
+{"extends":"pmax_7_55","panel_type":7,"revision":50,"source":"PowerMaster-10 type 7 revision 50","title":"PowerMaster-10 type 7 revision 50",
+"change":[
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2"],{"options":{"0":"0 seconds","15":"15 seconds","30":"30 seconds","40":"40 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"}}],
+[["EE_EXIT_DELAY"],{"options":{"30":"30 seconds","60":"60 seconds","100":"100 seconds","120":"120 seconds","180":"3 minutes","240":"4 minutes"}}]
+]}

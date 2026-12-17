@@ -1,0 +1,50 @@
+{"extends":"pmax_13_171","panel_type":16,"revision":171,"source":"PowerMaster-360R type 16 revision 171","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS8_TROUBLE_BEEP_MODE",
+"EE_FLAGS5_EN_NOT_READY_WHEN_INACTIVE",
+"EE_ABORT_TIME#2",
+"EE_ALARM_CANCEL_TIME#2",
+"EE_RESET_OPTION"
+],
+"change":[
+[["EE_FLAGS7_BACK_LIGHT","EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"show":true}],
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"modem roam enable","1":"roam disable","2":"manual roam en","3":"lock network"}}],
+[["EE_GSM_AUTO_TEST"],{"label":"GSM Keep Alive"}],
+[["EE_GSM_FAIL_TIMEOUT"],{"label":"CELL Failure Report"}],
+[["EE_KEYFOBS_AUX_A+0","EE_KEYFOBS_AUX_A+1","EE_KEYFOBS_AUX_A+2","EE_KEYFOBS_AUX_A+3","EE_KEYFOBS_AUX_A+4","EE_KEYFOBS_AUX_A+5","EE_KEYFOBS_AUX_A+6","EE_KEYFOBS_AUX_A+7","EE_KEYFOBS_AUX_A+8","EE_KEYFOBS_AUX_A+9","EE_KEYFOBS_AUX_A+10","EE_KEYFOBS_AUX_A+11","EE_KEYFOBS_AUX_A+12","EE_KEYFOBS_AUX_A+13","EE_KEYFOBS_AUX_A+14","EE_KEYFOBS_AUX_A+15","EE_KEYFOBS_AUX_A+16","EE_KEYFOBS_AUX_A+17","EE_KEYFOBS_AUX_A+18","EE_KEYFOBS_AUX_A+19","EE_KEYFOBS_AUX_A+20","EE_KEYFOBS_AUX_A+21","EE_KEYFOBS_AUX_A+22","EE_KEYFOBS_AUX_A+23","EE_KEYFOBS_AUX_A+24","EE_KEYFOBS_AUX_A+25","EE_KEYFOBS_AUX_A+26","EE_KEYFOBS_AUX_A+27","EE_KEYFOBS_AUX_A+28","EE_KEYFOBS_AUX_A+29","EE_KEYFOBS_AUX_A+30","EE_KEYFOBS_AUX_A+31"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","2":"Arm Instant","0":"Not Used","4":"PGM ACTION"}}],
+[["EE_KEYPADS_BUTTON_STAR+0","EE_KEYPADS_BUTTON_STAR+1","EE_KEYPADS_BUTTON_STAR+2","EE_KEYPADS_BUTTON_STAR+3","EE_KEYPADS_BUTTON_STAR+4","EE_KEYPADS_BUTTON_STAR+5","EE_KEYPADS_BUTTON_STAR+6","EE_KEYPADS_BUTTON_STAR+7","EE_KEYPADS_BUTTON_STAR+8","EE_KEYPADS_BUTTON_STAR+9","EE_KEYPADS_BUTTON_STAR+10","EE_KEYPADS_BUTTON_STAR+11","EE_KEYPADS_BUTTON_STAR+12","EE_KEYPADS_BUTTON_STAR+13","EE_KEYPADS_BUTTON_STAR+14","EE_KEYPADS_BUTTON_STAR+15","EE_KEYPADS_BUTTON_STAR+16","EE_KEYPADS_BUTTON_STAR+17","EE_KEYPADS_BUTTON_STAR+18","EE_KEYPADS_BUTTON_STAR+19","EE_KEYPADS_BUTTON_STAR+20","EE_KEYPADS_BUTTON_STAR+21","EE_KEYPADS_BUTTON_STAR+22","EE_KEYPADS_BUTTON_STAR+23","EE_KEYPADS_BUTTON_STAR+24","EE_KEYPADS_BUTTON_STAR+25","EE_KEYPADS_BUTTON_STAR+26","EE_KEYPADS_BUTTON_STAR+27","EE_KEYPADS_BUTTON_STAR+28","EE_KEYPADS_BUTTON_STAR+29","EE_KEYPADS_BUTTON_STAR+30","EE_KEYPADS_BUTTON_STAR+31"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","0":"Not Used","4":"PGM ACTION"}}]
+],
+"add":[
+[4167,[
+{"from":"EE_FLAGS6_EXIT_MODE"}
+]],
+[4172,[
+{"from":"EE_FLAGS8_TROUBLE_BEEP_MODE","show":true}
+]],
+[4178,[
+{"from":"EE_FLAGS5_EN_NOT_READY_WHEN_INACTIVE"}
+]],
+[4187,[
+{"from":-1,"key":"EE_DURES_LOW","label":"Duress","type":"CODE","addr":273,"bits":16,"bitoff":0,"options":null,"default":"0000","sensitive":true,"base":"EE_DURES_LOW"},
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[4203,[
+{"from":-1,"key":"EE_FLAGS8_PIEZO_SIREN","label":"Panel Siren","type":"BITS","addr":284,"bits":1,"bitoff":5,"options":{"1":"ON","0":"OFF"},"base":"EE_FLAGS8_PIEZO_SIREN"}
+]],
+[4218,[
+{"from":-1,"key":"EE_REQUEST_OPERATOR","label":"REQUEST OPERATOR","type":"PIN","addr":2178,"bits":24,"options":null,"default":"ffffff","sensitive":true,"base":"EE_REQUEST_OPERATOR"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_1","label":"OPERATOR #1","path":["COMMUNICATION SETTINGS","CELLULAR","OP. BLACK LIST"],"addr":2181,"base":"EE_BLACK_OPERATOR_1"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_2","label":"OPERATOR #2","addr":2184,"base":"EE_BLACK_OPERATOR_2"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_3","label":"OPERATOR #3","addr":2187,"base":"EE_BLACK_OPERATOR_3"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_4","label":"OPERATOR #4","addr":2190,"base":"EE_BLACK_OPERATOR_4"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_5","label":"OPERATOR #5","addr":2193,"base":"EE_BLACK_OPERATOR_5"}
+]],
+[4795,[
+{"from":-1,"key":"EE_KP_BEEPS_VOL_LEVEL","label":"KP beeps vol.","path":["USER SETTINGS","Volume Control"],"addr":757,"options":{"3":"MAX","2":"MID","1":"MIN","0":"OFF"},"base":"EE_KP_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CHIME_SIGNAL_VOL_LEVEL","label":"Chime signal vol","addr":758,"base":"EE_CHIME_SIGNAL_VOL_LEVEL"},
+{"from":-1,"key":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL","label":"Exit/Entry beeps","addr":759,"base":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CONFIRM_BEEPS_VOL_LEVEL","label":"Confirm.beeps v.","addr":760,"base":"EE_CONFIRM_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_TROUBLE_BEEPS_VOL_LEVEL","label":"Trouble beeps v.","addr":761,"base":"EE_TROUBLE_BEEPS_VOL_LEVEL"}
+]]
+]}

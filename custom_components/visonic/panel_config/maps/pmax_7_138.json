@@ -1,0 +1,193 @@
+{"extends":"pmax_7_127","panel_type":7,"revision":138,"source":"PowerMaster-10 type 7 revision 138","title":"PM10 ver 18.0xx Rev2","rf_classes":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"11":{"prefix":"161","name":"Glass Break Smart"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"rf_classes_by_kind":{"zone":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"11":{"prefix":"161","name":"Glass Break Smart"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"keyfob":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"300","name":"keyfob"},"2":{"prefix":"301","name":"keyfob arm led"},"3":{"prefix":null,"name":"keyfob arming station"},"255":{"prefix":null,"name":"Invalid Subtype"}},"pendant":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"320","name":"Panic Btn."},"3":{"prefix":"322","name":"2 Btn.Panic"},"255":{"prefix":null,"name":null}},"keypad":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"370","name":"Keypad 140"},"2":{"prefix":"371","name":"Prox keypad 141"},"5":{"prefix":"374","name":"KP160 (Arming Station)"},"6":{"prefix":"375","name":"KP250"},"255":{"prefix":null,"name":"Invalid Subtype"}},"siren":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"410","name":"Siren Outdoor"},"2":{"prefix":"400","name":"Siren Indoor"},"3":{"prefix":"411","name":"Siren Outdoor AC"},"255":{"prefix":null,"name":"Invalid Subtype"}}},
+"remove":[
+"EE_HOME_AUTO_SERVICE",
+"EE_KIDS_COME_HOME"
+],
+"change":[
+[["EE_ZONE_SUBTYPE+0","EE_ZONE_SUBTYPE+10","EE_ZONE_SUBTYPE+20","EE_ZONE_SUBTYPE+30","EE_ZONE_SUBTYPE+40","EE_ZONE_SUBTYPE+50","EE_ZONE_SUBTYPE+60","EE_ZONE_SUBTYPE+70","EE_ZONE_SUBTYPE+80","EE_ZONE_SUBTYPE+90","EE_ZONE_SUBTYPE+100","EE_ZONE_SUBTYPE+110","EE_ZONE_SUBTYPE+120","EE_ZONE_SUBTYPE+130","EE_ZONE_SUBTYPE+140","EE_ZONE_SUBTYPE+150","EE_ZONE_SUBTYPE+160","EE_ZONE_SUBTYPE+170","EE_ZONE_SUBTYPE+180","EE_ZONE_SUBTYPE+190","EE_ZONE_SUBTYPE+200","EE_ZONE_SUBTYPE+210","EE_ZONE_SUBTYPE+220","EE_ZONE_SUBTYPE+230","EE_ZONE_SUBTYPE+240","EE_ZONE_SUBTYPE+250","EE_ZONE_SUBTYPE+260","EE_ZONE_SUBTYPE+270","EE_ZONE_SUBTYPE+280","EE_ZONE_SUBTYPE+290"],{"options":{"0":"N/A","1":"Motion","2":"Motion_n_energy","3":"Curtain","4":"Motion_n_camera","5":"Glass Break","11":"Glass Break Smart","6":"Motion_v_am","7":"Motion Dual","8":"Motion Outdoor","10":"Outdoor Cam","21":"Smoke","22":"Smoke_n_heat","23":"Gas","24":"CO","25":"Flood","26":"Temperature","27":"None","28":"Flood + Probe","41":"Contact","42":"Contact Aux","43":"Universal","45":"Contact Vanish","53":"Shock+Aux.+Contact AM","51":"Shock+Aux.","52":"Shock+Contact G3","54":"Shock+Contact G2","254":"Wired Sensor","255":"Invalid Suptype"}}],
+[["EE_DET_TEMP_COLD0"],{"addr":52908}],
+[["EE_DET_TEMP_FREEZING 0"],{"addr":53038}],
+[["EE_DET_TEMP_COLD1"],{"addr":52909}],
+[["EE_DET_TEMP_FREEZING 1"],{"addr":53039}],
+[["EE_DET_TEMP_COLD2"],{"addr":52910}],
+[["EE_DET_TEMP_FREEZING 2"],{"addr":53040}],
+[["EE_DET_TEMP_COLD3"],{"addr":52911}],
+[["EE_DET_TEMP_FREEZING 3"],{"addr":53041}],
+[["EE_DET_TEMP_COLD4"],{"addr":52912}],
+[["EE_DET_TEMP_FREEZING 4"],{"addr":53042}],
+[["EE_DET_TEMP_COLD5"],{"addr":52913}],
+[["EE_DET_TEMP_FREEZING 5"],{"addr":53043}],
+[["EE_DET_TEMP_COLD6"],{"addr":52914}],
+[["EE_DET_TEMP_FREEZING 6"],{"addr":53044}],
+[["EE_DET_TEMP_COLD7"],{"addr":52915}],
+[["EE_DET_TEMP_FREEZING 7"],{"addr":53045}],
+[["EE_DET_TEMP_COLD8"],{"addr":52916}],
+[["EE_DET_TEMP_FREEZING 8"],{"addr":53046}],
+[["EE_DET_TEMP_COLD9"],{"addr":52917}],
+[["EE_DET_TEMP_FREEZING 9"],{"addr":53047}],
+[["EE_DET_TEMP_COLD10"],{"addr":52918}],
+[["EE_DET_TEMP_FREEZING 10"],{"addr":53048}],
+[["EE_DET_TEMP_COLD11"],{"addr":52919}],
+[["EE_DET_TEMP_FREEZING 11"],{"addr":53049}],
+[["EE_DET_TEMP_COLD12"],{"addr":52920}],
+[["EE_DET_TEMP_FREEZING 12"],{"addr":53050}],
+[["EE_DET_TEMP_COLD13"],{"addr":52921}],
+[["EE_DET_TEMP_FREEZING 13"],{"addr":53051}],
+[["EE_DET_TEMP_COLD14"],{"addr":52922}],
+[["EE_DET_TEMP_FREEZING 14"],{"addr":53052}],
+[["EE_DET_TEMP_COLD15"],{"addr":52923}],
+[["EE_DET_TEMP_FREEZING 15"],{"addr":53053}],
+[["EE_DET_TEMP_COLD16"],{"addr":52924}],
+[["EE_DET_TEMP_FREEZING 16"],{"addr":53054}],
+[["EE_DET_TEMP_COLD17"],{"addr":52925}],
+[["EE_DET_TEMP_FREEZING 17"],{"addr":53055}],
+[["EE_DET_TEMP_COLD18"],{"addr":52926}],
+[["EE_DET_TEMP_FREEZING 18"],{"addr":53056}],
+[["EE_DET_TEMP_COLD19"],{"addr":52927}],
+[["EE_DET_TEMP_FREEZING 19"],{"addr":53057}],
+[["EE_DET_TEMP_COLD20"],{"addr":52928}],
+[["EE_DET_TEMP_FREEZING 20"],{"addr":53058}],
+[["EE_DET_TEMP_COLD21"],{"addr":52929}],
+[["EE_DET_TEMP_FREEZING 21"],{"addr":53059}],
+[["EE_DET_TEMP_COLD22"],{"addr":52930}],
+[["EE_DET_TEMP_FREEZING 22"],{"addr":53060}],
+[["EE_DET_TEMP_COLD23"],{"addr":52931}],
+[["EE_DET_TEMP_FREEZING 23"],{"addr":53061}],
+[["EE_DET_TEMP_COLD24"],{"addr":52932}],
+[["EE_DET_TEMP_FREEZING 24"],{"addr":53062}],
+[["EE_DET_TEMP_COLD25"],{"addr":52933}],
+[["EE_DET_TEMP_FREEZING 25"],{"addr":53063}],
+[["EE_DET_TEMP_COLD26"],{"addr":52934}],
+[["EE_DET_TEMP_FREEZING 26"],{"addr":53064}],
+[["EE_DET_TEMP_COLD27"],{"addr":52935}],
+[["EE_DET_TEMP_FREEZING 27"],{"addr":53065}],
+[["EE_DET_TEMP_COLD28"],{"addr":52936}],
+[["EE_DET_TEMP_FREEZING 28"],{"addr":53066}],
+[["EE_DET_TEMP_COLD29"],{"addr":52937}],
+[["EE_DET_TEMP_FREEZING 29"],{"addr":53067}]
+],
+"add":[
+[48,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+0","label":"alarm led","addr":53103,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+0",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+0","label":"Self Test","addr":53881,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[94,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+1","label":"alarm led","addr":53104,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+10",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+1","label":"Self Test","addr":53882,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[140,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+2","label":"alarm led","addr":53105,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+20",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+2","label":"Self Test","addr":53883,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[186,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+3","label":"alarm led","addr":53106,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+30",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+3","label":"Self Test","addr":53884,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[232,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+4","label":"alarm led","addr":53107,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+40",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+4","label":"Self Test","addr":53885,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[278,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+5","label":"alarm led","addr":53108,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+50",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+5","label":"Self Test","addr":53886,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[324,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+6","label":"alarm led","addr":53109,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+60",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+6","label":"Self Test","addr":53887,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[370,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+7","label":"alarm led","addr":53110,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+70",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+7","label":"Self Test","addr":53888,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[416,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+8","label":"alarm led","addr":53111,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+80",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+8","label":"Self Test","addr":53889,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[462,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+9","label":"alarm led","addr":53112,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+90",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+9","label":"Self Test","addr":53890,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[508,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+10","label":"alarm led","addr":53113,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+100",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+10","label":"Self Test","addr":53891,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[554,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+11","label":"alarm led","addr":53114,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+110",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+11","label":"Self Test","addr":53892,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[600,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+12","label":"alarm led","addr":53115,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+120",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+12","label":"Self Test","addr":53893,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[646,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+13","label":"alarm led","addr":53116,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+130",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+13","label":"Self Test","addr":53894,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[692,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+14","label":"alarm led","addr":53117,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+140",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+14","label":"Self Test","addr":53895,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[738,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+15","label":"alarm led","addr":53118,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+150",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+15","label":"Self Test","addr":53896,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[784,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+16","label":"alarm led","addr":53119,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+160",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+16","label":"Self Test","addr":53897,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[830,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+17","label":"alarm led","addr":53120,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+170",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+17","label":"Self Test","addr":53898,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[876,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+18","label":"alarm led","addr":53121,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+180",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+18","label":"Self Test","addr":53899,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[922,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+19","label":"alarm led","addr":53122,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+190",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+19","label":"Self Test","addr":53900,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[968,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+20","label":"alarm led","addr":53123,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+200",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+20","label":"Self Test","addr":53901,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1014,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+21","label":"alarm led","addr":53124,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+210",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+21","label":"Self Test","addr":53902,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1060,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+22","label":"alarm led","addr":53125,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+220",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+22","label":"Self Test","addr":53903,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1106,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+23","label":"alarm led","addr":53126,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+230",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+23","label":"Self Test","addr":53904,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1152,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+24","label":"alarm led","addr":53127,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+240",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+24","label":"Self Test","addr":53905,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1198,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+25","label":"alarm led","addr":53128,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+250",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+25","label":"Self Test","addr":53906,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1244,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+26","label":"alarm led","addr":53129,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+260",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+26","label":"Self Test","addr":53907,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1290,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+27","label":"alarm led","addr":53130,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+270",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+27","label":"Self Test","addr":53908,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1336,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+28","label":"alarm led","addr":53131,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+280",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+28","label":"Self Test","addr":53909,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1382,[
+{"from":-1,"key":"EE_GLASS_BREAK_ALARM_LED+29","label":"alarm led","addr":53132,"options":{"0":"OFF","1":"ON"},"show_if":[["EE_ZONE_SUBTYPE+290",11]],"base":"EE_GLASS_BREAK_ALARM_LED"},
+{"from":-1,"key":"EE_DETECTOR_SELF_TEST_CONFIG+29","label":"Self Test","addr":53910,"options":{"0":"Disable","1":"Enable"},"base":"EE_DETECTOR_SELF_TEST_CONFIG"}
+]],
+[1418,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Battery type","addr":279,"options":{"0":"7.2V NiMH","1":"9.6V NiMH"},"base":"EE_BATTERY_CHARGE_CURRENT"}
+]]
+]}

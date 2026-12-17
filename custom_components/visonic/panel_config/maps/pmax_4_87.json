@@ -1,0 +1,25 @@
+{"extends":"pmax_4_70","panel_type":4,"revision":87,"source":"PowerMax Pro Part type 4 revision 87","title":"PowerMax Pro Part type 4 revision 87",
+"change":[
+[["EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"options":{"1":"enable  beeps","2":"off when home","0":"disable beeps","3":"OFF exit home"}}]
+],
+"add":[
+[295,[
+{"from":-1,"key":"EE_FLAGS9","label":"Transfer Protocol","type":"BITS","addr":285,"bits":1,"bitoff":3,"options":{"0":"TCP","1":"UDP"},"base":"EE_FLAGS9"}
+]],
+[670,[
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_TAMPER_TYPE ","label":"Tamper Type","path":["Define Arm Station","Arm Station 1"],"type":"BYTE","addr":3007,"bits":8,"bitoff":0,"options":{"0":"disable","3":"enable"},"show_if":[],"base":"EE_ASU_1_DEF_PARAMS_TAMPER_TYPE","device":null},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_SCREEN_SAVER","label":"Screen Saver","addr":3008,"options":{"0":"disable","1":"enable"},"base":"EE_ASU_1_DEF_PARAMS_SCREEN_SAVER"},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_AC_FAILURE","label":"Show AC FAILURE","addr":3009,"base":"EE_ASU_1_DEF_PARAMS_AC_FAILURE"},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_SUPERVISION","label":"Supervision","addr":3010,"base":"EE_ASU_1_DEF_PARAMS_SUPERVISION"},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_EXIT_ENTRY_BEEPS","label":"Exit-Entry Beeps","addr":3011,"options":{"0":"disable","2":"enable","1":"Off  when Home"},"base":"EE_ASU_1_DEF_PARAMS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_SOUNDER_VOLUME","label":"Sounder Volume","addr":3012,"options":{"0":"low","1":"middle","2":"high"},"base":"EE_ASU_1_DEF_PARAMS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_ASU_1_DEF_PARAMS_SHOW_MEM_TRBL","label":"Show MEM/TRBL","addr":3013,"options":{"0":"disable","1":"enable"},"base":"EE_ASU_1_DEF_PARAMS_SHOW_MEM_TRBL"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_TAMPER_TYPE ","label":"Tamper Type","path":["Define Arm Station","Arm Station 2"],"addr":3014,"options":{"0":"disable","3":"enable"},"base":"EE_ASU_2_DEF_PARAMS_TAMPER_TYPE"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_SCREEN_SAVER","label":"Screen Saver","addr":3015,"options":{"0":"disable","1":"enable"},"base":"EE_ASU_2_DEF_PARAMS_SCREEN_SAVER"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_AC_FAILURE","label":"Show AC FAILURE","addr":3016,"base":"EE_ASU_2_DEF_PARAMS_AC_FAILURE"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_SUPERVISION","label":"Supervision","addr":3017,"base":"EE_ASU_2_DEF_PARAMS_SUPERVISION"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_EXIT_ENTRY_BEEPS","label":"Exit-Entry Beeps","addr":3018,"options":{"0":"disable","2":"enable","1":"Off  when Home"},"base":"EE_ASU_2_DEF_PARAMS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_SOUNDER_VOLUME","label":"Sounder Volume","addr":3019,"options":{"0":"low","1":"middle","2":"high"},"base":"EE_ASU_2_DEF_PARAMS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_ASU_2_DEF_PARAMS_SHOW_MEM_TRBL","label":"Show MEM/TRBL","addr":3020,"options":{"0":"disable","1":"enable"},"base":"EE_ASU_2_DEF_PARAMS_SHOW_MEM_TRBL"}
+]]
+]}

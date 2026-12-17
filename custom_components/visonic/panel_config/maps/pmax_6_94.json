@@ -1,0 +1,17 @@
+{"extends":"pmax_6_92","panel_type":6,"revision":94,"source":"PowerMax Express type 6 revision 94","title":"PowerMax Express type 6 revision 94",
+"remove":[
+"EE_AREA_CODE",
+"EE_OUTSIDE_ACCESS_DIGIT",
+"EE_FLAGS9_DIALER_METHODE",
+"EE_DUAL_REPORTING_DEFIN",
+"EE_PSTN_RPRT_RETRY",
+"EE_LINE_FAIL_DELAY",
+"EE_UL_DL_TEL"
+],
+"change":[
+[["EE_GSM_AUTO_TEST"],{"path":["COMMUNICATION SETTINGS","GSM AUTO TEST"]}],
+[["EE_REP_PRIORITY_METHOD_1","EE_REP_PRIORITY_METHOD_2","EE_REP_PRIORITY_METHOD_3"],{"options":{"0":"disable","1":"cellular","2":"broadband"}}],
+[["EE_TEL1"],{"label":"C.S. GSM Receiver 1 Tel. No."}],
+[["EE_TEL2"],{"label":"C.S. GSM Receiver 2 Tel. No."}],
+[["EE_FLAGS9_DIALER_REMOTE_ACCESS","PP_DOWNLOAD_CODE","PP_INSTALLER_DOWNLOAD_CODE","EE_FLAGS6_DOWNLOAD_WHEN_ARM"],{"path":["COMMUNICATION SETTINGS","Central Station Reporting","GSM Up/Down"]}]
+]}

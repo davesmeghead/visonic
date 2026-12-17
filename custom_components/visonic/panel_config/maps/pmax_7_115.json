@@ -1,0 +1,188 @@
+{"extends":"pmax_13_115","panel_type":7,"revision":115,"source":"PowerMaster-10 type 7 revision 115","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"EE_BATTERY_CHARGE_CURRENT",
+"EE_H_AUTO_GPRS_ENABLE",
+"EE_IMAGE_ON_DEMAND",
+"EE_CAMERAS_IN_FIRE",
+"EE_UPLOAD_FILM_TO_PM",
+"EE_KIDS_COME_HOME",
+"EE_VIEW_ON_ALARM"
+],
+"change":[
+[["EE_ZONE_CHIME+0","EE_ZONE_CHIME+1","EE_ZONE_CHIME+2","EE_ZONE_CHIME+3","EE_ZONE_CHIME+4","EE_ZONE_CHIME+5","EE_ZONE_CHIME+6","EE_ZONE_CHIME+7","EE_ZONE_CHIME+8","EE_ZONE_CHIME+9","EE_ZONE_CHIME+10","EE_ZONE_CHIME+11","EE_ZONE_CHIME+12","EE_ZONE_CHIME+13","EE_ZONE_CHIME+14","EE_ZONE_CHIME+15","EE_ZONE_CHIME+16","EE_ZONE_CHIME+17","EE_ZONE_CHIME+18","EE_ZONE_CHIME+19","EE_ZONE_CHIME+20","EE_ZONE_CHIME+21","EE_ZONE_CHIME+22","EE_ZONE_CHIME+23","EE_ZONE_CHIME+24","EE_ZONE_CHIME+25","EE_ZONE_CHIME+26","EE_ZONE_CHIME+27","EE_ZONE_CHIME+28","EE_ZONE_CHIME+29"],{"options":{"0":"chime OFF","1":"melody-chime"}}],
+[["EE_FLAGS8_TROUBLE_BEEP_MODE","EE_FLAGS7_BACK_LIGHT","EE_FLAGS6_SIREN_WHENLINE_FAILER","EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3","EE_GPRS_REPORT_ENABLE","EE_GSM_REPORT_ENABLE"],{"show":true}],
+[["EE_REP_PRIORITY_METHOD_1"],{"options":{"1":"cellular","2":"broadband","3":"PSTN","0":"disable"}}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","1":"PSTN & broadband","2":"PSTN & cellular"}}],
+[["EE_FLAGS9_DIALER_REMOTE_ACCESS","PP_DOWNLOAD_CODE","PP_INSTALLER_DOWNLOAD_CODE"],{"path":["COMMUNICATION SETTINGS","UP/Download","PSTN Up/Down"]}],
+[["EE_FLAGS6_DOWNLOAD_WHEN_ARM"],{"label":"Upload Option","path":["COMMUNICATION SETTINGS","UP/Download","PSTN Up/Down"]}],
+[["EE_KEYFOBS_AUX_A+0","EE_KEYFOBS_AUX_A+1","EE_KEYFOBS_AUX_A+2","EE_KEYFOBS_AUX_A+3","EE_KEYFOBS_AUX_A+4","EE_KEYFOBS_AUX_A+5","EE_KEYFOBS_AUX_A+6","EE_KEYFOBS_AUX_A+7"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","2":"Arm Instant","0":"Not Used"}}],
+[["EE_KEYPADS_BUTTON_STAR+0","EE_KEYPADS_BUTTON_STAR+1","EE_KEYPADS_BUTTON_STAR+2","EE_KEYPADS_BUTTON_STAR+3","EE_KEYPADS_BUTTON_STAR+4","EE_KEYPADS_BUTTON_STAR+5","EE_KEYPADS_BUTTON_STAR+6","EE_KEYPADS_BUTTON_STAR+7"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","0":"Not Used"}}]
+],
+"add":[
+[1341,[
+{"from":-1,"key":"EE_FLAGS8_PIEZO_SIREN","label":"Panel Siren","type":"BITS","addr":284,"bits":1,"bitoff":5,"options":{"1":"ON","0":"OFF"},"default":null,"sensitive":false,"base":"EE_FLAGS8_PIEZO_SIREN"}
+]],
+[1400,[
+{"from":-1,"key":"EE_AREA_CODE","label":"Area Code","path":["COMMUNICATION SETTINGS","PSTN/GSM"],"type":"PIN","addr":371,"bits":24,"bitoff":0,"options":null,"default":"ffffff","sensitive":true,"base":"EE_AREA_CODE"},
+{"from":-1,"key":"EE_OUTSIDE_ACCESS_DIGIT","label":"Outside Access Digit (Line Prefix)","addr":374,"bits":4,"default":"ff","base":"EE_OUTSIDE_ACCESS_DIGIT"},
+{"from":-1,"key":"EE_FLAGS9_DIALER_METHODE","label":"Dialing Method","type":"BITS","addr":285,"bits":1,"options":{"0":"tone (dtmf)","1":"pulse"},"default":null,"sensitive":false,"base":"EE_FLAGS9_DIALER_METHODE"}
+]],
+[1417,[
+{"from":-1,"key":"EE_REP_PRIORITY_METHOD_2","label":"2nd Method","addr":944,"base":"EE_REP_PRIORITY_METHOD_2"},
+{"from":-1,"key":"EE_REP_PRIORITY_METHOD_3","label":"3rd Method","addr":945,"base":"EE_REP_PRIORITY_METHOD_3"}
+]],
+[1422,[
+{"from":-1,"key":"EE_TEL1","label":"Receiver 1 Tel. No.","type":"PHONE","addr":288,"bits":64,"default":"ffffffffffffffff","sensitive":false,"base":"EE_TEL1"},
+{"from":-1,"key":"EE_TEL2","label":"Receiver 2 Tel. No.","addr":299,"base":"EE_TEL2"}
+]],
+[1428,[
+{"from":-1,"key":"EE_CS_PROTOCOL","label":"Report Format","type":"BYTE","addr":363,"bits":8,"options":{"0":"contact  ID","1":"SIA","4":"Scancom","5":"SIA text"},"default":null,"base":"EE_CS_PROTOCOL"},
+{"from":-1,"key":"EE_PSTN_RPRT_RETRY","label":"PSTN Report Retry","addr":946,"options":{"2":"2 attempts","4":"4 attempts","8":"8 attempts","12":"12 attempts","16":"16 attempts"},"base":"EE_PSTN_RPRT_RETRY"}
+]],
+[1438,[
+{"from":-1,"key":"EE_LINE_FAIL_DELAY","label":"PSTN Failure Report","path":["COMMUNICATION SETTINGS","Central Station Reporting","Communication Failure Report"],"addr":375,"options":{"0":"do not report","1":"report immediately","5":"after 5 min","30":"after 30 min","60":"after 60 min","180":"after 180 min"},"base":"EE_LINE_FAIL_DELAY"}
+]],
+[1440,[
+{"from":-1,"key":"EE_PRIVATE_REPORT","label":"Voice Reported To Private","path":["COMMUNICATION SETTINGS","Private Reporting","Voice Report"],"addr":361,"options":{"3":"alarms+alerts","1":"alarms","2":"alerts","0":"disable report"},"base":"EE_PRIVATE_REPORT"},
+{"from":-1,"key":"EE_PRIVTEL1","label":"1st Tel. No.","type":"PHONE","addr":310,"bits":64,"options":null,"default":"ffffffffffffffff","base":"EE_PRIVTEL1"},
+{"from":-1,"key":"EE_PRIVTEL2","label":"2nd Tel. No.","addr":318,"base":"EE_PRIVTEL2"},
+{"from":-1,"key":"EE_PRIVTEL3","label":"3rd Tel. No.","addr":326,"base":"EE_PRIVTEL3"},
+{"from":-1,"key":"EE_PRIVTEL4","label":"4th Tel. No.","addr":334,"base":"EE_PRIVTEL4"},
+{"from":-1,"key":"EE_PRV_DIAL_ATT","label":"Private Telephone Dialing Attempts","type":"BYTE","addr":365,"bits":8,"options":{"1":"1 attempt","2":"2 attempts","3":"3 attempts","4":"4 attempts"},"default":null,"base":"EE_PRV_DIAL_ATT"},
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"1":"enable two-way","0":"disable two-way"},"show":false,"base":"EE_FLAGS7_TWO_WAY_VOICE"},
+{"from":-1,"key":"EE_FLAGS9_DIALER_ALL_PHONES","label":"Private Telephone Acknowledge","addr":285,"bitoff":1,"options":{"0":"by single ack","1":"by all ack"},"show":true,"base":"EE_FLAGS9_DIALER_ALL_PHONES"}
+]],
+[1473,[
+{"from":"EE_IMAGE_ON_DEMAND"},
+{"from":"EE_CAMERAS_IN_FIRE"},
+{"from":"EE_UPLOAD_FILM_TO_PM"},
+{"from":"EE_KIDS_COME_HOME"},
+{"from":"EE_VIEW_ON_ALARM"}
+]],
+[1487,[
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Define Outputs","Define PGM"],"type":"BYTE","addr":681,"bits":8,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"default":null,"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":537,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":553,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":569,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":585,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By Memory","addr":601,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":617,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":633,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":649,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":665,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":697,"options":null,"min":0,"max":30,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":698,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":699,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":280,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by SIREN","type":"BYTE","addr":746,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON/OFF by SIREN"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"PP_X10_START_HOUR_MIN","label":"Lockout Time Start- hh:mm","path":["Define Outputs","Lockout Time"],"type":"TIME","addr":532,"bits":16,"options":null,"default":"07:00","base":"PP_X10_START_HOUR_MIN"},
+{"from":-1,"key":"PP_X10_STOP_HOUR_MIN","label":"Lockout Time Stop-  hh:mm","addr":534,"default":"19:00","base":"PP_X10_STOP_HOUR_MIN"},
+{"from":-1,"key":"EE_PGM_5_OPTION","label":"PGM-5 Option","path":["Define Outputs","External PGM"],"type":"BYTE","addr":486,"bits":8,"options":{"1":"Enabled","0":"Disabled"},"default":null,"base":"EE_PGM_5_OPTION"},
+{"from":-1,"key":"EE_VOICE_OPTIONS","label":"Set Voice Option","path":["USER SETTINGS","Volume Control"],"addr":763,"options":{"1":"enable prompts","0":"disable prompts"},"show":false,"base":"EE_VOICE_OPTIONS"},
+{"from":-1,"key":"EE_KP_BEEPS_VOL_LEVEL","label":"KP beeps vol.","addr":757,"options":{"3":"MAX","2":"MID","1":"MIN","0":"OFF"},"show":true,"base":"EE_KP_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CHIME_SIGNAL_VOL_LEVEL","label":"Chime signal vol","addr":758,"base":"EE_CHIME_SIGNAL_VOL_LEVEL"},
+{"from":-1,"key":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL","label":"Exit/Entry beeps","addr":759,"base":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CONFIRM_BEEPS_VOL_LEVEL","label":"Confirm.beeps v.","addr":760,"base":"EE_CONFIRM_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_TROUBLE_BEEPS_VOL_LEVEL","label":"Trouble beeps v.","addr":761,"base":"EE_TROUBLE_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_VOICE_VOLUME_VOL_LEVEL","label":"Voice volume","addr":762,"show":false,"base":"EE_VOICE_VOLUME_VOL_LEVEL"}
+]],
+[1610,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+0","label":"Functionality","addr":51983,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+0",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1619,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+1","label":"Functionality","addr":51984,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+10",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1628,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+2","label":"Functionality","addr":51985,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+20",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1637,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+3","label":"Functionality","addr":51986,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+30",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1646,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+4","label":"Functionality","addr":51987,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+40",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1655,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+5","label":"Functionality","addr":51988,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+50",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1664,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+6","label":"Functionality","addr":51989,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+60",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1673,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+7","label":"Functionality","addr":51990,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+70",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1682,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+8","label":"Functionality","addr":51991,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+80",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1691,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+9","label":"Functionality","addr":51992,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+90",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1700,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+10","label":"Functionality","addr":51993,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+100",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1709,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+11","label":"Functionality","addr":51994,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+110",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1718,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+12","label":"Functionality","addr":51995,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+120",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1727,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+13","label":"Functionality","addr":51996,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+130",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1736,[
+{"from":-1,"key":"EE_PEND_BUTTON_FUNC+14","label":"Functionality","addr":51997,"options":{"0":"Arm/Disarm","1":"PGM On/Off"},"show_if":[["EE_PEND_SUBTYPE+140",3]],"base":"EE_PEND_BUTTON_FUNC"}
+]],
+[1925,[
+{"from":-1,"key":"EE_SIREN_PARTITON+4+0","label":"Partition 1","path":["Wireless Devices","Siren Params 5","Siren Partition"],"type":"BITS","addr":58228,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":5}},
+{"from":-1,"key":"EE_SIREN_PARTITON+4+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+4+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"},
+{"from":-1,"key":"EE_SIREN_RFID+40","label":"Rf-id#","path":["Wireless Devices","Siren Params 5"],"type":"RFID","addr":46858,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46863},
+{"from":-1,"key":"EE_SIREN_ENROLLED+40","label":"Enrolled","type":"BITS","addr":46867,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll","3":"In enrolling proccess"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+40","label":"Subtype","type":"BYTE","addr":46863,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"},
+{"from":-1,"key":"EE_SIRENS_STROB_ALARM+4","label":"strobe alarm","addr":52076,"options":{"0":"Disabled","1":"Until Disarmed","2":"Timer limited"},"show_if":[["EE_SIREN_SUBTYPE+40",1],["EE_SIREN_SUBTYPE+40",2],["EE_SIREN_SUBTYPE+40",3]],"base":"EE_SIRENS_STROB_ALARM"},
+{"from":-1,"key":"EE_SIRENS_EXIT_ENTRY_BEEPS+4","label":"exit-entry beeps","addr":52085,"options":{"1":"ON","0":"OFF","2":"OFF @ Home"},"base":"EE_SIRENS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_SIRENS_SQUAWK+4","label":"squawk","addr":52094,"options":{"0":"Disabled","1":"Sounder only","2":"Strobe only","3":"Sounder+Strobe"},"base":"EE_SIRENS_SQUAWK"},
+{"from":-1,"key":"EE_SIRENS_SOUNDER_VOLUME+4","label":"sounder volume","addr":52103,"options":{"1":"Minimum","2":"Medium","3":"Maximum"},"base":"EE_SIRENS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_SIRENS_ACTIVITY_LED+4","label":"activity led","addr":52112,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+40",1],["EE_SIREN_SUBTYPE+40",3]],"base":"EE_SIRENS_ACTIVITY_LED"},
+{"from":-1,"key":"EE_SIRENS_AC_POWER_CONNECT+4","label":"ac power","addr":52121,"options":{"1":"Connected to AC","0":"NOT Connected"},"show_if":[["EE_SIREN_SUBTYPE+40",3]],"base":"EE_SIRENS_AC_POWER_CONNECT"},
+{"from":-1,"key":"EE_SIRENS_AUTO_TAMPER_ALARM+4","label":"auto tamper alrm","addr":52139,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+40",1],["EE_SIREN_SUBTYPE+40",2],["EE_SIREN_SUBTYPE+40",3]],"base":"EE_SIRENS_AUTO_TAMPER_ALARM"},
+{"from":-1,"key":"EE_SIREN_PARTITON+5+0","label":"Partition 1","path":["Wireless Devices","Siren Params 6","Siren Partition"],"type":"BITS","addr":58229,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":6}},
+{"from":-1,"key":"EE_SIREN_PARTITON+5+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+5+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"},
+{"from":-1,"key":"EE_SIREN_RFID+50","label":"Rf-id#","path":["Wireless Devices","Siren Params 6"],"type":"RFID","addr":46868,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46873},
+{"from":-1,"key":"EE_SIREN_ENROLLED+50","label":"Enrolled","type":"BITS","addr":46877,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll","3":"In enrolling proccess"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+50","label":"Subtype","type":"BYTE","addr":46873,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"},
+{"from":-1,"key":"EE_SIRENS_STROB_ALARM+5","label":"strobe alarm","addr":52077,"options":{"0":"Disabled","1":"Until Disarmed","2":"Timer limited"},"show_if":[["EE_SIREN_SUBTYPE+50",1],["EE_SIREN_SUBTYPE+50",2],["EE_SIREN_SUBTYPE+50",3]],"base":"EE_SIRENS_STROB_ALARM"},
+{"from":-1,"key":"EE_SIRENS_EXIT_ENTRY_BEEPS+5","label":"exit-entry beeps","addr":52086,"options":{"1":"ON","0":"OFF","2":"OFF @ Home"},"base":"EE_SIRENS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_SIRENS_SQUAWK+5","label":"squawk","addr":52095,"options":{"0":"Disabled","1":"Sounder only","2":"Strobe only","3":"Sounder+Strobe"},"base":"EE_SIRENS_SQUAWK"},
+{"from":-1,"key":"EE_SIRENS_SOUNDER_VOLUME+5","label":"sounder volume","addr":52104,"options":{"1":"Minimum","2":"Medium","3":"Maximum"},"base":"EE_SIRENS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_SIRENS_ACTIVITY_LED+5","label":"activity led","addr":52113,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+50",1],["EE_SIREN_SUBTYPE+50",3]],"base":"EE_SIRENS_ACTIVITY_LED"},
+{"from":-1,"key":"EE_SIRENS_AC_POWER_CONNECT+5","label":"ac power","addr":52122,"options":{"1":"Connected to AC","0":"NOT Connected"},"show_if":[["EE_SIREN_SUBTYPE+50",3]],"base":"EE_SIRENS_AC_POWER_CONNECT"},
+{"from":-1,"key":"EE_SIRENS_AUTO_TAMPER_ALARM+5","label":"auto tamper alrm","addr":52140,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+50",1],["EE_SIREN_SUBTYPE+50",2],["EE_SIREN_SUBTYPE+50",3]],"base":"EE_SIRENS_AUTO_TAMPER_ALARM"},
+{"from":-1,"key":"EE_SIREN_PARTITON+6+0","label":"Partition 1","path":["Wireless Devices","Siren Params 7","Siren Partition"],"type":"BITS","addr":58230,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":7}},
+{"from":-1,"key":"EE_SIREN_PARTITON+6+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+6+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"},
+{"from":-1,"key":"EE_SIREN_RFID+60","label":"Rf-id#","path":["Wireless Devices","Siren Params 7"],"type":"RFID","addr":46878,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46883},
+{"from":-1,"key":"EE_SIREN_ENROLLED+60","label":"Enrolled","type":"BITS","addr":46887,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll","3":"In enrolling proccess"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+60","label":"Subtype","type":"BYTE","addr":46883,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"},
+{"from":-1,"key":"EE_SIRENS_STROB_ALARM+6","label":"strobe alarm","addr":52078,"options":{"0":"Disabled","1":"Until Disarmed","2":"Timer limited"},"show_if":[["EE_SIREN_SUBTYPE+60",1],["EE_SIREN_SUBTYPE+60",2],["EE_SIREN_SUBTYPE+60",3]],"base":"EE_SIRENS_STROB_ALARM"},
+{"from":-1,"key":"EE_SIRENS_EXIT_ENTRY_BEEPS+6","label":"exit-entry beeps","addr":52087,"options":{"1":"ON","0":"OFF","2":"OFF @ Home"},"base":"EE_SIRENS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_SIRENS_SQUAWK+6","label":"squawk","addr":52096,"options":{"0":"Disabled","1":"Sounder only","2":"Strobe only","3":"Sounder+Strobe"},"base":"EE_SIRENS_SQUAWK"},
+{"from":-1,"key":"EE_SIRENS_SOUNDER_VOLUME+6","label":"sounder volume","addr":52105,"options":{"1":"Minimum","2":"Medium","3":"Maximum"},"base":"EE_SIRENS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_SIRENS_ACTIVITY_LED+6","label":"activity led","addr":52114,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+60",1],["EE_SIREN_SUBTYPE+60",3]],"base":"EE_SIRENS_ACTIVITY_LED"},
+{"from":-1,"key":"EE_SIRENS_AC_POWER_CONNECT+6","label":"ac power","addr":52123,"options":{"1":"Connected to AC","0":"NOT Connected"},"show_if":[["EE_SIREN_SUBTYPE+60",3]],"base":"EE_SIRENS_AC_POWER_CONNECT"},
+{"from":-1,"key":"EE_SIRENS_AUTO_TAMPER_ALARM+6","label":"auto tamper alrm","addr":52141,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+60",1],["EE_SIREN_SUBTYPE+60",2],["EE_SIREN_SUBTYPE+60",3]],"base":"EE_SIRENS_AUTO_TAMPER_ALARM"},
+{"from":-1,"key":"EE_SIREN_PARTITON+7+0","label":"Partition 1","path":["Wireless Devices","Siren Params 8","Siren Partition"],"type":"BITS","addr":58231,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":8}},
+{"from":-1,"key":"EE_SIREN_PARTITON+7+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+7+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"},
+{"from":-1,"key":"EE_SIREN_RFID+70","label":"Rf-id#","path":["Wireless Devices","Siren Params 8"],"type":"RFID","addr":46888,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46893},
+{"from":-1,"key":"EE_SIREN_ENROLLED+70","label":"Enrolled","type":"BITS","addr":46897,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll","3":"In enrolling proccess"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+70","label":"Subtype","type":"BYTE","addr":46893,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"},
+{"from":-1,"key":"EE_SIRENS_STROB_ALARM+7","label":"strobe alarm","addr":52079,"options":{"0":"Disabled","1":"Until Disarmed","2":"Timer limited"},"show_if":[["EE_SIREN_SUBTYPE+70",1],["EE_SIREN_SUBTYPE+70",2],["EE_SIREN_SUBTYPE+70",3]],"base":"EE_SIRENS_STROB_ALARM"},
+{"from":-1,"key":"EE_SIRENS_EXIT_ENTRY_BEEPS+7","label":"exit-entry beeps","addr":52088,"options":{"1":"ON","0":"OFF","2":"OFF @ Home"},"base":"EE_SIRENS_EXIT_ENTRY_BEEPS"},
+{"from":-1,"key":"EE_SIRENS_SQUAWK+7","label":"squawk","addr":52097,"options":{"0":"Disabled","1":"Sounder only","2":"Strobe only","3":"Sounder+Strobe"},"base":"EE_SIRENS_SQUAWK"},
+{"from":-1,"key":"EE_SIRENS_SOUNDER_VOLUME+7","label":"sounder volume","addr":52106,"options":{"1":"Minimum","2":"Medium","3":"Maximum"},"base":"EE_SIRENS_SOUNDER_VOLUME"},
+{"from":-1,"key":"EE_SIRENS_ACTIVITY_LED+7","label":"activity led","addr":52115,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+70",1],["EE_SIREN_SUBTYPE+70",3]],"base":"EE_SIRENS_ACTIVITY_LED"},
+{"from":-1,"key":"EE_SIRENS_AC_POWER_CONNECT+7","label":"ac power","addr":52124,"options":{"1":"Connected to AC","0":"NOT Connected"},"show_if":[["EE_SIREN_SUBTYPE+70",3]],"base":"EE_SIRENS_AC_POWER_CONNECT"},
+{"from":-1,"key":"EE_SIRENS_AUTO_TAMPER_ALARM+7","label":"auto tamper alrm","addr":52142,"options":{"1":"Enabled","0":"Disabled"},"show_if":[["EE_SIREN_SUBTYPE+70",1],["EE_SIREN_SUBTYPE+70",2],["EE_SIREN_SUBTYPE+70",3]],"base":"EE_SIRENS_AUTO_TAMPER_ALARM"}
+]]
+]}
