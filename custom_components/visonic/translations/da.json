@@ -1356,5 +1356,61 @@
       "panel_reporting": "Central rapporterer",
       "direct_panel_connection": "Direkte forbindelse til centralen"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Bevægelse registreret",
+      "description": "Udløses, når en eller flere Visonic-bevægelses-Event-entiteter rapporterer en bevægelseshændelse."
+    },
+    "motion_active_for":       {
+        "name": "Bevægelse aktiv i en periode",
+        "description": "Udløses, når en Visonic-bevægelses Event-entitet registrerer bevægelse, og igen når den valgte periode slutter. Yderligere bevægelseshændelser i perioden ignoreres.",
+        "fields": {
+          "duration": {
+            "name": "Varighed",
+            "description": "Hvor længe det faste bevægelsesinterval varer."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Ingen bevægelse i en periode",
+      "description": "Efter registreret bevægelse udløses den, hvis ingen valgte Visonic-bevægelses-Event-entiteter rapporterer en ny hændelse i den valgte periode. Timeren starter først efter bevægelse i denne kørsel.",
+      "fields": {
+        "duration": {
+          "name": "Varighed",
+          "description": "Hvor længe de valgte Visonic-bevægelses-Event-entiteter skal være uden bevægelse."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Bevægelse registreret inden for en periode",
+      "description": "Kontrollerer, om valgte Visonic-bevægelses-Event-entiteter har rapporteret bevægelse inden for den valgte periode.",
+      "fields": {
+        "behavior": {
+          "name": "Betingelsen opfyldes, hvis",
+          "description": "Any betyder mindst én valgt sensor; All betyder alle valgte sensorer."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Tidsrummet tilbage, hvor der søges efter bevægelseshændelser fra valgte Visonic-Event-entiteter."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Ingen bevægelse registreret inden for en periode",
+      "description": "Kontrollerer, om ingen valgte Visonic-bevægelses-Event-entiteter har rapporteret bevægelse inden for den valgte periode.",
+      "fields": {
+        "behavior": {
+          "name": "Betingelsen opfyldes, hvis",
+          "description": "Any betyder mindst én valgt sensor; All betyder alle valgte sensorer."
+        },
+        "duration": {
+          "name": "Varighed",
+          "description": "Tidsrummet tilbage, hvor der søges efter bevægelseshændelser fra valgte Visonic-Event-entiteter."
+        }
+      }
+    }
   }
 }

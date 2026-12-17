@@ -1,0 +1,27 @@
+.motion_target: &motion_target
+  target:
+    entity:
+      domain: event
+      device_class: motion
+      integration: visonic
+
+.motion_fields: &motion_fields
+  behavior:
+    required: true
+    default: any
+    selector:
+      automation_behavior:
+        mode: condition
+  duration:
+    required: true
+    selector:
+      duration:
+
+is_detected_within:
+  <<: *motion_target
+  fields: *motion_fields
+
+is_not_detected_within:
+  <<: *motion_target
+  fields: *motion_fields
+

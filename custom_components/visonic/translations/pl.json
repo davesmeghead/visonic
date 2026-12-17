@@ -1356,5 +1356,61 @@
       "panel_reporting": "Centrala raportuje",
       "direct_panel_connection": "Bezpośrednie połączenie z centralą"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Wykryto ruch",
+      "description": "Uruchamia się, gdy co najmniej jedna encja Event ruchu Visonic zgłosi zdarzenie ruchu."
+    },
+    "motion_active_for":       {
+        "name": "Ruch aktywny przez określony czas",
+        "description": "Uruchamia się, gdy encja Event ruchu Visonic zgłosi ruch, a następnie ponownie po upływie wybranego czasu. Kolejne zdarzenia ruchu w tym czasie są ignorowane.",
+        "fields": {
+          "duration": {
+            "name": "Czas trwania",
+            "description": "Długość stałego okna aktywności ruchu."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Brak ruchu przez określony czas",
+      "description": "Po wykryciu ruchu uruchamia się, gdy żadna z wybranych encji Event ruchu Visonic nie zgłosi kolejnego zdarzenia przez wybrany czas. Timer rozpoczyna działanie dopiero po zaobserwowaniu ruchu w bieżącym uruchomieniu.",
+      "fields": {
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Jak długo wybrane encje Event ruchu Visonic mają nie zgłaszać ruchu."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Wykryto ruch w określonym czasie",
+      "description": "Sprawdza, czy wybrane encje Event ruchu Visonic zgłosiły ruch w wybranym czasie.",
+      "fields": {
+        "behavior": {
+          "name": "Warunek jest spełniony, gdy",
+          "description": "Any oznacza, że musi pasować co najmniej jeden wybrany czujnik. All oznacza, że muszą pasować wszystkie wybrane czujniki."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Okres wsteczny sprawdzania zdarzeń z wybranych encji Event ruchu Visonic."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Nie wykryto ruchu w określonym czasie",
+      "description": "Sprawdza, czy żadna z wybranych encji Event ruchu Visonic nie zgłosiła ruchu w wybranym czasie.",
+      "fields": {
+        "behavior": {
+          "name": "Warunek jest spełniony, gdy",
+          "description": "Any oznacza, że musi pasować co najmniej jeden wybrany czujnik. All oznacza, że muszą pasować wszystkie wybrane czujniki."
+        },
+        "duration": {
+          "name": "Czas trwania",
+          "description": "Okres wsteczny sprawdzania zdarzeń z wybranych encji Event ruchu Visonic."
+        }
+      }
+    }
   }
 }

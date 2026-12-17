@@ -1356,5 +1356,61 @@
       "panel_reporting": "Sentral rapporterer",
       "direct_panel_connection": "Direkte forbindelse til sentralen"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Bevegelse registrert",
+      "description": "Utløses når én eller flere Visonic-bevegelses-Event-entiteter rapporterer en bevegelseshendelse."
+    },
+    "motion_active_for":       {
+        "name": "Bevegelse aktiv i en periode",
+        "description": "Utløses når en Visonic-bevegelses-Event-entitet melder bevegelse, og igjen når den valgte perioden er over. Flere bevegelseshendelser i perioden ignoreres.",
+        "fields": {
+          "duration": {
+            "name": "Varighet",
+            "description": "Hvor lenge det faste bevegelsesintervallet varer."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Ingen bevegelse i en periode",
+      "description": "Etter registrert bevegelse utløses den når ingen av de valgte Visonic-bevegelses-Event-entitetene rapporterer en ny hendelse i den valgte perioden. Timeren starter først etter bevegelse i denne kjøringen.",
+      "fields": {
+        "duration": {
+          "name": "Varighet",
+          "description": "Hvor lenge de valgte Visonic-bevegelses-Event-entitetene skal være uten bevegelseshendelser."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Bevegelse registrert innen en periode",
+      "description": "Sjekker om valgte Visonic-bevegelses-Event-entiteter rapporterte bevegelse innen den valgte perioden.",
+      "fields": {
+        "behavior": {
+          "name": "Betingelsen er oppfylt hvis",
+          "description": "Any betyr at minst én valgt sensor må samsvare. All betyr at alle valgte sensorer må samsvare."
+        },
+        "duration": {
+          "name": "Varighet",
+          "description": "Tilbakeblikkperioden for hendelser fra de valgte Visonic-bevegelses-Event-entitetene."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Ingen bevegelse registrert innen en periode",
+      "description": "Sjekker om ingen av de valgte Visonic-bevegelses-Event-entitetene rapporterte bevegelse innen den valgte perioden.",
+      "fields": {
+        "behavior": {
+          "name": "Betingelsen er oppfylt hvis",
+          "description": "Any betyr at minst én valgt sensor må samsvare. All betyr at alle valgte sensorer må samsvare."
+        },
+        "duration": {
+          "name": "Varighet",
+          "description": "Tilbakeblikkperioden for hendelser fra de valgte Visonic-bevegelses-Event-entitetene."
+        }
+      }
+    }
   }
 }

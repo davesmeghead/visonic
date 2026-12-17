@@ -6,13 +6,34 @@ import logging
 import re
 from typing import Any
 
+from homeassistant.components.event import DOMAIN as EVENT_DOMAIN, EventDeviceClass
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.automation import DomainSpec, filter_by_domain_specs
 from homeassistant.util import slugify
 
 from .const import DOMAIN, VISONIC_UNIQUE_NAME
 
 _LOGGER = logging.getLogger(__name__)
+
+MOTION_DOMAIN_SPECS = {
+    EVENT_DOMAIN: DomainSpec(device_class=EventDeviceClass.MOTION),
+}
+
+
+def filter_visonic_motion_entities(
+    hass: HomeAssistant, entities: set[str]
+) -> set[str]:
+    """Keep only Visonic motion Event entities."""
+    motion_entities = filter_by_domain_specs(hass, MOTION_DOMAIN_SPECS, entities)
+    entity_registry = er.async_get(hass)
+    return {
+        entity_id
+        for entity_id in motion_entities
+        if (entity := entity_registry.async_get(entity_id)) is not None
+        and entity.platform == DOMAIN
+    }
 
 ###################################################################################
 #################  General Utility Functions ######################################

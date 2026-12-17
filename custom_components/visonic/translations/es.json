@@ -1356,5 +1356,61 @@
       "panel_reporting": "Comunicación del panel",
       "direct_panel_connection": "Conexión directa al panel"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Movimiento detectado",
+      "description": "Se activa cuando una o varias entidades Event de movimiento de Visonic notifican un evento de movimiento."
+    },
+    "motion_active_for":       {
+        "name": "Movimiento activo durante un período",
+        "description": "Se activa cuando una entidad Event de movimiento de Visonic detecta movimiento y de nuevo cuando termina el período seleccionado. Se ignoran los eventos de movimiento adicionales durante ese período.",
+        "fields": {
+          "duration": {
+            "name": "Duración",
+            "description": "Cuánto dura el intervalo fijo de movimiento."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Sin movimiento durante un período",
+      "description": "Tras observar movimiento, se activa si ninguna entidad Event de movimiento de Visonic seleccionada notifica otro evento durante el período elegido. El temporizador solo comienza tras observar movimiento en esta ejecución.",
+      "fields": {
+        "duration": {
+          "name": "Duración",
+          "description": "Cuánto tiempo deben permanecer sin movimiento las entidades Event de movimiento de Visonic seleccionadas."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Movimiento detectado dentro de un período",
+      "description": "Comprueba si las entidades Event de movimiento de Visonic seleccionadas notificaron movimiento dentro del período elegido.",
+      "fields": {
+        "behavior": {
+          "name": "La condición se cumple si",
+          "description": "Any significa que debe coincidir al menos un sensor seleccionado. All significa que deben coincidir todos los sensores seleccionados."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Intervalo retrospectivo para buscar eventos en las entidades Event de movimiento de Visonic seleccionadas."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Sin movimiento detectado dentro de un período",
+      "description": "Comprueba si ninguna entidad Event de movimiento de Visonic seleccionada notificó movimiento dentro del período elegido.",
+      "fields": {
+        "behavior": {
+          "name": "La condición se cumple si",
+          "description": "Any significa que debe coincidir al menos un sensor seleccionado. All significa que deben coincidir todos los sensores seleccionados."
+        },
+        "duration": {
+          "name": "Duración",
+          "description": "Intervalo retrospectivo para buscar eventos en las entidades Event de movimiento de Visonic seleccionadas."
+        }
+      }
+    }
   }
 }

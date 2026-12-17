@@ -1356,5 +1356,61 @@
       "panel_reporting": "Keskus raportoi",
       "direct_panel_connection": "Suora yhteys keskukseen"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Liike havaittu",
+      "description": "Laukeaa, kun yksi tai useampi Visonicin liiketapahtumaentiteetti ilmoittaa liiketapahtumasta."
+    },
+    "motion_active_for":       {
+        "name": "Liike aktiivinen määräajan",
+        "description": "Laukeaa, kun Visonicin liike-Event-entiteetti ilmoittaa liikkeestä, ja uudelleen valitun ajan päätyttyä. Muut liiketapahtumat tämän ajan kuluessa ohitetaan.",
+        "fields": {
+          "duration": {
+            "name": "Kesto",
+            "description": "Kiinteän liikejakson pituus."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Ei liikettä määritettynä aikana",
+      "description": "Havaitun liikkeen jälkeen laukeaa, jos yksikään valituista Visonicin liiketapahtumaentiteeteistä ei ilmoita uudesta tapahtumasta valitun ajan kuluessa. Ajastin käynnistyy vasta, kun liikettä havaitaan tämän suorituksen aikana.",
+      "fields": {
+        "duration": {
+          "name": "Kesto",
+          "description": "Kuinka kauan valitut Visonicin liiketapahtumaentiteetit ovat ilmoittamatta liikettä."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Liike havaittu määritetyn ajan sisällä",
+      "description": "Tarkistaa, ilmoittivatko valitut Visonicin liiketapahtumaentiteetit liikkeestä määritetyn ajan sisällä.",
+      "fields": {
+        "behavior": {
+          "name": "Ehto täyttyy, jos",
+          "description": "Any tarkoittaa, että vähintään yhden valitun anturin on täytettävä ehto. All tarkoittaa, että kaikkien valittujen anturien on täytettävä ehto."
+        },
+        "duration": {
+          "name": "Kesto",
+          "description": "Aikaväli, jolta valittujen Visonicin liiketapahtumaentiteettien tapahtumia tarkastellaan."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Liikettä ei havaittu määritetyn ajan sisällä",
+      "description": "Tarkistaa, ettei yksikään valittu Visonicin liiketapahtumaentiteetti ilmoittanut liikkeestä määritetyn ajan sisällä.",
+      "fields": {
+        "behavior": {
+          "name": "Ehto täyttyy, jos",
+          "description": "Any tarkoittaa, että vähintään yhden valitun anturin on täytettävä ehto. All tarkoittaa, että kaikkien valittujen anturien on täytettävä ehto."
+        },
+        "duration": {
+          "name": "Kesto",
+          "description": "Aikaväli, jolta valittujen Visonicin liiketapahtumaentiteettien tapahtumia tarkastellaan."
+        }
+      }
+    }
   }
 }

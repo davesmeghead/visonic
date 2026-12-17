@@ -1356,5 +1356,61 @@
       "panel_reporting": "Zentrale meldet sich",
       "direct_panel_connection": "Direkte Verbindung zur Alarmzentrale"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Bewegung erkannt",
+      "description": "Wird ausgelöst, wenn eine oder mehrere Visonic-Bewegungs-Event-Entitäten ein Bewegungsereignis melden."
+    },
+    "motion_active_for":       {
+        "name": "Bewegung für eine Dauer aktiv",
+        "description": "Wird ausgelöst, wenn eine Visonic-Bewegungs-Event-Entität eine Bewegung meldet, und erneut, wenn die gewählte Dauer endet. Weitere Bewegungsereignisse während dieser Dauer werden ignoriert.",
+        "fields": {
+          "duration": {
+            "name": "Dauer",
+            "description": "Wie lange das feste Bewegungszeitfenster dauert."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Für eine Dauer keine Bewegung",
+      "description": "Nach erkannter Bewegung wird ausgelöst, wenn keine ausgewählte Visonic-Bewegungs-Event-Entität während der gewählten Dauer ein weiteres Bewegungsereignis meldet. Der Timer startet erst nach Bewegung während dieses Durchlaufs.",
+      "fields": {
+        "duration": {
+          "name": "Dauer",
+          "description": "Wie lange die ausgewählten Visonic-Bewegungs-Event-Entitäten kein Bewegungsereignis melden dürfen."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Bewegung innerhalb einer Dauer erkannt",
+      "description": "Prüft, ob ausgewählte Visonic-Bewegungs-Event-Entitäten innerhalb der gewählten Dauer ein Bewegungsereignis gemeldet haben.",
+      "fields": {
+        "behavior": {
+          "name": "Bedingung ist erfüllt, wenn",
+          "description": "Any bedeutet, dass mindestens ein ausgewählter Sensor zutreffen muss. All bedeutet, dass alle ausgewählten Sensoren zutreffen müssen."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Rückblickzeitraum für Bewegungsereignisse der ausgewählten Visonic-Event-Entitäten."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Keine Bewegung innerhalb einer Dauer erkannt",
+      "description": "Prüft, ob keine ausgewählte Visonic-Bewegungs-Event-Entität innerhalb der gewählten Dauer ein Bewegungsereignis gemeldet hat.",
+      "fields": {
+        "behavior": {
+          "name": "Bedingung ist erfüllt, wenn",
+          "description": "Any bedeutet, dass mindestens ein ausgewählter Sensor zutreffen muss. All bedeutet, dass alle ausgewählten Sensoren zutreffen müssen."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Rückblickzeitraum für Bewegungsereignisse der ausgewählten Visonic-Event-Entitäten."
+        }
+      }
+    }
   }
 }

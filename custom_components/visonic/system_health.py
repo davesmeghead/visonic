@@ -36,7 +36,7 @@ async def async_get_system_health(hass: HomeAssistant) -> dict[str, Any]:
     direct_connection_status: list[str] = []
 
     for index, entry in enumerate(entries, start=1):
-        panel_data: VisonicPanelData | None = entry.runtime_data
+        panel_data: VisonicPanelData | None = getattr(entry, "runtime_data", None)
         panel_id = (
             panel_data.panel_id
             if panel_data is not None

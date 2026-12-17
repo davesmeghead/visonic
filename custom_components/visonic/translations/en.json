@@ -1348,6 +1348,62 @@
       }
     }
   },
+  "triggers": {
+    "detected": {
+      "name": "Motion detected",
+      "description": "Triggers when one or more Visonic motion Event entities report a motion event."
+    },
+    "motion_active_for": {
+      "name": "Motion active for a duration",
+      "description": "Triggers when a Visonic motion Event entity reports motion, then again when the selected duration ends. Further motion events during that duration are ignored.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long the fixed motion window lasts."
+        }
+      }
+    },
+    "no_motion_for": {
+      "name": "No motion for a duration",
+      "description": "After motion is observed, triggers when none of the selected Visonic motion Event entities reports another motion event for the selected duration. It starts only after motion is observed during this run.",
+      "fields": {
+        "duration": {
+          "name": "Duration",
+          "description": "How long the selected Visonic motion Event entities must remain without a motion event."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Motion detected within a duration",
+      "description": "Tests whether one or more selected Visonic motion Event entities reported a motion event within the selected duration.",
+      "fields": {
+        "behavior": {
+          "name": "Condition passes if",
+          "description": "Any means at least one selected sensor must match. All means every selected sensor must match."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "The look-back window for motion events from the selected Visonic motion Event entities."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "No motion detected within a duration",
+      "description": "Tests whether no selected Visonic motion Event entities reported a motion event within the selected duration.",
+      "fields": {
+        "behavior": {
+          "name": "Condition passes if",
+          "description": "Any means at least one selected sensor must match. All means every selected sensor must match."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "The look-back window for motion events from the selected Visonic motion Event entities."
+        }
+      }
+    }
+  },
   "system_health": {
     "info": {
       "configured_panels": "Configured panels",

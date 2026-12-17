@@ -1356,5 +1356,61 @@
       "panel_reporting": "État de communication du panneau",
       "direct_panel_connection": "Connexion directe au panneau"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Mouvement détecté",
+      "description": "Se déclenche lorsqu’une ou plusieurs entités Event de mouvement Visonic signalent un événement de mouvement."
+    },
+    "motion_active_for":       {
+        "name": "Mouvement actif pendant une durée",
+        "description": "Se déclenche lorsqu’une entité Event de mouvement Visonic signale un mouvement, puis à nouveau à la fin de la durée choisie. Les événements de mouvement supplémentaires pendant cette durée sont ignorés.",
+        "fields": {
+          "duration": {
+            "name": "Durée",
+            "description": "Durée de la période fixe de mouvement."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Aucun mouvement pendant une durée",
+      "description": "Après la détection d’un mouvement, se déclenche si aucune entité Event de mouvement Visonic sélectionnée ne signale un nouvel événement pendant la durée choisie. Le minuteur démarre uniquement après un mouvement observé durant cette exécution.",
+      "fields": {
+        "duration": {
+          "name": "Durée",
+          "description": "Durée pendant laquelle les entités Event de mouvement Visonic sélectionnées ne signalent aucun événement."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Mouvement détecté pendant une durée",
+      "description": "Vérifie si les entités Event de mouvement Visonic sélectionnées ont signalé un mouvement pendant la durée choisie.",
+      "fields": {
+        "behavior": {
+          "name": "La condition est remplie si",
+          "description": "Any signifie qu’au moins un capteur sélectionné doit correspondre. All signifie que tous les capteurs sélectionnés doivent correspondre."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Période rétrospective pour rechercher des événements des entités Event de mouvement Visonic sélectionnées."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Aucun mouvement détecté pendant une durée",
+      "description": "Vérifie qu’aucune entité Event de mouvement Visonic sélectionnée n’a signalé de mouvement pendant la durée choisie.",
+      "fields": {
+        "behavior": {
+          "name": "La condition est remplie si",
+          "description": "Any signifie qu’au moins un capteur sélectionné doit correspondre. All signifie que tous les capteurs sélectionnés doivent correspondre."
+        },
+        "duration": {
+          "name": "Durée",
+          "description": "Période rétrospective pour rechercher des événements des entités Event de mouvement Visonic sélectionnées."
+        }
+      }
+    }
   }
 }

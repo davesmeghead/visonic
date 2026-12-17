@@ -1356,5 +1356,61 @@
       "panel_reporting": "Centralen rapporterar",
       "direct_panel_connection": "Direkt anslutning till centralen"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Rörelse upptäckt",
+      "description": "Utlöses när en eller flera Visonic-händelseentiteter för rörelse rapporterar en rörelsehändelse."
+    },
+    "motion_active_for":       {
+        "name": "Rörelse aktiv under en viss tid",
+        "description": "Utlöses när en Visonic-Event-entitet för rörelse rapporterar rörelse och igen när den valda tiden löper ut. Ytterligare rörelsehändelser under tiden ignoreras.",
+        "fields": {
+          "duration": {
+            "name": "Varaktighet",
+            "description": "Hur länge det fasta rörelseintervallet varar."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Ingen rörelse under en viss tid",
+      "description": "Efter att rörelse har upptäckts utlöses den när ingen vald Visonic-händelseentitet för rörelse rapporterar en ny händelse under den valda tiden. Timern startar först efter att rörelse har observerats under den här körningen.",
+      "fields": {
+        "duration": {
+          "name": "Varaktighet",
+          "description": "Hur länge de valda Visonic-händelseentiteterna för rörelse ska vara utan rörelsehändelser."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Rörelse upptäckt inom en viss tid",
+      "description": "Kontrollerar om valda Visonic-händelseentiteter för rörelse rapporterade rörelse inom den valda tiden.",
+      "fields": {
+        "behavior": {
+          "name": "Villkoret uppfylls om",
+          "description": "Any innebär att minst en vald sensor måste matcha. All innebär att alla valda sensorer måste matcha."
+        },
+        "duration": {
+          "name": "Varaktighet",
+          "description": "Tillbakablicksperioden för händelser från valda Visonic-händelseentiteter för rörelse."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Ingen rörelse upptäckt inom en viss tid",
+      "description": "Kontrollerar om ingen vald Visonic-händelseentitet för rörelse rapporterade rörelse inom den valda tiden.",
+      "fields": {
+        "behavior": {
+          "name": "Villkoret uppfylls om",
+          "description": "Any innebär att minst en vald sensor måste matcha. All innebär att alla valda sensorer måste matcha."
+        },
+        "duration": {
+          "name": "Varaktighet",
+          "description": "Tillbakablicksperioden för händelser från valda Visonic-händelseentiteter för rörelse."
+        }
+      }
+    }
   }
 }

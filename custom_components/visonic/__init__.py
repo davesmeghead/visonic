@@ -138,6 +138,8 @@ async def async_setup_client(
         entry.runtime_data = vcd
         data.setdefault(PANELS, {})[entry.entry_id] = vcd
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+        if device_type != DeviceType.CLOUD:
+            coordinator.platform_manager.setup_connection_sensor()
         if await coordinator.async_panel_connect():
             if isinstance(coordinator, VisonicCloudCoordinator):
                 coordinator.start_polling()

@@ -160,6 +160,18 @@ class PlatformManager:
             "cloud_connection", getAlarmPanelUniqueIdent(self.panel_ident)
         )
 
+    def setup_connection_sensor(self) -> None:
+        """Create the direct panel connection diagnostic sensor once."""
+        if (
+            self.entry.data.get(CONF_TYPE) == DeviceType.CLOUD
+            or self._created_connection_sensor
+        ):
+            return
+        self._created_connection_sensor = True
+        self.setup_visonic_entity(
+            "connection", getAlarmPanelUniqueIdent(self.panel_ident)
+        )
+
     def set_alarm_device_information(self, model: str | Sentinel = Undefined) -> str:
         """Set the alarm panel device information in Home Assistant."""
         device_registry = dr.async_get(self.hass)
@@ -202,14 +214,7 @@ class PlatformManager:
         async with self.visonic_alarm_setup_lock:
             if not self._createdAlarmPanel:
                 self._createdAlarmPanel = True
-                if (
-                    self.entry.data.get(CONF_TYPE) != DeviceType.CLOUD
-                    and not self._created_connection_sensor
-                ):
-                    self._created_connection_sensor = True
-                    self.setup_visonic_entity(
-                        "connection", getAlarmPanelUniqueIdent(self.panel_ident)
-                    )
+                self.setup_connection_sensor()
                 #model = self.visonicProtocol.getPanelModel()
                 apd: AlarmPanelData = self.create_alarm_panel(piu)
                 if not self.disable_all_panel_commands:

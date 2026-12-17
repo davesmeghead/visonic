@@ -1,4 +1,23 @@
 {
+  "triggers": {
+    "detected": {
+      "trigger": "mdi:motion-sensor"
+    },
+    "motion_active_for": {
+      "trigger": "mdi:motion-sensor-off"
+    },
+    "no_motion_for": {
+      "trigger": "mdi:motion-sensor-off"
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "condition": "mdi:motion-sensor"
+    },
+    "is_not_detected_within": {
+      "condition": "mdi:motion-sensor-off"
+    }
+  },
   "entity": {
     "binary_sensor": {
       "alarm_panel_key_image_download_active": {

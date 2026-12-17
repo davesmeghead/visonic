@@ -1356,5 +1356,61 @@
       "panel_reporting": "Paneelcommunicatie",
       "direct_panel_connection": "Directe paneelverbinding"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Beweging gedetecteerd",
+      "description": "Wordt geactiveerd wanneer een of meer Visonic-bewegings-Event-entiteiten een bewegingsgebeurtenis melden."
+    },
+    "motion_active_for":       {
+        "name": "Beweging actief gedurende een periode",
+        "description": "Wordt geactiveerd wanneer een Visonic-bewegings-Event-entiteit beweging meldt en opnieuw wanneer de gekozen periode eindigt. Extra bewegingsgebeurtenissen tijdens die periode worden genegeerd.",
+        "fields": {
+          "duration": {
+            "name": "Duur",
+            "description": "Hoe lang de vaste bewegingsperiode duurt."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Geen beweging gedurende een periode",
+      "description": "Na waargenomen beweging wordt dit geactiveerd als geen van de geselecteerde Visonic-bewegings-Event-entiteiten gedurende de gekozen periode een nieuwe gebeurtenis meldt. De timer start pas nadat tijdens deze uitvoering beweging is waargenomen.",
+      "fields": {
+        "duration": {
+          "name": "Duur",
+          "description": "Hoe lang de geselecteerde Visonic-bewegings-Event-entiteiten geen beweging mogen melden."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Beweging gedetecteerd binnen een periode",
+      "description": "Controleert of de geselecteerde Visonic-bewegings-Event-entiteiten binnen de gekozen periode beweging hebben gemeld.",
+      "fields": {
+        "behavior": {
+          "name": "Voorwaarde slaagt als",
+          "description": "Any betekent dat ten minste één geselecteerde sensor moet overeenkomen. All betekent dat alle geselecteerde sensoren moeten overeenkomen."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Terugkijkperiode voor gebeurtenissen van de geselecteerde Visonic-bewegings-Event-entiteiten."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Geen beweging gedetecteerd binnen een periode",
+      "description": "Controleert of geen van de geselecteerde Visonic-bewegings-Event-entiteiten binnen de gekozen periode beweging heeft gemeld.",
+      "fields": {
+        "behavior": {
+          "name": "Voorwaarde slaagt als",
+          "description": "Any betekent dat ten minste één geselecteerde sensor moet overeenkomen. All betekent dat alle geselecteerde sensoren moeten overeenkomen."
+        },
+        "duration": {
+          "name": "Duur",
+          "description": "Terugkijkperiode voor gebeurtenissen van de geselecteerde Visonic-bewegings-Event-entiteiten."
+        }
+      }
+    }
   }
 }

@@ -440,9 +440,9 @@ class VisonicBinaryEntity(VisonicBaseEntity, BinarySensorEntity):
             entry, sensor_id, identifier, initial_state, self.entity_description
         )
         self._attr_available = False
+
     def update_local(
         self, state: SensorState | DeviceState | PanelState | None
-
     ) -> None:
         """Update the entity from the latest panel state."""
         if state is None:
@@ -452,13 +452,10 @@ class VisonicBinaryEntity(VisonicBaseEntity, BinarySensorEntity):
         if self.entity_description.device_class is None and isinstance(
             state, SensorState
         ):
-
             self._attr_device_class = STYPE_TO_HA_SENSOR_MAP[state.sensor_type.type]
+
         data_raw = getattr(state, self.definition.data_key.value, None)
-
-
         self.current_value = self.definition.value_fn(data_raw)
-
 
     @property
     def is_on(self) -> bool | None:

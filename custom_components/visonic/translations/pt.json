@@ -1356,5 +1356,61 @@
       "panel_reporting": "Comunicação da central",
       "direct_panel_connection": "Ligação direta à central"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Movimento detetado",
+      "description": "É acionado quando uma ou mais entidades Event de movimento Visonic comunicam um evento de movimento."
+    },
+    "motion_active_for":       {
+        "name": "Movimento ativo durante um período",
+        "description": "É acionado quando uma entidade Event de movimento Visonic comunica movimento e novamente quando termina o período selecionado. Os eventos de movimento adicionais durante esse período são ignorados.",
+        "fields": {
+          "duration": {
+            "name": "Duração",
+            "description": "Quanto tempo dura o intervalo fixo de movimento."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Sem movimento durante um período",
+      "description": "Após ser observado movimento, é acionado quando nenhuma entidade Event de movimento Visonic selecionada comunica outro evento durante o período escolhido. O temporizador só começa após movimento observado nesta execução.",
+      "fields": {
+        "duration": {
+          "name": "Duração",
+          "description": "Durante quanto tempo as entidades Event de movimento Visonic selecionadas devem permanecer sem movimento."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Movimento detetado dentro de um período",
+      "description": "Verifica se as entidades Event de movimento Visonic selecionadas comunicaram movimento durante o período escolhido.",
+      "fields": {
+        "behavior": {
+          "name": "A condição é satisfeita se",
+          "description": "Any significa que pelo menos um sensor selecionado tem de corresponder. All significa que todos os sensores selecionados têm de corresponder."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Período retroativo para procurar eventos nas entidades Event de movimento Visonic selecionadas."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Sem movimento detetado dentro de um período",
+      "description": "Verifica se nenhuma entidade Event de movimento Visonic selecionada comunicou movimento durante o período escolhido.",
+      "fields": {
+        "behavior": {
+          "name": "A condição é satisfeita se",
+          "description": "Any significa que pelo menos um sensor selecionado tem de corresponder. All significa que todos os sensores selecionados têm de corresponder."
+        },
+        "duration": {
+          "name": "Duração",
+          "description": "Período retroativo para procurar eventos nas entidades Event de movimento Visonic selecionadas."
+        }
+      }
+    }
   }
 }

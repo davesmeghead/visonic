@@ -1356,5 +1356,61 @@
       "panel_reporting": "Comunicazione del pannello",
       "direct_panel_connection": "Connessione diretta al pannello"
     }
+  },
+  "triggers": {
+    "detected": {
+      "name": "Movimento rilevato",
+      "description": "Si attiva quando una o più entità Event di movimento Visonic segnalano un evento di movimento."
+    },
+    "motion_active_for":       {
+        "name": "Movimento attivo per una durata",
+        "description": "Si attiva quando un’entità Event di movimento Visonic segnala un movimento e di nuovo al termine della durata selezionata. Gli ulteriori eventi di movimento durante tale durata vengono ignorati.",
+        "fields": {
+          "duration": {
+            "name": "Durata",
+            "description": "Durata della finestra di movimento fissa."
+          }
+        }
+      },
+    "no_motion_for": {
+      "name": "Nessun movimento per una durata",
+      "description": "Dopo aver rilevato un movimento, si attiva se nessuna entità Event di movimento Visonic selezionata segnala un altro evento per la durata scelta. Il timer inizia solo dopo un movimento osservato durante questa esecuzione.",
+      "fields": {
+        "duration": {
+          "name": "Durata",
+          "description": "Per quanto tempo le entità Event di movimento Visonic selezionate devono rimanere senza segnalare movimenti."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "is_detected_within": {
+      "name": "Movimento rilevato entro una durata",
+      "description": "Verifica se le entità Event di movimento Visonic selezionate hanno segnalato un movimento entro la durata scelta.",
+      "fields": {
+        "behavior": {
+          "name": "La condizione è soddisfatta se",
+          "description": "Any significa che deve corrispondere almeno un sensore selezionato. All significa che devono corrispondere tutti i sensori selezionati."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Intervallo precedente in cui cercare eventi dalle entità Event di movimento Visonic selezionate."
+        }
+      }
+    },
+    "is_not_detected_within": {
+      "name": "Nessun movimento rilevato entro una durata",
+      "description": "Verifica se nessuna entità Event di movimento Visonic selezionata ha segnalato un movimento entro la durata scelta.",
+      "fields": {
+        "behavior": {
+          "name": "La condizione è soddisfatta se",
+          "description": "Any significa che deve corrispondere almeno un sensore selezionato. All significa che devono corrispondere tutti i sensori selezionati."
+        },
+        "duration": {
+          "name": "Durata",
+          "description": "Intervallo precedente in cui cercare eventi dalle entità Event di movimento Visonic selezionate."
+        }
+      }
+    }
   }
 }
