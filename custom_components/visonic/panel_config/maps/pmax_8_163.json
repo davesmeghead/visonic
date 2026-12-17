@@ -1,0 +1,31 @@
+{"extends":"pmax_8_153","panel_type":8,"revision":163,"source":"PowerMaster-30 type 8 revision 163","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_ENTRY_DELAY1",
+"EE_ENTRY_DELAY2",
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS5_DISARM_ENTRY_DELAY",
+"EE_ABORT_TIME",
+"EE_ALARM_CANCEL_TIME",
+"EE_CONFIRM_ALARM_TIME",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM"
+],
+"add":[
+[3816,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"01:cncel anounce","path":["PANEL DEFINITION","Security Standard Active Mode","CP01"],"addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"02:abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"03:end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"04:entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"05:entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"06:abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"07:alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":"EE_ENTRY_DELAY1","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":-1,"key":"EE_ENTRY_DELAY2","label":"Entry Delay 2","addr":258,"base":"EE_ENTRY_DELAY2"},
+{"from":"EE_FLAGS6_EXIT_MODE","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":"EE_FLAGS5_DISARM_ENTRY_DELAY","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":"EE_CONFIRM_ALARM_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":"EE_ABORT_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":"EE_ALARM_CANCEL_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":"EE_FLAGS9_REPORT_CONFIRM_ALARM","path":["PANEL DEFINITION","Security Standard Active Mode","DEFAULT  SETUP"]},
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","Security Standard Active Mode"],"type":"BYTE","addr":480,"bits":8,"bitoff":0,"options":{"0":"factory default","4":"CP01"},"default":null,"base":"EE_OPERATION_MODE"}
+]]
+]}

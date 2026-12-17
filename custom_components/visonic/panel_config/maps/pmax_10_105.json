@@ -1,0 +1,8 @@
+{"extends":"pmax_8_105","panel_type":10,"revision":105,"source":"PowerMaster-33 type 10 revision 105","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS8_TROUBLE_BEEP_MODE",
+"EE_FLAGS8_PIEZO_SIREN",
+"EE_PIAZZO_MODE_PART_1",
+"EE_PIAZZO_MODE_PART_2",
+"EE_PIAZZO_MODE_PART_3"
+]}

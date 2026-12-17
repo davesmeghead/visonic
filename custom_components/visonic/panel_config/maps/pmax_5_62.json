@@ -1,0 +1,20 @@
+{"extends":"pmax_5_51","panel_type":5,"revision":62,"source":"PowerMax Complete Part type 5 revision 62","title":"PowerMax Complete Part type 5 revision 62",
+"remove":[
+"EE_CDMA_ANTENNA_SW"
+],
+"add":[
+[277,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Current Battery Charge","addr":279,"options":{"0":"7.2V","1":"9.6V"},"base":"EE_BATTERY_CHARGE_CURRENT"}
+]],
+[281,[
+{"from":-1,"key":"EE_RESET_OPTION","label":"Reset Option","path":["PANEL DEFINITION"],"addr":270,"bits":8,"bitoff":0,"options":{"0":"user reset","1":"engineer reset"},"show_if":[],"base":"EE_RESET_OPTION"},
+{"from":-1,"key":"EE_USER_PERMIT","label":"User Permit","addr":276,"options":{"0":"Disable","1":"Enable"},"base":"EE_USER_PERMIT"}
+]],
+[336,[
+{"from":-1,"key":"EE_SMS_REPORT","label":"SMS REPORT","addr":393,"base":"EE_SMS_REPORT"}
+]],
+[370,[
+{"from":-1,"key":"EE_FLAGS4_AUTO_ARM_OPTION","label":"Auto Arm Option","addr":280,"bitoff":5,"options":{"0":"disable autoarm","1":"enable autoarm"},"default":null,"base":"EE_FLAGS4_AUTO_ARM_OPTION"},
+{"from":-1,"key":"EE_AUTOARM_TIME_HOUR","label":"Auto Arm Time","type":"TIME","addr":765,"bits":16,"bitoff":0,"options":null,"default":"12:00","base":"EE_AUTOARM_TIME_HOUR"}
+]]
+]}

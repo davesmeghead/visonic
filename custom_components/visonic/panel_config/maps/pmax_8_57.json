@@ -1,0 +1,23 @@
+{"extends":"pmax_8_53","panel_type":8,"revision":57,"source":"PowerMaster-30 type 8 revision 57","title":"PowerMaster-30 type 8 revision 57",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_BS8243_ABORT_TIME#2",
+"EE_BS8243_ALARM_CANCEL_TIME#2",
+"EE_FILM_REPORT_CHANNEL",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_ZONE_DESCRIPT+0","EE_ZONE_DESCRIPT+1","EE_ZONE_DESCRIPT+2","EE_ZONE_DESCRIPT+3","EE_ZONE_DESCRIPT+4","EE_ZONE_DESCRIPT+5","EE_ZONE_DESCRIPT+6","EE_ZONE_DESCRIPT+7","EE_ZONE_DESCRIPT+8","EE_ZONE_DESCRIPT+9","EE_ZONE_DESCRIPT+10","EE_ZONE_DESCRIPT+11","EE_ZONE_DESCRIPT+12","EE_ZONE_DESCRIPT+13","EE_ZONE_DESCRIPT+14","EE_ZONE_DESCRIPT+15","EE_ZONE_DESCRIPT+16","EE_ZONE_DESCRIPT+17","EE_ZONE_DESCRIPT+18","EE_ZONE_DESCRIPT+19","EE_ZONE_DESCRIPT+20","EE_ZONE_DESCRIPT+21","EE_ZONE_DESCRIPT+22","EE_ZONE_DESCRIPT+23","EE_ZONE_DESCRIPT+24","EE_ZONE_DESCRIPT+25","EE_ZONE_DESCRIPT+26","EE_ZONE_DESCRIPT+27","EE_ZONE_DESCRIPT+28","EE_ZONE_DESCRIPT+29","EE_ZONE_DESCRIPT+30","EE_ZONE_DESCRIPT+31","EE_ZONE_DESCRIPT+32","EE_ZONE_DESCRIPT+33","EE_ZONE_DESCRIPT+34","EE_ZONE_DESCRIPT+35","EE_ZONE_DESCRIPT+36","EE_ZONE_DESCRIPT+37","EE_ZONE_DESCRIPT+38","EE_ZONE_DESCRIPT+39","EE_ZONE_DESCRIPT+40","EE_ZONE_DESCRIPT+41","EE_ZONE_DESCRIPT+42","EE_ZONE_DESCRIPT+43","EE_ZONE_DESCRIPT+44","EE_ZONE_DESCRIPT+45","EE_ZONE_DESCRIPT+46","EE_ZONE_DESCRIPT+47","EE_ZONE_DESCRIPT+48","EE_ZONE_DESCRIPT+49","EE_ZONE_DESCRIPT+50","EE_ZONE_DESCRIPT+51","EE_ZONE_DESCRIPT+52","EE_ZONE_DESCRIPT+53","EE_ZONE_DESCRIPT+54","EE_ZONE_DESCRIPT+55","EE_ZONE_DESCRIPT+56","EE_ZONE_DESCRIPT+57","EE_ZONE_DESCRIPT+58","EE_ZONE_DESCRIPT+59","EE_ZONE_DESCRIPT+60","EE_ZONE_DESCRIPT+61","EE_ZONE_DESCRIPT+62","EE_ZONE_DESCRIPT+63"],{"options":{"0":"Loft","1":"Back door","2":"Cellar","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Conservatory","7":"Play room","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","12":"Front door","13":"Garage","14":"Garage door","15":"Office","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Study","23":"Upstairs","24":"Utility room","25":"Garden","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5","31":"Not installed"}}],
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_ZONE_TYPE+30","EE_ZONE_TYPE+31","EE_ZONE_TYPE+32","EE_ZONE_TYPE+33","EE_ZONE_TYPE+34","EE_ZONE_TYPE+35","EE_ZONE_TYPE+36","EE_ZONE_TYPE+37","EE_ZONE_TYPE+38","EE_ZONE_TYPE+39","EE_ZONE_TYPE+40","EE_ZONE_TYPE+41","EE_ZONE_TYPE+42","EE_ZONE_TYPE+43","EE_ZONE_TYPE+44","EE_ZONE_TYPE+45","EE_ZONE_TYPE+46","EE_ZONE_TYPE+47","EE_ZONE_TYPE+48","EE_ZONE_TYPE+49","EE_ZONE_TYPE+50","EE_ZONE_TYPE+51","EE_ZONE_TYPE+52","EE_ZONE_TYPE+53","EE_ZONE_TYPE+54","EE_ZONE_TYPE+55","EE_ZONE_TYPE+56","EE_ZONE_TYPE+57","EE_ZONE_TYPE+58","EE_ZONE_TYPE+59","EE_ZONE_TYPE+60","EE_ZONE_TYPE+61","EE_ZONE_TYPE+62","EE_ZONE_TYPE+63"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","18":"18.Gas CO","17":"19.Outdoor","254":"Wired Sensor","255":"N/A"}}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text"}}]
+],
+"add":[
+[2873,[
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[2927,[
+{"from":-1,"key":"EE_LAN_RPRT_RETRY","label":"LAN Report Retry","path":["COMMUNICATION SETTINGS","Central Station Reporting"],"addr":948,"options":{"4":"4 attempts","2":"2 attempts","8":"8 attempts","12":"12 attempts","16":"16 attempts"},"base":"EE_LAN_RPRT_RETRY"}
+]]
+]}

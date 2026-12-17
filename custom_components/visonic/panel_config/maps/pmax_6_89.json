@@ -1,0 +1,31 @@
+{"extends":"pmax_5_79","panel_type":6,"revision":89,"source":"PowerMax Express type 6 revision 89","title":"PowerMax Express type 6 revision 89",
+"remove":[
+"EE_CODE_VERSION",
+"EE_RESET_OPTION"
+],
+"change":[
+[["EE_FLAGS4_PGM_BY_LINE_FAILER"],{"options":{"0":"by line fail NO","1":"by line failYES"}}],
+[["EE_OPERATION_MODE"],{"label":"01:select mode"}],
+[["EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"],{"path":["British Standard_active_mode","British Standard_BS8243"]}],
+[["EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"],{"path":["British Standard_active_mode","British Standard_DD243"]}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"path":["British Standard_active_mode","British Standard_DD243"],"options":{"3":"DD243","0":"EN standard"}}]
+],
+"add":[
+[243,[
+{"from":-1,"key":"EE_FLAGS6_EXIT_MODE","label":"Exit Mode","addr":282,"options":{"1":"restart exit","2":"off by door","0":"normal"},"show":false,"base":"EE_FLAGS6_EXIT_MODE"}
+]],
+[258,[
+{"from":"EE_RESET_OPTION","options":{"0":"user reset","1":"engineer reset"}}
+]],
+[267,[
+{"from":-1,"key":"EE_CONFIRM_ALARM_TIME","label":"Confirm Alarm Timer","addr":268,"options":{"60":"60 minutes","0":"disable","30":"30 minutes","45":"45 minutes","90":"90 minutes"},"show":false,"show_if":[],"base":"EE_CONFIRM_ALARM_TIME"}
+]],
+[458,[
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_1","label":"08:entry delay 1","addr":3028,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_BS8243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_2","label":"09:entry delay 2","addr":3029,"base":"EE_BS8243_ENTRY_DLY_2"}
+]],
+[467,[
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"08:entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"09:entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"}
+]]
+]}

@@ -100,6 +100,12 @@ async def async_setup(hass: HomeAssistant, _base_config: dict[str, Any]) -> bool
     hass.data.setdefault(VisonicEntryKey, {PANELS: {}})
     # Register the services
     await async_register_services(hass)
+    try:
+        from .panel_config.services import async_register_panel_config_services  # noqa: PLC0415
+
+        await async_register_panel_config_services(hass)
+    except Exception:  # noqa: BLE001  optional feature, the alarm must load without it
+        _LOGGER.exception("panel_config: service registration failed; alarm functions are unaffected")
     return True
 
 

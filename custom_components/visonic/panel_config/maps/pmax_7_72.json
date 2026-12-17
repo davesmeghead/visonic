@@ -1,0 +1,7 @@
+{"extends":"pmax_7_65","panel_type":7,"revision":72,"source":"PowerMaster-10 type 7 revision 72","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"EE_USER_PERMIT"
+],
+"change":[
+[["EE_STROBE_TIMER"],{"options":{"250":"250 minutes","60":"60 minutes"}}]
+]}

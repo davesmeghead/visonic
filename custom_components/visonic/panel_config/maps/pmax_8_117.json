@@ -1,0 +1,18 @@
+{"extends":"pmax_10_116","panel_type":8,"revision":117,"source":"PowerMaster-30 type 8 revision 117","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_RESET_OPTION",
+"EE_FLAGS5_LOW_BATTERY_ACK",
+"PP_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_GSM_AUTO_TEST"],{"label":"Cellular Keep Alive"}],
+[["EE_GSM_FAIL_TIMEOUT"],{"label":"Cellular Failure Report"}]
+],
+"add":[
+[2837,[
+{"from":-1,"key":"EE_FLAGS8_PIEZO_SIREN","label":"Panel Siren","type":"BITS","addr":284,"bits":1,"bitoff":5,"options":{"1":"ON","0":"OFF"},"default":null,"sensitive":false,"base":"EE_FLAGS8_PIEZO_SIREN"}
+]],
+[2904,[
+{"from":-1,"key":"EE_RING_BACK_CODE","label":"Ring back code","type":"ACCOUNT","addr":385,"bits":24,"options":null,"default":"000000","sensitive":true,"base":"EE_RING_BACK_CODE"}
+]]
+]}

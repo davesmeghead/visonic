@@ -1,0 +1,21 @@
+{"extends":"pmax_13_140","panel_type":16,"revision":140,"source":"PowerMaster-360R type 16 revision 140","title":"PM30 ver 18.0xx Rev2",
+"add":[
+[2953,[
+{"from":-1,"key":"EE_FLAGS8_TROUBLE_BEEP_MODE","label":"Trouble Beeps","bitoff":1,"options":{"1":"OFF at night","3":"ON","0":"OFF"},"base":"EE_FLAGS8_TROUBLE_BEEP_MODE"}
+]],
+[2963,[
+{"from":-1,"key":"EE_FLAGS7_BACK_LIGHT","label":"Back Light Time","type":"BITS","addr":283,"bits":1,"bitoff":5,"options":{"0":"OFF after 10sec","1":"always ON"},"base":"EE_FLAGS7_BACK_LIGHT"}
+]],
+[2967,[
+{"from":-1,"key":"EE_FLAGS6_SIREN_WHENLINE_FAILER","label":"Siren On Line","addr":282,"options":{"0":"disable on fail","1":"enable  on fail"},"base":"EE_FLAGS6_SIREN_WHENLINE_FAILER"}
+]],
+[2979,[
+{"from":-1,"key":"EE_FLAGS8_PIEZO_SIREN","label":"Panel Siren","type":"BITS","addr":284,"bits":1,"bitoff":5,"options":{"1":"ON","0":"OFF"},"base":"EE_FLAGS8_PIEZO_SIREN"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_1","label":"Piezo beeps P1","path":["PANEL DEFINITION","Piezo beeps"],"addr":261,"bits":2,"bitoff":0,"options":{"2":"ON","3":"OFF exit home","0":"OFF","1":"OFF when home"},"base":"EE_PIAZZO_MODE_PART_1"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_2","label":"Piezo beeps P2","bitoff":2,"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_PIAZZO_MODE_PART_2"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_3","label":"Piezo beeps P3","bitoff":4,"base":"EE_PIAZZO_MODE_PART_3"}
+]],
+[3098,[
+{"from":-1,"key":"EE_VIEW_ON_ALARM","label":"View Time Window","addr":54977,"options":{"64":"Always","8":"Alarm + 5 min.","16":"Alarm + 15 min.","32":"Alarm + 1 hour"},"base":"EE_VIEW_ON_ALARM"}
+]]
+]}

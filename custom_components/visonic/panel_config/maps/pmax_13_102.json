@@ -1,0 +1,13 @@
+{"extends":"pmax_13_91","panel_type":13,"revision":102,"source":"PowerMaster-360 type 13 revision 102","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_KIDS_COME_HOME"
+],
+"add":[
+[1361,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]],
+[1426,[
+{"from":-1,"key":"EE_DHCP_ENABLE","label":"DHCP Client","path":["COMMUNICATION SETTINGS","Broadband"],"addr":980,"base":"EE_DHCP_ENABLE"},
+{"from":-1,"key":"EE_PLINK_CURRENT_IP","label":"PLINK current parameter","type":"IP_STRING","addr":2198,"bits":48,"options":null,"default":"000.000.000.000","base":"EE_PLINK_CURRENT_IP"}
+]]
+]}

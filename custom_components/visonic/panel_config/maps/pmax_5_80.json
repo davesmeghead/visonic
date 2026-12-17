@@ -1,0 +1,15 @@
+{"extends":"pmax_6_92","panel_type":5,"revision":80,"source":"PowerMax Complete Part type 5 revision 80","title":"PowerMax Complete Part type 5 revision 80",
+"change":[
+[["EE_FLAGS6_EXIT_MODE"],{"show":false}]
+],
+"add":[
+[310,[
+{"from":-1,"key":"EE_CHANGE_24_HOURS_TYPE","label":"24H Zones Report","type":"BYTE","addr":389,"bits":8,"options":{"0":"both as burglary","1":"silent as panic","2":"audible as panic","3":"both as panic"},"base":"EE_CHANGE_24_HOURS_TYPE"}
+]],
+[323,[
+{"from":-1,"key":"EE_FLAGS4_SEND_CS_WAS_ALARM","label":"Send 2wv Code","path":["COMMUNICATION SETTINGS","Central Station Reporting","2 Way Voice Define"],"type":"BITS","addr":280,"bits":1,"bitoff":6,"options":{"0":"don't send","1":"send"},"default":null,"base":"EE_FLAGS4_SEND_CS_WAS_ALARM"},
+{"from":-1,"key":"EE_CS_2_WAY_V_TIME","label":"Two-Way Voice To Central Stations","type":"BYTE","addr":366,"bits":8,"bitoff":0,"options":{"0":"disable","10":"time out 10 s","45":"time out 45 s","60":"time out 60 s","90":"time out 90 s","120":"time out  2 m","1":"ring back"},"base":"EE_CS_2_WAY_V_TIME"},
+{"from":-1,"key":"EE_RING_BACK_TIME","label":"Ringback Time","addr":358,"options":{"1":"1  minute","3":"3  minutes","5":"5  minutes","10":"10 minutes"},"base":"EE_RING_BACK_TIME"},
+{"from":-1,"key":"EE_MIC_AGC_ENABLE","label":"Ambient Level","addr":388,"options":{"1":"low","0":"high"},"base":"EE_MIC_AGC_ENABLE"}
+]]
+]}

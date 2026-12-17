@@ -1,0 +1,8 @@
+{"extends":"pmax_7_81","panel_type":7,"revision":86,"source":"PowerMaster-10 type 7 revision 86","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"EE_SCREEN_SAVER",
+"EE_CHANGE_24_HOURS_TYPE"
+],
+"change":[
+[["EE_SCREEN_SAVER_PARTITION"],{"show_if":[]}]
+]}

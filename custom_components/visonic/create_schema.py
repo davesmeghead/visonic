@@ -32,6 +32,7 @@ from .const import (
     CONF_ARM_CODE_AUTO_KEYPAD_ENTITY,
     CONF_ARM_HOME_ENABLED,
     CONF_ARM_NIGHT_ENABLED,
+    CONF_PANEL_CONFIG,
     CONF_DOWNLOAD_CODE,
     CONF_EMULATION_MODE,
     CONF_ENABLE_KEYPAD_ALARM_ENTITY,
@@ -72,6 +73,7 @@ from .const import (
     FORM_PARAM13,
     FORM_PARAM14,
     FORM_PARAM15,
+    FORM_PARAM17,
     FORM_POWERLINK,
     FORM_SERIAL,
 )
@@ -108,6 +110,8 @@ FormItems: dict[str, list[str]] = {
     FORM_PARAM13: [CONF_LOG_EVENT, CONF_LOG_DONE, CONF_LOG_REVERSE, CONF_LOG_CSV_TITLE, CONF_LOG_XML_FN, CONF_LOG_CSV_FN, CONF_LOG_MAX_ENTRIES],
     FORM_PARAM14: [CONF_SIREN_SOUNDING, CONF_ALARM_NOTIFICATIONS],
     FORM_PARAM15: [CONF_IMAGE_MEDIA_PATH, CONF_IMAGE_SINGLE_FRAME],
+    # Panel configuration (installer settings, enrol, remove), only offered for ethernet connections
+    FORM_PARAM17: [CONF_PANEL_CONFIG],
 }
 
 # fmt: on
@@ -394,6 +398,7 @@ def build_config_items() -> dict[str, ConfigItem]:
             validator=bool,
             default=False,
         ),
+        CONF_PANEL_CONFIG: ConfigItem(marker=opt, validator=bool, default=False),
     }
 
 # Build the config items once and then use them by just updating the default/values

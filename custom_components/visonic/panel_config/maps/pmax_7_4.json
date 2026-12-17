@@ -1,0 +1,11 @@
+{"extends":"pmax_7_18","panel_type":7,"revision":4,"source":"PowerMaster-10 type 7 revision 4","title":"PowerMaster-10 type 7 revision 4",
+"remove":[
+"EE_FLAGS6_EXIT_MODE",
+"EE_CONFIRM_ALARM_TIME",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM"
+],
+"add":[
+[1034,[
+{"from":-1,"key":"EE_CHANGE_24_HOURS_TYPE","label":"24H Report","type":"BYTE","addr":389,"bits":8,"options":{"0":"both as burglary","1":"silent as panic","2":"audible as panic","3":"both as panic"},"base":"EE_CHANGE_24_HOURS_TYPE"}
+]]
+]}

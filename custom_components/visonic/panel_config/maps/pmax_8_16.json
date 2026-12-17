@@ -1,0 +1,50 @@
+{"extends":"pmax_8_20","panel_type":8,"revision":16,"source":"PowerMaster-30 type 8 revision 16","title":"PowerMaster-30 type 8 revision 16",
+"remove":[
+"EE_FLAGS6_EXIT_MODE",
+"EE_WAITING_CALL_CANCEL"
+],
+"change":[
+[["EE_CHANGE_24_HOURS_TYPE"],{"show":true}]
+],
+"add":[
+[3023,[
+{"from":-1,"key":"EE_SIREN_PARTITON+0+0","label":"Partition 1","path":["Wireless Devices","Siren Params 1","Siren Partition"],"type":"BITS","addr":58224,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":1}},
+{"from":-1,"key":"EE_SIREN_PARTITON+0+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+0+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3036,[
+{"from":-1,"key":"EE_SIREN_PARTITON+1+0","label":"Partition 1","path":["Wireless Devices","Siren Params 2","Siren Partition"],"type":"BITS","addr":58225,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":2}},
+{"from":-1,"key":"EE_SIREN_PARTITON+1+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+1+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3049,[
+{"from":-1,"key":"EE_SIREN_PARTITON+2+0","label":"Partition 1","path":["Wireless Devices","Siren Params 3","Siren Partition"],"type":"BITS","addr":58226,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":3}},
+{"from":-1,"key":"EE_SIREN_PARTITON+2+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+2+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3062,[
+{"from":-1,"key":"EE_SIREN_PARTITON+3+0","label":"Partition 1","path":["Wireless Devices","Siren Params 4","Siren Partition"],"type":"BITS","addr":58227,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":4}},
+{"from":-1,"key":"EE_SIREN_PARTITON+3+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+3+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3075,[
+{"from":-1,"key":"EE_SIREN_PARTITON+4+0","label":"Partition 1","path":["Wireless Devices","Siren Params 5","Siren Partition"],"type":"BITS","addr":58228,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":5}},
+{"from":-1,"key":"EE_SIREN_PARTITON+4+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+4+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3088,[
+{"from":-1,"key":"EE_SIREN_PARTITON+5+0","label":"Partition 1","path":["Wireless Devices","Siren Params 6","Siren Partition"],"type":"BITS","addr":58229,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":6}},
+{"from":-1,"key":"EE_SIREN_PARTITON+5+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+5+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3101,[
+{"from":-1,"key":"EE_SIREN_PARTITON+6+0","label":"Partition 1","path":["Wireless Devices","Siren Params 7","Siren Partition"],"type":"BITS","addr":58230,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":7}},
+{"from":-1,"key":"EE_SIREN_PARTITON+6+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+6+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]],
+[3114,[
+{"from":-1,"key":"EE_SIREN_PARTITON+7+0","label":"Partition 1","path":["Wireless Devices","Siren Params 8","Siren Partition"],"type":"BITS","addr":58231,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SIREN_PARTITON+0","device":{"kind":"siren","number":8}},
+{"from":-1,"key":"EE_SIREN_PARTITON+7+1","label":"Partition 2","bitoff":1,"base":"EE_SIREN_PARTITON+1"},
+{"from":-1,"key":"EE_SIREN_PARTITON+7+2","label":"Partition 3","bitoff":2,"base":"EE_SIREN_PARTITON+2"}
+]]
+]}

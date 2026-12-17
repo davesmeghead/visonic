@@ -1,0 +1,14 @@
+{"extends":"pmax_8_51","panel_type":8,"revision":56,"source":"PowerMaster-30 type 8 revision 56","title":"PowerMaster-30 type 8 revision 56",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_RESET_OPTION"],{"options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}}]
+],
+"add":[
+[2860,[
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","type":"BYTE","addr":271,"bits":8,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"}
+]]
+]}

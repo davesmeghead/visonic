@@ -1,0 +1,22 @@
+{"extends":"pmax_15_158","panel_type":15,"revision":154,"source":"PowerMaster-33 type 15 revision 154","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS7_LATCH_KEY",
+"EE_PRIVATE_REPORT",
+"EE_PRIVTEL1",
+"EE_PRIVTEL2",
+"EE_PRIVTEL3",
+"EE_PRIVTEL4",
+"EE_PRV_DIAL_ATT",
+"EE_FLAGS7_TWO_WAY_VOICE",
+"EE_FLAGS9_DIALER_ALL_PHONES",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"add":[
+[3877,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]],
+[3948,[
+{"from":-1,"key":"EE_KIDS_COME_HOME","label":"Kids come Home","addr":54998,"base":"EE_KIDS_COME_HOME"}
+]]
+]}

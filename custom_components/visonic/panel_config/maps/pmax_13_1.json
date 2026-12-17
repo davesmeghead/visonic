@@ -1,0 +1,39 @@
+{"extends":"pmax_8_63","panel_type":13,"revision":1,"source":"PowerMaster-360 type 13 revision 1","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS5_LOW_BATTERY_ACK",
+"EE_SOAK_TEST_TIME",
+"EE_PIAZZO_MODE_PART_1",
+"EE_PIAZZO_MODE_PART_2",
+"EE_PIAZZO_MODE_PART_3",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION"
+],
+"change":[
+[["EE_OPERATION_MODE"],{"options":{"0":"Normal","2":"EN-50131","1":"DD243","3":"BS8243","5":"INCERT","4":"CP01"}}]
+],
+"add":[
+[2838,[
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[2843,[
+{"from":"EE_FLAGS5_LOW_BATTERY_ACK"}
+]],
+[2851,[
+{"from":"EE_SOAK_TEST_TIME"},
+{"from":"EE_PIAZZO_MODE_PART_1"},
+{"from":"EE_PIAZZO_MODE_PART_2"},
+{"from":"EE_PIAZZO_MODE_PART_3"}
+]],
+[2878,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"addr":3034,"options":{"0":"any time","64":"on entry all","128":"on entry wireless","192":"entry + away kp"},"base":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"cncel anounce","addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM","label":"confirm alarm","addr":3035,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3036,"options":{"0":"disable","64":"enable"},"base":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM"}
+]]
+]}

@@ -1,0 +1,7 @@
+{"extends":"pmax_8_171","panel_type":8,"revision":175,"source":"PowerMaster-30 type 8 revision 175","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_HOME_AUTO_SERVICE"
+],
+"change":[
+[["EE_16_PGM_OUTPUTS_LOCATION"],{"options":{"0":"Attic","1":"Back door","2":"Basement","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Closet","7":"Den","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","12":"Front door","13":"Garage","14":"Garage door","15":"Guest room","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Office","23":"Upstairs","24":"Utility room","25":"Yard","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5","31":"Not installed"}}]
+]}

@@ -1,0 +1,45 @@
+{"extends":"pmax_6_9","panel_type":5,"revision":51,"source":"PowerMax Complete Part type 5 revision 51","title":"PowerMax Complete Part type 5 revision 51",
+"remove":[
+"EE_RESET_OPTION",
+"EE_USER_PERMIT",
+"EE_FLAGS9"
+],
+"change":[
+[["EE_ZONE_ID_CHIME+0","EE_ZONE_ID_CHIME+4","EE_ZONE_ID_CHIME+8","EE_ZONE_ID_CHIME+12","EE_ZONE_ID_CHIME+16","EE_ZONE_ID_CHIME+20","EE_ZONE_ID_CHIME+24","EE_ZONE_ID_CHIME+28","EE_ZONE_ID_CHIME+32","EE_ZONE_ID_CHIME+36","EE_ZONE_ID_CHIME+40","EE_ZONE_ID_CHIME+44","EE_ZONE_ID_CHIME+48","EE_ZONE_ID_CHIME+52","EE_ZONE_ID_CHIME+56","EE_ZONE_ID_CHIME+60","EE_ZONE_ID_CHIME+64","EE_ZONE_ID_CHIME+68","EE_ZONE_ID_CHIME+72","EE_ZONE_ID_CHIME+76","EE_ZONE_ID_CHIME+80","EE_ZONE_ID_CHIME+84","EE_ZONE_ID_CHIME+88","EE_ZONE_ID_CHIME+92","EE_ZONE_ID_CHIME+96","EE_ZONE_ID_CHIME+100","EE_ZONE_ID_CHIME+104","EE_ZONE_ID_CHIME+108","EE_ZONE_ID_CHIME+112"],{"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"}}],
+[["EE_KEYFOBE_4PB","EE_KFB_AUX2_FUNC"],{"options":{"1":"status","2":"instant","3":"skip exit delay","4":"PGM/X-10"}}],
+[["EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"options":{"1":"enable  beeps","2":"off when home","0":"disable beeps"}}],
+[["EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"show":true}],
+[["PP_X10_START_HOUR_MIN","PP_X10_STOP_HOUR_MIN"],{"path":["Define Outputs","PGM General Definition","Lockout Time"]}]
+],
+"add":[
+[235,[
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+0","label":"Partition 1","path":["ZONE DEFINITION","Zone No. 30","Zone Partition"],"addr":814,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_ZONES_ENROLLED_PARTITON+0","device":{"kind":"zone","number":30}},
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+1","label":"Partition 2","bitoff":1,"base":"EE_ZONES_ENROLLED_PARTITON+1"},
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+2","label":"Partition 3","bitoff":2,"base":"EE_ZONES_ENROLLED_PARTITON+2"},
+{"from":-1,"key":"EE_ZONE_DESCRIPT+29","label":"Location","path":["ZONE DEFINITION","Zone No. 30"],"type":"BYTE","addr":2909,"bits":8,"bitoff":0,"options":{"12":"Front door","0":"Attic","1":"Back door","2":"Basement","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Closet","7":"Den","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","13":"Garage","14":"Garage door","15":"Guest room","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Office","23":"Upstairs","24":"Utility room","25":"Yard","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5"},"show_if":[],"base":"EE_ZONE_DESCRIPT"},
+{"from":-1,"key":"EE_ZONE_ID_ENROLL_ID+116","label":"Enrolled ID","type":"BYTES","addr":2420,"bits":24,"options":null,"default":"0","base":"EE_ZONE_ID_ENROLL_ID"},
+{"from":-1,"key":"EE_ZONE_ID_CHIME+116","label":"Chime","type":"BITS","addr":2423,"bits":2,"bitoff":4,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"default":null,"base":"EE_ZONE_ID_CHIME"},
+{"from":-1,"key":"EE_ZONE_ID_ENROLL+116","label":"Enroll","bits":1,"bitoff":6,"options":null,"default":"0","base":"EE_ZONE_ID_ENROLL"},
+{"from":-1,"key":"EE_ZONE_ID_TYPE+116","label":"Zone Type","bits":4,"bitoff":0,"options":{"4":"4. Delay 1","6":"1. Inter-Follow","7":"2. Perimeter","8":"3. Perim-Follow","5":"5. Delay 2","9":"6. 24h silent","10":"7. 24h audible","11":"8. Fire","0":"9. Non-alarm","1":"10.Emergency","3":"11.Gas","2":"12.Flood","12":"13.Interior","14":"14.Temperature","13":"15.Home Delay"},"default":null,"base":"EE_ZONE_ID_TYPE"}
+]],
+[263,[
+{"from":-1,"key":"EE_FLAGS7_BACK_LIGHT","label":"Back Light Time","type":"BITS","addr":283,"bits":1,"bitoff":5,"options":{"0":"OFF after 10s","1":"always ON"},"base":"EE_FLAGS7_BACK_LIGHT"}
+]],
+[290,[
+{"from":-1,"key":"EE_CDMA_ANTENNA_SW","label":"Select GSM Antenna","type":"BYTE","addr":447,"bits":8,"options":{"0":"Internal anten.","1":"External anten."},"sensitive":false,"base":"EE_CDMA_ANTENNA_SW"}
+]],
+[329,[
+{"from":-1,"key":"EE_FLAGS4_SEND_CS_WAS_ALARM","label":"Send 2wv Code","path":["COMMUNICATION SETTINGS","Central Station Reporting","2 Way Voice Define"],"type":"BITS","addr":280,"bits":1,"bitoff":6,"options":{"0":"don't send","1":"send"},"default":null,"base":"EE_FLAGS4_SEND_CS_WAS_ALARM"},
+{"from":-1,"key":"EE_CS_2_WAY_V_TIME","label":"Two-Way Voice To Central Stations","type":"BYTE","addr":366,"bits":8,"bitoff":0,"options":{"0":"disable","10":"time out 10 s","45":"time out 45 s","60":"time out 60 s","90":"time out 90 s","120":"time out  2 m","1":"ring back"},"base":"EE_CS_2_WAY_V_TIME"},
+{"from":-1,"key":"EE_RING_BACK_TIME","label":"Ringback Time","addr":358,"options":{"1":"1  minute","3":"3  minutes","5":"5  minutes","10":"10 minutes"},"base":"EE_RING_BACK_TIME"},
+{"from":-1,"key":"EE_MIC_AGC_ENABLE","label":"Ambient Level","addr":388,"options":{"1":"low","0":"high"},"base":"EE_MIC_AGC_ENABLE"}
+]],
+[339,[
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"0":"disable two-way","1":"enable two-way"},"base":"EE_FLAGS7_TWO_WAY_VOICE"}
+]],
+[361,[
+{"from":-1,"key":"EE_FLAGS7_STROB_OR_INTSIR","label":"Define INT/Strobe","path":["Define Outputs","INT/Strobe Define"],"type":"BITS","addr":283,"bits":1,"bitoff":1,"options":{"0":"internal siren","1":"strobe"},"default":null,"base":"EE_FLAGS7_STROB_OR_INTSIR"},
+{"from":-1,"key":"EE_VOICE_BOX","label":"Voice Box Mode","path":["Define Voice"],"type":"BYTE","addr":476,"bits":8,"bitoff":0,"options":{"1":"NO VOICE BOX","2":"VOICE BOX ONLY","3":"VOICE BOX MIXED"},"base":"EE_VOICE_BOX"},
+{"from":-1,"key":"EE_VOICE_OPTIONS","label":"Set Voice Option","path":["USER SETTINGS"],"addr":763,"options":{"1":"enable prompts","0":"disable prompts"},"base":"EE_VOICE_OPTIONS"}
+]]
+]}

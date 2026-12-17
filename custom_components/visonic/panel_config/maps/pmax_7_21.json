@@ -1,0 +1,154 @@
+{"extends":"pmax_7_7","panel_type":7,"revision":21,"source":"PowerMaster-10 type 7 revision 21","title":"PowerMaster-10 type 7 revision 21","rf_classes_by_kind":{"zone":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":null},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"51":{"prefix":"171","name":null},"52":{"prefix":"172","name":null},"53":{"prefix":"170","name":null},"54":{"prefix":"173","name":null},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"keyfob":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"300","name":"keyfob"},"2":{"prefix":"301","name":"keyfob arm led"},"3":{"prefix":null,"name":"keyfob arming station"},"255":{"prefix":null,"name":"Invalid Subtype"}},"keypad":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"370","name":"keypad"},"2":{"prefix":"371","name":"prox keypad"},"5":{"prefix":"374","name":"LCD keypad"},"6":{"prefix":"375","name":"LCD kPGR"},"255":{"prefix":null,"name":"Invalid Subtype"}},"siren":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"410","name":"Siren Outdoor"},"2":{"prefix":"400","name":"Siren Indoor"},"3":{"prefix":"411","name":"Siren Outdoor AC"},"255":{"prefix":null,"name":"Invalid Subtype"}}},
+"remove":[
+"PP_G_CODE_1",
+"EE_CONFIRM_ALARM_TIME"
+],
+"change":[
+[["EE_ZONE_CHIME+0","EE_ZONE_CHIME+1","EE_ZONE_CHIME+2","EE_ZONE_CHIME+3","EE_ZONE_CHIME+4","EE_ZONE_CHIME+5","EE_ZONE_CHIME+6","EE_ZONE_CHIME+7","EE_ZONE_CHIME+8","EE_ZONE_CHIME+9","EE_ZONE_CHIME+10","EE_ZONE_CHIME+11","EE_ZONE_CHIME+12","EE_ZONE_CHIME+13","EE_ZONE_CHIME+14","EE_ZONE_CHIME+15","EE_ZONE_CHIME+16","EE_ZONE_CHIME+17","EE_ZONE_CHIME+18","EE_ZONE_CHIME+19","EE_ZONE_CHIME+20","EE_ZONE_CHIME+21","EE_ZONE_CHIME+22","EE_ZONE_CHIME+23","EE_ZONE_CHIME+24","EE_ZONE_CHIME+25","EE_ZONE_CHIME+26","EE_ZONE_CHIME+27","EE_ZONE_CHIME+28","EE_ZONE_CHIME+29"],{"options":{"0":"chime OFF","1":"melody-chime"},"show":true}],
+[["EE_DETECTOR_MOTION_ANTI_CLOAK0","EE_DETECTOR_MOTION_ANTI_CLOAK1","EE_DETECTOR_MOTION_ANTI_CLOAK2","EE_DETECTOR_MOTION_ANTI_CLOAK3","EE_DETECTOR_MOTION_ANTI_CLOAK4","EE_DETECTOR_MOTION_ANTI_CLOAK5","EE_DETECTOR_MOTION_ANTI_CLOAK6","EE_DETECTOR_MOTION_ANTI_CLOAK7","EE_DETECTOR_MOTION_ANTI_CLOAK8","EE_DETECTOR_MOTION_ANTI_CLOAK9","EE_DETECTOR_MOTION_ANTI_CLOAK10","EE_DETECTOR_MOTION_ANTI_CLOAK11","EE_DETECTOR_MOTION_ANTI_CLOAK12","EE_DETECTOR_MOTION_ANTI_CLOAK13","EE_DETECTOR_MOTION_ANTI_CLOAK14","EE_DETECTOR_MOTION_ANTI_CLOAK15","EE_DETECTOR_MOTION_ANTI_CLOAK16","EE_DETECTOR_MOTION_ANTI_CLOAK17","EE_DETECTOR_MOTION_ANTI_CLOAK18","EE_DETECTOR_MOTION_ANTI_CLOAK19","EE_DETECTOR_MOTION_ANTI_CLOAK20","EE_DETECTOR_MOTION_ANTI_CLOAK21","EE_DETECTOR_MOTION_ANTI_CLOAK22","EE_DETECTOR_MOTION_ANTI_CLOAK23","EE_DETECTOR_MOTION_ANTI_CLOAK24","EE_DETECTOR_MOTION_ANTI_CLOAK25","EE_DETECTOR_MOTION_ANTI_CLOAK26","EE_DETECTOR_MOTION_ANTI_CLOAK27","EE_DETECTOR_MOTION_ANTI_CLOAK28","EE_DETECTOR_MOTION_ANTI_CLOAK29"],{"label":"anti-cloak"}],
+[["EE_FORCE_HOME_NETWORK"],{"options":{"1":"roam enable","0":"roam disable"}}],
+[["EE_FLAGS9_DIALER_REMOTE_ACCESS"],{"default":"0"}],
+[["PP_USER_CODE_2","PP_USER_CODE_3","PP_USER_CODE_4","PP_USER_CODE_5","PP_USER_CODE_6","PP_USER_CODE_7","PP_USER_CODE_8"],{"default":"0000"}],
+[["EE_KEYFOBS_AUX_A+0","EE_KEYFOBS_AUX_A+1","EE_KEYFOBS_AUX_A+2","EE_KEYFOBS_AUX_A+3","EE_KEYFOBS_AUX_A+4","EE_KEYFOBS_AUX_A+5","EE_KEYFOBS_AUX_A+6","EE_KEYFOBS_AUX_A+7"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","2":"Arm Instant","0":"Not Used","1":"Status"}}],
+[["EE_KEYPADS_BUTTON_STAR+0","EE_KEYPADS_BUTTON_STAR+1","EE_KEYPADS_BUTTON_STAR+2","EE_KEYPADS_BUTTON_STAR+3","EE_KEYPADS_BUTTON_STAR+4","EE_KEYPADS_BUTTON_STAR+5","EE_KEYPADS_BUTTON_STAR+6","EE_KEYPADS_BUTTON_STAR+7"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","0":"Not Used","1":"Status"}}]
+],
+"add":[
+[995,[
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_1","label":"Piezo beeps P1","path":["PANEL DEFINITION","Piezo beeps"],"type":"BITS","addr":261,"bits":2,"options":{"2":"ON","3":"OFF exit home","0":"OFF","1":"OFF when home"},"base":"EE_PIAZZO_MODE_PART_1"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_2","label":"Piezo beeps P2","bitoff":2,"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_PIAZZO_MODE_PART_2"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_3","label":"Piezo beeps P3","bitoff":4,"base":"EE_PIAZZO_MODE_PART_3"},
+{"from":"EE_CONFIRM_ALARM_TIME"},
+{"from":-1,"key":"EE_ABOTR_FIRE_TIME","label":"Abort Fire Time","addr":481,"options":{"0":"0 seconds","30":"30 seconds","60":"60 seconds","90":"90 seconds"},"base":"EE_ABOTR_FIRE_TIME"}
+]],
+[1012,[
+{"from":-1,"key":"EE_FLAGS9","label":"Transfer Protocol","type":"BITS","addr":285,"bits":1,"bitoff":3,"options":{"0":"TCP","1":"UDP"},"base":"EE_FLAGS9"},
+{"from":-1,"key":"EE_COMM_FLAGS","label":"GPRS Always ON","type":"BYTE","addr":1003,"bits":8,"bitoff":0,"options":{"0":"Disable","2":"Enable"},"base":"EE_COMM_FLAGS"}
+]],
+[1085,[
+{"from":-1,"key":"EE_SQUAWK_OPTION","label":"Squawk Option","type":"BYTE","addr":764,"bits":8,"options":{"0":"Squawk OFF","1":"Squawk ON"},"default":null,"base":"EE_SQUAWK_OPTION"}
+]],
+[1120,[
+{"from":-1,"key":"EE_KEYFOB_RFID+0","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 1"],"type":"RFID","addr":46338,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46343},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+0","label":"Enrolled","type":"BITS","addr":46347,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+0","label":"Subtype","type":"BYTE","addr":46343,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1127,[
+{"from":-1,"key":"EE_KEYFOB_RFID+10","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 2"],"type":"RFID","addr":46348,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46353},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+10","label":"Enrolled","type":"BITS","addr":46357,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+10","label":"Subtype","type":"BYTE","addr":46353,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1134,[
+{"from":-1,"key":"EE_KEYFOB_RFID+20","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 3"],"type":"RFID","addr":46358,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46363},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+20","label":"Enrolled","type":"BITS","addr":46367,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+20","label":"Subtype","type":"BYTE","addr":46363,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1141,[
+{"from":-1,"key":"EE_KEYFOB_RFID+30","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 4"],"type":"RFID","addr":46368,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46373},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+30","label":"Enrolled","type":"BITS","addr":46377,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+30","label":"Subtype","type":"BYTE","addr":46373,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1148,[
+{"from":-1,"key":"EE_KEYFOB_RFID+40","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 5"],"type":"RFID","addr":46378,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46383},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+40","label":"Enrolled","type":"BITS","addr":46387,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+40","label":"Subtype","type":"BYTE","addr":46383,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1155,[
+{"from":-1,"key":"EE_KEYFOB_RFID+50","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 6"],"type":"RFID","addr":46388,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46393},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+50","label":"Enrolled","type":"BITS","addr":46397,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+50","label":"Subtype","type":"BYTE","addr":46393,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1162,[
+{"from":-1,"key":"EE_KEYFOB_RFID+60","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 7"],"type":"RFID","addr":46398,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46403},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+60","label":"Enrolled","type":"BITS","addr":46407,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+60","label":"Subtype","type":"BYTE","addr":46403,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1169,[
+{"from":-1,"key":"EE_KEYFOB_RFID+70","label":"Rf-id#","path":["Wireless Devices","Keyfob Params 8"],"type":"RFID","addr":46408,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYFOB_RFID","rf_class_addr":46413},
+{"from":-1,"key":"EE_KEYFOB_ENROLLED+70","label":"Enrolled","type":"BITS","addr":46417,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYFOB_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYFOB_SUBTYPE+70","label":"Subtype","type":"BYTE","addr":46413,"bits":8,"options":{"0":"N/A","1":"keyfob","2":"keyfob arm led","3":"keyfob arming station","255":"Invalid Subtype"},"base":"EE_KEYFOB_SUBTYPE"}
+]],
+[1176,[
+{"from":-1,"key":"EE_KEYPAD_RFID+0 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 1"],"type":"RFID","addr":46898,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46903},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+0","label":"Enrolled","type":"BITS","addr":46907,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+0","label":"Subtype","type":"BYTE","addr":46903,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1182,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52286,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1190,[
+{"from":-1,"key":"EE_KEYPAD_RFID+10 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 2"],"type":"RFID","addr":46908,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46913},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+10","label":"Enrolled","type":"BITS","addr":46917,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+10","label":"Subtype","type":"BYTE","addr":46913,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1196,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52287,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1204,[
+{"from":-1,"key":"EE_KEYPAD_RFID+20 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 3"],"type":"RFID","addr":46918,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46923},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+20","label":"Enrolled","type":"BITS","addr":46927,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+20","label":"Subtype","type":"BYTE","addr":46923,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1210,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52288,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1218,[
+{"from":-1,"key":"EE_KEYPAD_RFID+30 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 4"],"type":"RFID","addr":46928,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46933},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+30","label":"Enrolled","type":"BITS","addr":46937,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+30","label":"Subtype","type":"BYTE","addr":46933,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1224,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52289,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1232,[
+{"from":-1,"key":"EE_KEYPAD_RFID+40 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 5"],"type":"RFID","addr":46938,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46943},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+40","label":"Enrolled","type":"BITS","addr":46947,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+40","label":"Subtype","type":"BYTE","addr":46943,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1238,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52290,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1246,[
+{"from":-1,"key":"EE_KEYPAD_RFID+50 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 6"],"type":"RFID","addr":46948,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46953},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+50","label":"Enrolled","type":"BITS","addr":46957,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+50","label":"Subtype","type":"BYTE","addr":46953,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1252,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52291,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1260,[
+{"from":-1,"key":"EE_KEYPAD_RFID+60 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 7"],"type":"RFID","addr":46958,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46963},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+60","label":"Enrolled","type":"BITS","addr":46967,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+60","label":"Subtype","type":"BYTE","addr":46963,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1266,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52292,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1274,[
+{"from":-1,"key":"EE_KEYPAD_RFID+70 ","label":"Rf-id#","path":["Wireless Devices","Keypad Params 8"],"type":"RFID","addr":46968,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_KEYPAD_RFID","rf_class_addr":46973},
+{"from":-1,"key":"EE_KEYPAD_ENROLLED+70","label":"Enrolled","type":"BITS","addr":46977,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_KEYPAD_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_KEYPAD_SUBTYPE+70","label":"Subtype","type":"BYTE","addr":46973,"bits":8,"options":{"0":"N/A","1":"keypad","2":"prox keypad","5":"LCD keypad","6":"LCD kPGR","255":"Invalid Subtype"},"base":"EE_KEYPAD_SUBTYPE"}
+]],
+[1280,[
+{"from":-1,"key":"EE_KEYPADS_TROUBLE_V_MEMORY+1","label":"trouble   memory","addr":52293,"options":{"1":"Indicated","0":"NOT indicated"},"base":"EE_KEYPADS_TROUBLE_V_MEMORY+1"}
+]],
+[1288,[
+{"from":-1,"key":"EE_SIREN_RFID+0","label":"Rf-id#","path":["Wireless Devices","Siren Params 1"],"type":"RFID","addr":46818,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46823},
+{"from":-1,"key":"EE_SIREN_ENROLLED+0","label":"Enrolled","type":"BITS","addr":46827,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+0","label":"Subtype","type":"BYTE","addr":46823,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"}
+]],
+[1301,[
+{"from":-1,"key":"EE_SIREN_RFID+10","label":"Rf-id#","path":["Wireless Devices","Siren Params 2"],"type":"RFID","addr":46828,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46833},
+{"from":-1,"key":"EE_SIREN_ENROLLED+10","label":"Enrolled","type":"BITS","addr":46837,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+10","label":"Subtype","type":"BYTE","addr":46833,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"}
+]],
+[1314,[
+{"from":-1,"key":"EE_SIREN_RFID+20","label":"Rf-id#","path":["Wireless Devices","Siren Params 3"],"type":"RFID","addr":46838,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46843},
+{"from":-1,"key":"EE_SIREN_ENROLLED+20","label":"Enrolled","type":"BITS","addr":46847,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+20","label":"Subtype","type":"BYTE","addr":46843,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"}
+]],
+[1327,[
+{"from":-1,"key":"EE_SIREN_RFID+30","label":"Rf-id#","path":["Wireless Devices","Siren Params 4"],"type":"RFID","addr":46848,"bits":32,"bitoff":0,"options":null,"default":"0","show_if":[],"base":"EE_SIREN_RFID","rf_class_addr":46853},
+{"from":-1,"key":"EE_SIREN_ENROLLED+30","label":"Enrolled","type":"BITS","addr":46857,"bits":2,"options":{"1":"ON","0":"OFF","2":"pre-enroll"},"default":null,"base":"EE_SIREN_ENROLLED","rf_class_addr":null},
+{"from":-1,"key":"EE_SIREN_SUBTYPE+30","label":"Subtype","type":"BYTE","addr":46853,"bits":8,"options":{"0":"N/A","2":"Siren Indoor","1":"Siren Outdoor","3":"Siren Outdoor AC","255":"Invalid Subtype"},"base":"EE_SIREN_SUBTYPE"}
+]]
+]}

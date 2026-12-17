@@ -1,0 +1,127 @@
+{
+ "EE_BELL_TIME": {
+  "index": 107,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_CHIME_SIGNAL_VOL_LEVEL": {
+  "index": 299,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_CONFIRM_BEEPS_VOL_LEVEL": {
+  "index": 301,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_ENTRY_DELAY1": {
+  "index": 237,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_ENTRY_DELAY2": {
+  "index": 238,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_EXIT_DELAY": {
+  "index": 88,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_EXIT_ENTRY_BEEPS_VOL_LEVEL": {
+  "index": 300,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_FILM_REPORT_CHANNEL": {
+  "index": 225,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_KP_BEEPS_VOL_LEVEL": {
+  "index": 298,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_NONE_ACTIVE_TIME": {
+  "index": 98,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_PARTITIONIG_SET": {
+  "index": 48,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_PGM_5_OPTION": {
+  "index": 239,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_SCREEN_SAVER": {
+  "index": 115,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_SMOKE_FAST_MISS_ENAB": {
+  "index": 259,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_SOAK_TEST_TIME": {
+  "index": 255,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_SOAK_TEST_ZONE_ENABLE_TBL": {
+  "index": 256,
+  "kind": "table",
+  "verified": true
+ },
+ "EE_SQUAWK_OPTION": {
+  "index": 73,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_STROBE_TIMER": {
+  "index": 108,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_TROUBLE_BEEPS_VOL_LEVEL": {
+  "index": 302,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_VOICE_OPTIONS": {
+  "index": 82,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_VOICE_VOLUME_VOL_LEVEL": {
+  "index": 303,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_ZONE_CHIME": {
+  "index": 51,
+  "kind": "table",
+  "verified": true
+ },
+ "EE_ZONE_DESCRIPT": {
+  "index": 50,
+  "kind": "table",
+  "verified": true
+ },
+ "EE_ZONE_SWING_COUNT": {
+  "index": 94,
+  "kind": "scalar",
+  "verified": true
+ },
+ "EE_ZONE_TYPE": {
+  "index": 49,
+  "kind": "table",
+  "verified": true
+ }
+}

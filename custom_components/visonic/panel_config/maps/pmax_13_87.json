@@ -1,0 +1,37 @@
+{"extends":"pmax_13_88","panel_type":13,"revision":87,"source":"PowerMaster-360 type 13 revision 87","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_RESET_OPTION",
+"EE_FLAGS6_SIREN_WHENLINE_FAILER",
+"EE_ACCOUNT_TEL2",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131 SETUP"]}]
+],
+"add":[
+[732,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Battery type","addr":279,"options":{"0":"7.2V NiMH","1":"9.6V NiMH"},"show":false,"base":"EE_BATTERY_CHARGE_CURRENT"}
+]],
+[739,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","Security Standard Active Mode"],"type":"BYTE","addr":480,"bits":8,"bitoff":0,"options":{"2":"EN-50131","1":"DD243","3":"BS8243"},"show":true,"show_if":[],"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"entry alarm","addr":496,"options":{"3":"DD243","0":"normal mode"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[758,[
+{"from":"EE_FLAGS9_REPORT_CONFIRM_ALARM","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131 SETUP"]},
+{"from":"EE_RESET_OPTION","label":"Reset Option","options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}},
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","addr":271,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"}
+]]
+]}

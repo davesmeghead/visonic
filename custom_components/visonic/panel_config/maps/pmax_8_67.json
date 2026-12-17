@@ -1,0 +1,228 @@
+{"extends":"pmax_10_67","panel_type":8,"revision":67,"source":"PowerMaster-30 type 8 revision 67","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_BS8243_ABORT_TIME#2",
+"EE_BS8243_ALARM_CANCEL_TIME#2"
+],
+"change":[
+[["EE_ZONE_DESCRIPT+0","EE_ZONE_DESCRIPT+1","EE_ZONE_DESCRIPT+2","EE_ZONE_DESCRIPT+3","EE_ZONE_DESCRIPT+4","EE_ZONE_DESCRIPT+5","EE_ZONE_DESCRIPT+6","EE_ZONE_DESCRIPT+7","EE_ZONE_DESCRIPT+8","EE_ZONE_DESCRIPT+9","EE_ZONE_DESCRIPT+10","EE_ZONE_DESCRIPT+11","EE_ZONE_DESCRIPT+12","EE_ZONE_DESCRIPT+13","EE_ZONE_DESCRIPT+14","EE_ZONE_DESCRIPT+15","EE_ZONE_DESCRIPT+16","EE_ZONE_DESCRIPT+17","EE_ZONE_DESCRIPT+18","EE_ZONE_DESCRIPT+19","EE_ZONE_DESCRIPT+20","EE_ZONE_DESCRIPT+21","EE_ZONE_DESCRIPT+22","EE_ZONE_DESCRIPT+23","EE_ZONE_DESCRIPT+24","EE_ZONE_DESCRIPT+25","EE_ZONE_DESCRIPT+26","EE_ZONE_DESCRIPT+27","EE_ZONE_DESCRIPT+28","EE_ZONE_DESCRIPT+29","EE_ZONE_DESCRIPT+30","EE_ZONE_DESCRIPT+31","EE_ZONE_DESCRIPT+32","EE_ZONE_DESCRIPT+33","EE_ZONE_DESCRIPT+34","EE_ZONE_DESCRIPT+35","EE_ZONE_DESCRIPT+36","EE_ZONE_DESCRIPT+37","EE_ZONE_DESCRIPT+38","EE_ZONE_DESCRIPT+39","EE_ZONE_DESCRIPT+40","EE_ZONE_DESCRIPT+41","EE_ZONE_DESCRIPT+42","EE_ZONE_DESCRIPT+43","EE_ZONE_DESCRIPT+44","EE_ZONE_DESCRIPT+45","EE_ZONE_DESCRIPT+46","EE_ZONE_DESCRIPT+47","EE_ZONE_DESCRIPT+48","EE_ZONE_DESCRIPT+49","EE_ZONE_DESCRIPT+50","EE_ZONE_DESCRIPT+51","EE_ZONE_DESCRIPT+52","EE_ZONE_DESCRIPT+53","EE_ZONE_DESCRIPT+54","EE_ZONE_DESCRIPT+55","EE_ZONE_DESCRIPT+56","EE_ZONE_DESCRIPT+57","EE_ZONE_DESCRIPT+58","EE_ZONE_DESCRIPT+59","EE_ZONE_DESCRIPT+60","EE_ZONE_DESCRIPT+61","EE_ZONE_DESCRIPT+62","EE_ZONE_DESCRIPT+63"],{"options":{"0":"Attic","1":"Back door","2":"Basement","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Closet","7":"Den","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","12":"Front door","13":"Garage","14":"Garage door","15":"Guest room","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Office","23":"Upstairs","24":"Utility room","25":"Yard","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5","31":"Not installed"}}],
+[["EE_KEYFOBS_AUX_A+0","EE_KEYFOBS_AUX_A+1","EE_KEYFOBS_AUX_A+2","EE_KEYFOBS_AUX_A+3","EE_KEYFOBS_AUX_A+4","EE_KEYFOBS_AUX_A+5","EE_KEYFOBS_AUX_A+6","EE_KEYFOBS_AUX_A+7","EE_KEYFOBS_AUX_A+8","EE_KEYFOBS_AUX_A+9","EE_KEYFOBS_AUX_A+10","EE_KEYFOBS_AUX_A+11","EE_KEYFOBS_AUX_A+12","EE_KEYFOBS_AUX_A+13","EE_KEYFOBS_AUX_A+14","EE_KEYFOBS_AUX_A+15","EE_KEYFOBS_AUX_A+16","EE_KEYFOBS_AUX_A+17","EE_KEYFOBS_AUX_A+18","EE_KEYFOBS_AUX_A+19","EE_KEYFOBS_AUX_A+20","EE_KEYFOBS_AUX_A+21","EE_KEYFOBS_AUX_A+22","EE_KEYFOBS_AUX_A+23","EE_KEYFOBS_AUX_A+24","EE_KEYFOBS_AUX_A+25","EE_KEYFOBS_AUX_A+26","EE_KEYFOBS_AUX_A+27","EE_KEYFOBS_AUX_A+28","EE_KEYFOBS_AUX_A+29","EE_KEYFOBS_AUX_A+30","EE_KEYFOBS_AUX_A+31"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","2":"Arm Instant","0":"Not Used","1":"Status"}}],
+[["EE_KEYPADS_BUTTON_STAR+0","EE_KEYPADS_BUTTON_STAR+1","EE_KEYPADS_BUTTON_STAR+2","EE_KEYPADS_BUTTON_STAR+3","EE_KEYPADS_BUTTON_STAR+4","EE_KEYPADS_BUTTON_STAR+5","EE_KEYPADS_BUTTON_STAR+6","EE_KEYPADS_BUTTON_STAR+7","EE_KEYPADS_BUTTON_STAR+8","EE_KEYPADS_BUTTON_STAR+9","EE_KEYPADS_BUTTON_STAR+10","EE_KEYPADS_BUTTON_STAR+11","EE_KEYPADS_BUTTON_STAR+12","EE_KEYPADS_BUTTON_STAR+13","EE_KEYPADS_BUTTON_STAR+14","EE_KEYPADS_BUTTON_STAR+15","EE_KEYPADS_BUTTON_STAR+16","EE_KEYPADS_BUTTON_STAR+17","EE_KEYPADS_BUTTON_STAR+18","EE_KEYPADS_BUTTON_STAR+19","EE_KEYPADS_BUTTON_STAR+20","EE_KEYPADS_BUTTON_STAR+21","EE_KEYPADS_BUTTON_STAR+22","EE_KEYPADS_BUTTON_STAR+23","EE_KEYPADS_BUTTON_STAR+24","EE_KEYPADS_BUTTON_STAR+25","EE_KEYPADS_BUTTON_STAR+26","EE_KEYPADS_BUTTON_STAR+27","EE_KEYPADS_BUTTON_STAR+28","EE_KEYPADS_BUTTON_STAR+29","EE_KEYPADS_BUTTON_STAR+30","EE_KEYPADS_BUTTON_STAR+31"],{"options":{"5":"Stop Beeps","3":"Skip exit delay","4":"PGM","0":"Not Used","1":"Status"}}]
+],
+"add":[
+[9,[
+{"from":-1,"key":"EE_ZONE_CHIME+0","label":"Chime","addr":2616,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+0",41],["EE_ZONE_SUBTYPE+0",42],["EE_ZONE_SUBTYPE+0",45],["EE_ZONE_SUBTYPE+0",1],["EE_ZONE_SUBTYPE+0",3],["EE_ZONE_SUBTYPE+0",6],["EE_ZONE_SUBTYPE+0",8],["EE_ZONE_SUBTYPE+0",4],["EE_ZONE_SUBTYPE+0",10],["EE_ZONE_SUBTYPE+0",7],["EE_ZONE_SUBTYPE+0",254]],"base":"EE_ZONE_CHIME"}
+]],
+[53,[
+{"from":-1,"key":"EE_ZONE_CHIME+1","label":"Chime","addr":2617,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+10",41],["EE_ZONE_SUBTYPE+10",42],["EE_ZONE_SUBTYPE+10",45],["EE_ZONE_SUBTYPE+10",1],["EE_ZONE_SUBTYPE+10",3],["EE_ZONE_SUBTYPE+10",6],["EE_ZONE_SUBTYPE+10",8],["EE_ZONE_SUBTYPE+10",4],["EE_ZONE_SUBTYPE+10",10],["EE_ZONE_SUBTYPE+10",7],["EE_ZONE_SUBTYPE+10",254]],"base":"EE_ZONE_CHIME"}
+]],
+[97,[
+{"from":-1,"key":"EE_ZONE_CHIME+2","label":"Chime","addr":2618,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+20",41],["EE_ZONE_SUBTYPE+20",42],["EE_ZONE_SUBTYPE+20",45],["EE_ZONE_SUBTYPE+20",1],["EE_ZONE_SUBTYPE+20",3],["EE_ZONE_SUBTYPE+20",6],["EE_ZONE_SUBTYPE+20",8],["EE_ZONE_SUBTYPE+20",4],["EE_ZONE_SUBTYPE+20",10],["EE_ZONE_SUBTYPE+20",7],["EE_ZONE_SUBTYPE+20",254]],"base":"EE_ZONE_CHIME"}
+]],
+[141,[
+{"from":-1,"key":"EE_ZONE_CHIME+3","label":"Chime","addr":2619,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+30",41],["EE_ZONE_SUBTYPE+30",42],["EE_ZONE_SUBTYPE+30",45],["EE_ZONE_SUBTYPE+30",1],["EE_ZONE_SUBTYPE+30",3],["EE_ZONE_SUBTYPE+30",6],["EE_ZONE_SUBTYPE+30",8],["EE_ZONE_SUBTYPE+30",4],["EE_ZONE_SUBTYPE+30",10],["EE_ZONE_SUBTYPE+30",7],["EE_ZONE_SUBTYPE+30",254]],"base":"EE_ZONE_CHIME"}
+]],
+[185,[
+{"from":-1,"key":"EE_ZONE_CHIME+4","label":"Chime","addr":2620,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+40",41],["EE_ZONE_SUBTYPE+40",42],["EE_ZONE_SUBTYPE+40",45],["EE_ZONE_SUBTYPE+40",1],["EE_ZONE_SUBTYPE+40",3],["EE_ZONE_SUBTYPE+40",6],["EE_ZONE_SUBTYPE+40",8],["EE_ZONE_SUBTYPE+40",4],["EE_ZONE_SUBTYPE+40",10],["EE_ZONE_SUBTYPE+40",7],["EE_ZONE_SUBTYPE+40",254]],"base":"EE_ZONE_CHIME"}
+]],
+[229,[
+{"from":-1,"key":"EE_ZONE_CHIME+5","label":"Chime","addr":2621,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+50",41],["EE_ZONE_SUBTYPE+50",42],["EE_ZONE_SUBTYPE+50",45],["EE_ZONE_SUBTYPE+50",1],["EE_ZONE_SUBTYPE+50",3],["EE_ZONE_SUBTYPE+50",6],["EE_ZONE_SUBTYPE+50",8],["EE_ZONE_SUBTYPE+50",4],["EE_ZONE_SUBTYPE+50",10],["EE_ZONE_SUBTYPE+50",7],["EE_ZONE_SUBTYPE+50",254]],"base":"EE_ZONE_CHIME"}
+]],
+[273,[
+{"from":-1,"key":"EE_ZONE_CHIME+6","label":"Chime","addr":2622,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+60",41],["EE_ZONE_SUBTYPE+60",42],["EE_ZONE_SUBTYPE+60",45],["EE_ZONE_SUBTYPE+60",1],["EE_ZONE_SUBTYPE+60",3],["EE_ZONE_SUBTYPE+60",6],["EE_ZONE_SUBTYPE+60",8],["EE_ZONE_SUBTYPE+60",4],["EE_ZONE_SUBTYPE+60",10],["EE_ZONE_SUBTYPE+60",7],["EE_ZONE_SUBTYPE+60",254]],"base":"EE_ZONE_CHIME"}
+]],
+[317,[
+{"from":-1,"key":"EE_ZONE_CHIME+7","label":"Chime","addr":2623,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+70",41],["EE_ZONE_SUBTYPE+70",42],["EE_ZONE_SUBTYPE+70",45],["EE_ZONE_SUBTYPE+70",1],["EE_ZONE_SUBTYPE+70",3],["EE_ZONE_SUBTYPE+70",6],["EE_ZONE_SUBTYPE+70",8],["EE_ZONE_SUBTYPE+70",4],["EE_ZONE_SUBTYPE+70",10],["EE_ZONE_SUBTYPE+70",7],["EE_ZONE_SUBTYPE+70",254]],"base":"EE_ZONE_CHIME"}
+]],
+[361,[
+{"from":-1,"key":"EE_ZONE_CHIME+8","label":"Chime","addr":2624,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+80",41],["EE_ZONE_SUBTYPE+80",42],["EE_ZONE_SUBTYPE+80",45],["EE_ZONE_SUBTYPE+80",1],["EE_ZONE_SUBTYPE+80",3],["EE_ZONE_SUBTYPE+80",6],["EE_ZONE_SUBTYPE+80",8],["EE_ZONE_SUBTYPE+80",4],["EE_ZONE_SUBTYPE+80",10],["EE_ZONE_SUBTYPE+80",7],["EE_ZONE_SUBTYPE+80",254]],"base":"EE_ZONE_CHIME"}
+]],
+[405,[
+{"from":-1,"key":"EE_ZONE_CHIME+9","label":"Chime","addr":2625,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+90",41],["EE_ZONE_SUBTYPE+90",42],["EE_ZONE_SUBTYPE+90",45],["EE_ZONE_SUBTYPE+90",1],["EE_ZONE_SUBTYPE+90",3],["EE_ZONE_SUBTYPE+90",6],["EE_ZONE_SUBTYPE+90",8],["EE_ZONE_SUBTYPE+90",4],["EE_ZONE_SUBTYPE+90",10],["EE_ZONE_SUBTYPE+90",7],["EE_ZONE_SUBTYPE+90",254]],"base":"EE_ZONE_CHIME"}
+]],
+[449,[
+{"from":-1,"key":"EE_ZONE_CHIME+10","label":"Chime","addr":2626,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+100",41],["EE_ZONE_SUBTYPE+100",42],["EE_ZONE_SUBTYPE+100",45],["EE_ZONE_SUBTYPE+100",1],["EE_ZONE_SUBTYPE+100",3],["EE_ZONE_SUBTYPE+100",6],["EE_ZONE_SUBTYPE+100",8],["EE_ZONE_SUBTYPE+100",4],["EE_ZONE_SUBTYPE+100",10],["EE_ZONE_SUBTYPE+100",7],["EE_ZONE_SUBTYPE+100",254]],"base":"EE_ZONE_CHIME"}
+]],
+[493,[
+{"from":-1,"key":"EE_ZONE_CHIME+11","label":"Chime","addr":2627,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+110",41],["EE_ZONE_SUBTYPE+110",42],["EE_ZONE_SUBTYPE+110",45],["EE_ZONE_SUBTYPE+110",1],["EE_ZONE_SUBTYPE+110",3],["EE_ZONE_SUBTYPE+110",6],["EE_ZONE_SUBTYPE+110",8],["EE_ZONE_SUBTYPE+110",4],["EE_ZONE_SUBTYPE+110",10],["EE_ZONE_SUBTYPE+110",7],["EE_ZONE_SUBTYPE+110",254]],"base":"EE_ZONE_CHIME"}
+]],
+[537,[
+{"from":-1,"key":"EE_ZONE_CHIME+12","label":"Chime","addr":2628,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+120",41],["EE_ZONE_SUBTYPE+120",42],["EE_ZONE_SUBTYPE+120",45],["EE_ZONE_SUBTYPE+120",1],["EE_ZONE_SUBTYPE+120",3],["EE_ZONE_SUBTYPE+120",6],["EE_ZONE_SUBTYPE+120",8],["EE_ZONE_SUBTYPE+120",4],["EE_ZONE_SUBTYPE+120",10],["EE_ZONE_SUBTYPE+120",7],["EE_ZONE_SUBTYPE+120",254]],"base":"EE_ZONE_CHIME"}
+]],
+[581,[
+{"from":-1,"key":"EE_ZONE_CHIME+13","label":"Chime","addr":2629,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+130",41],["EE_ZONE_SUBTYPE+130",42],["EE_ZONE_SUBTYPE+130",45],["EE_ZONE_SUBTYPE+130",1],["EE_ZONE_SUBTYPE+130",3],["EE_ZONE_SUBTYPE+130",6],["EE_ZONE_SUBTYPE+130",8],["EE_ZONE_SUBTYPE+130",4],["EE_ZONE_SUBTYPE+130",10],["EE_ZONE_SUBTYPE+130",7],["EE_ZONE_SUBTYPE+130",254]],"base":"EE_ZONE_CHIME"}
+]],
+[625,[
+{"from":-1,"key":"EE_ZONE_CHIME+14","label":"Chime","addr":2630,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+140",41],["EE_ZONE_SUBTYPE+140",42],["EE_ZONE_SUBTYPE+140",45],["EE_ZONE_SUBTYPE+140",1],["EE_ZONE_SUBTYPE+140",3],["EE_ZONE_SUBTYPE+140",6],["EE_ZONE_SUBTYPE+140",8],["EE_ZONE_SUBTYPE+140",4],["EE_ZONE_SUBTYPE+140",10],["EE_ZONE_SUBTYPE+140",7],["EE_ZONE_SUBTYPE+140",254]],"base":"EE_ZONE_CHIME"}
+]],
+[669,[
+{"from":-1,"key":"EE_ZONE_CHIME+15","label":"Chime","addr":2631,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+150",41],["EE_ZONE_SUBTYPE+150",42],["EE_ZONE_SUBTYPE+150",45],["EE_ZONE_SUBTYPE+150",1],["EE_ZONE_SUBTYPE+150",3],["EE_ZONE_SUBTYPE+150",6],["EE_ZONE_SUBTYPE+150",8],["EE_ZONE_SUBTYPE+150",4],["EE_ZONE_SUBTYPE+150",10],["EE_ZONE_SUBTYPE+150",7],["EE_ZONE_SUBTYPE+150",254]],"base":"EE_ZONE_CHIME"}
+]],
+[713,[
+{"from":-1,"key":"EE_ZONE_CHIME+16","label":"Chime","addr":2632,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+160",41],["EE_ZONE_SUBTYPE+160",42],["EE_ZONE_SUBTYPE+160",45],["EE_ZONE_SUBTYPE+160",1],["EE_ZONE_SUBTYPE+160",3],["EE_ZONE_SUBTYPE+160",6],["EE_ZONE_SUBTYPE+160",8],["EE_ZONE_SUBTYPE+160",4],["EE_ZONE_SUBTYPE+160",10],["EE_ZONE_SUBTYPE+160",7],["EE_ZONE_SUBTYPE+160",254]],"base":"EE_ZONE_CHIME"}
+]],
+[757,[
+{"from":-1,"key":"EE_ZONE_CHIME+17","label":"Chime","addr":2633,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+170",41],["EE_ZONE_SUBTYPE+170",42],["EE_ZONE_SUBTYPE+170",45],["EE_ZONE_SUBTYPE+170",1],["EE_ZONE_SUBTYPE+170",3],["EE_ZONE_SUBTYPE+170",6],["EE_ZONE_SUBTYPE+170",8],["EE_ZONE_SUBTYPE+170",4],["EE_ZONE_SUBTYPE+170",10],["EE_ZONE_SUBTYPE+170",7],["EE_ZONE_SUBTYPE+170",254]],"base":"EE_ZONE_CHIME"}
+]],
+[801,[
+{"from":-1,"key":"EE_ZONE_CHIME+18","label":"Chime","addr":2634,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+180",41],["EE_ZONE_SUBTYPE+180",42],["EE_ZONE_SUBTYPE+180",45],["EE_ZONE_SUBTYPE+180",1],["EE_ZONE_SUBTYPE+180",3],["EE_ZONE_SUBTYPE+180",6],["EE_ZONE_SUBTYPE+180",8],["EE_ZONE_SUBTYPE+180",4],["EE_ZONE_SUBTYPE+180",10],["EE_ZONE_SUBTYPE+180",7],["EE_ZONE_SUBTYPE+180",254]],"base":"EE_ZONE_CHIME"}
+]],
+[845,[
+{"from":-1,"key":"EE_ZONE_CHIME+19","label":"Chime","addr":2635,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+190",41],["EE_ZONE_SUBTYPE+190",42],["EE_ZONE_SUBTYPE+190",45],["EE_ZONE_SUBTYPE+190",1],["EE_ZONE_SUBTYPE+190",3],["EE_ZONE_SUBTYPE+190",6],["EE_ZONE_SUBTYPE+190",8],["EE_ZONE_SUBTYPE+190",4],["EE_ZONE_SUBTYPE+190",10],["EE_ZONE_SUBTYPE+190",7],["EE_ZONE_SUBTYPE+190",254]],"base":"EE_ZONE_CHIME"}
+]],
+[889,[
+{"from":-1,"key":"EE_ZONE_CHIME+20","label":"Chime","addr":2636,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+200",41],["EE_ZONE_SUBTYPE+200",42],["EE_ZONE_SUBTYPE+200",45],["EE_ZONE_SUBTYPE+200",1],["EE_ZONE_SUBTYPE+200",3],["EE_ZONE_SUBTYPE+200",6],["EE_ZONE_SUBTYPE+200",8],["EE_ZONE_SUBTYPE+200",4],["EE_ZONE_SUBTYPE+200",10],["EE_ZONE_SUBTYPE+200",7],["EE_ZONE_SUBTYPE+200",254]],"base":"EE_ZONE_CHIME"}
+]],
+[933,[
+{"from":-1,"key":"EE_ZONE_CHIME+21","label":"Chime","addr":2637,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+210",41],["EE_ZONE_SUBTYPE+210",42],["EE_ZONE_SUBTYPE+210",45],["EE_ZONE_SUBTYPE+210",1],["EE_ZONE_SUBTYPE+210",3],["EE_ZONE_SUBTYPE+210",6],["EE_ZONE_SUBTYPE+210",8],["EE_ZONE_SUBTYPE+210",4],["EE_ZONE_SUBTYPE+210",10],["EE_ZONE_SUBTYPE+210",7],["EE_ZONE_SUBTYPE+210",254]],"base":"EE_ZONE_CHIME"}
+]],
+[977,[
+{"from":-1,"key":"EE_ZONE_CHIME+22","label":"Chime","addr":2638,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+220",41],["EE_ZONE_SUBTYPE+220",42],["EE_ZONE_SUBTYPE+220",45],["EE_ZONE_SUBTYPE+220",1],["EE_ZONE_SUBTYPE+220",3],["EE_ZONE_SUBTYPE+220",6],["EE_ZONE_SUBTYPE+220",8],["EE_ZONE_SUBTYPE+220",4],["EE_ZONE_SUBTYPE+220",10],["EE_ZONE_SUBTYPE+220",7],["EE_ZONE_SUBTYPE+220",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1021,[
+{"from":-1,"key":"EE_ZONE_CHIME+23","label":"Chime","addr":2639,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+230",41],["EE_ZONE_SUBTYPE+230",42],["EE_ZONE_SUBTYPE+230",45],["EE_ZONE_SUBTYPE+230",1],["EE_ZONE_SUBTYPE+230",3],["EE_ZONE_SUBTYPE+230",6],["EE_ZONE_SUBTYPE+230",8],["EE_ZONE_SUBTYPE+230",4],["EE_ZONE_SUBTYPE+230",10],["EE_ZONE_SUBTYPE+230",7],["EE_ZONE_SUBTYPE+230",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1065,[
+{"from":-1,"key":"EE_ZONE_CHIME+24","label":"Chime","addr":2640,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+240",41],["EE_ZONE_SUBTYPE+240",42],["EE_ZONE_SUBTYPE+240",45],["EE_ZONE_SUBTYPE+240",1],["EE_ZONE_SUBTYPE+240",3],["EE_ZONE_SUBTYPE+240",6],["EE_ZONE_SUBTYPE+240",8],["EE_ZONE_SUBTYPE+240",4],["EE_ZONE_SUBTYPE+240",10],["EE_ZONE_SUBTYPE+240",7],["EE_ZONE_SUBTYPE+240",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1109,[
+{"from":-1,"key":"EE_ZONE_CHIME+25","label":"Chime","addr":2641,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+250",41],["EE_ZONE_SUBTYPE+250",42],["EE_ZONE_SUBTYPE+250",45],["EE_ZONE_SUBTYPE+250",1],["EE_ZONE_SUBTYPE+250",3],["EE_ZONE_SUBTYPE+250",6],["EE_ZONE_SUBTYPE+250",8],["EE_ZONE_SUBTYPE+250",4],["EE_ZONE_SUBTYPE+250",10],["EE_ZONE_SUBTYPE+250",7],["EE_ZONE_SUBTYPE+250",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1153,[
+{"from":-1,"key":"EE_ZONE_CHIME+26","label":"Chime","addr":2642,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+260",41],["EE_ZONE_SUBTYPE+260",42],["EE_ZONE_SUBTYPE+260",45],["EE_ZONE_SUBTYPE+260",1],["EE_ZONE_SUBTYPE+260",3],["EE_ZONE_SUBTYPE+260",6],["EE_ZONE_SUBTYPE+260",8],["EE_ZONE_SUBTYPE+260",4],["EE_ZONE_SUBTYPE+260",10],["EE_ZONE_SUBTYPE+260",7],["EE_ZONE_SUBTYPE+260",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1197,[
+{"from":-1,"key":"EE_ZONE_CHIME+27","label":"Chime","addr":2643,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+270",41],["EE_ZONE_SUBTYPE+270",42],["EE_ZONE_SUBTYPE+270",45],["EE_ZONE_SUBTYPE+270",1],["EE_ZONE_SUBTYPE+270",3],["EE_ZONE_SUBTYPE+270",6],["EE_ZONE_SUBTYPE+270",8],["EE_ZONE_SUBTYPE+270",4],["EE_ZONE_SUBTYPE+270",10],["EE_ZONE_SUBTYPE+270",7],["EE_ZONE_SUBTYPE+270",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1241,[
+{"from":-1,"key":"EE_ZONE_CHIME+28","label":"Chime","addr":2644,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+280",41],["EE_ZONE_SUBTYPE+280",42],["EE_ZONE_SUBTYPE+280",45],["EE_ZONE_SUBTYPE+280",1],["EE_ZONE_SUBTYPE+280",3],["EE_ZONE_SUBTYPE+280",6],["EE_ZONE_SUBTYPE+280",8],["EE_ZONE_SUBTYPE+280",4],["EE_ZONE_SUBTYPE+280",10],["EE_ZONE_SUBTYPE+280",7],["EE_ZONE_SUBTYPE+280",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1285,[
+{"from":-1,"key":"EE_ZONE_CHIME+29","label":"Chime","addr":2645,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+290",41],["EE_ZONE_SUBTYPE+290",42],["EE_ZONE_SUBTYPE+290",45],["EE_ZONE_SUBTYPE+290",1],["EE_ZONE_SUBTYPE+290",3],["EE_ZONE_SUBTYPE+290",6],["EE_ZONE_SUBTYPE+290",8],["EE_ZONE_SUBTYPE+290",4],["EE_ZONE_SUBTYPE+290",10],["EE_ZONE_SUBTYPE+290",7],["EE_ZONE_SUBTYPE+290",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1329,[
+{"from":-1,"key":"EE_ZONE_CHIME+30","label":"Chime","addr":2646,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+300",41],["EE_ZONE_SUBTYPE+300",42],["EE_ZONE_SUBTYPE+300",45],["EE_ZONE_SUBTYPE+300",1],["EE_ZONE_SUBTYPE+300",3],["EE_ZONE_SUBTYPE+300",6],["EE_ZONE_SUBTYPE+300",8],["EE_ZONE_SUBTYPE+300",4],["EE_ZONE_SUBTYPE+300",10],["EE_ZONE_SUBTYPE+300",7],["EE_ZONE_SUBTYPE+300",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1373,[
+{"from":-1,"key":"EE_ZONE_CHIME+31","label":"Chime","addr":2647,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+310",41],["EE_ZONE_SUBTYPE+310",42],["EE_ZONE_SUBTYPE+310",45],["EE_ZONE_SUBTYPE+310",1],["EE_ZONE_SUBTYPE+310",3],["EE_ZONE_SUBTYPE+310",6],["EE_ZONE_SUBTYPE+310",8],["EE_ZONE_SUBTYPE+310",4],["EE_ZONE_SUBTYPE+310",10],["EE_ZONE_SUBTYPE+310",7],["EE_ZONE_SUBTYPE+310",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1417,[
+{"from":-1,"key":"EE_ZONE_CHIME+32","label":"Chime","addr":2648,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+320",41],["EE_ZONE_SUBTYPE+320",42],["EE_ZONE_SUBTYPE+320",45],["EE_ZONE_SUBTYPE+320",1],["EE_ZONE_SUBTYPE+320",3],["EE_ZONE_SUBTYPE+320",6],["EE_ZONE_SUBTYPE+320",8],["EE_ZONE_SUBTYPE+320",4],["EE_ZONE_SUBTYPE+320",10],["EE_ZONE_SUBTYPE+320",7],["EE_ZONE_SUBTYPE+320",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1461,[
+{"from":-1,"key":"EE_ZONE_CHIME+33","label":"Chime","addr":2649,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+330",41],["EE_ZONE_SUBTYPE+330",42],["EE_ZONE_SUBTYPE+330",45],["EE_ZONE_SUBTYPE+330",1],["EE_ZONE_SUBTYPE+330",3],["EE_ZONE_SUBTYPE+330",6],["EE_ZONE_SUBTYPE+330",8],["EE_ZONE_SUBTYPE+330",4],["EE_ZONE_SUBTYPE+330",10],["EE_ZONE_SUBTYPE+330",7],["EE_ZONE_SUBTYPE+330",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1505,[
+{"from":-1,"key":"EE_ZONE_CHIME+34","label":"Chime","addr":2650,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+340",41],["EE_ZONE_SUBTYPE+340",42],["EE_ZONE_SUBTYPE+340",45],["EE_ZONE_SUBTYPE+340",1],["EE_ZONE_SUBTYPE+340",3],["EE_ZONE_SUBTYPE+340",6],["EE_ZONE_SUBTYPE+340",8],["EE_ZONE_SUBTYPE+340",4],["EE_ZONE_SUBTYPE+340",10],["EE_ZONE_SUBTYPE+340",7],["EE_ZONE_SUBTYPE+340",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1549,[
+{"from":-1,"key":"EE_ZONE_CHIME+35","label":"Chime","addr":2651,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+350",41],["EE_ZONE_SUBTYPE+350",42],["EE_ZONE_SUBTYPE+350",45],["EE_ZONE_SUBTYPE+350",1],["EE_ZONE_SUBTYPE+350",3],["EE_ZONE_SUBTYPE+350",6],["EE_ZONE_SUBTYPE+350",8],["EE_ZONE_SUBTYPE+350",4],["EE_ZONE_SUBTYPE+350",10],["EE_ZONE_SUBTYPE+350",7],["EE_ZONE_SUBTYPE+350",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1593,[
+{"from":-1,"key":"EE_ZONE_CHIME+36","label":"Chime","addr":2652,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+360",41],["EE_ZONE_SUBTYPE+360",42],["EE_ZONE_SUBTYPE+360",45],["EE_ZONE_SUBTYPE+360",1],["EE_ZONE_SUBTYPE+360",3],["EE_ZONE_SUBTYPE+360",6],["EE_ZONE_SUBTYPE+360",8],["EE_ZONE_SUBTYPE+360",4],["EE_ZONE_SUBTYPE+360",10],["EE_ZONE_SUBTYPE+360",7],["EE_ZONE_SUBTYPE+360",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1637,[
+{"from":-1,"key":"EE_ZONE_CHIME+37","label":"Chime","addr":2653,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+370",41],["EE_ZONE_SUBTYPE+370",42],["EE_ZONE_SUBTYPE+370",45],["EE_ZONE_SUBTYPE+370",1],["EE_ZONE_SUBTYPE+370",3],["EE_ZONE_SUBTYPE+370",6],["EE_ZONE_SUBTYPE+370",8],["EE_ZONE_SUBTYPE+370",4],["EE_ZONE_SUBTYPE+370",10],["EE_ZONE_SUBTYPE+370",7],["EE_ZONE_SUBTYPE+370",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1681,[
+{"from":-1,"key":"EE_ZONE_CHIME+38","label":"Chime","addr":2654,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+380",41],["EE_ZONE_SUBTYPE+380",42],["EE_ZONE_SUBTYPE+380",45],["EE_ZONE_SUBTYPE+380",1],["EE_ZONE_SUBTYPE+380",3],["EE_ZONE_SUBTYPE+380",6],["EE_ZONE_SUBTYPE+380",8],["EE_ZONE_SUBTYPE+380",4],["EE_ZONE_SUBTYPE+380",10],["EE_ZONE_SUBTYPE+380",7],["EE_ZONE_SUBTYPE+380",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1725,[
+{"from":-1,"key":"EE_ZONE_CHIME+39","label":"Chime","addr":2655,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+390",41],["EE_ZONE_SUBTYPE+390",42],["EE_ZONE_SUBTYPE+390",45],["EE_ZONE_SUBTYPE+390",1],["EE_ZONE_SUBTYPE+390",3],["EE_ZONE_SUBTYPE+390",6],["EE_ZONE_SUBTYPE+390",8],["EE_ZONE_SUBTYPE+390",4],["EE_ZONE_SUBTYPE+390",10],["EE_ZONE_SUBTYPE+390",7],["EE_ZONE_SUBTYPE+390",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1769,[
+{"from":-1,"key":"EE_ZONE_CHIME+40","label":"Chime","addr":2656,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+400",41],["EE_ZONE_SUBTYPE+400",42],["EE_ZONE_SUBTYPE+400",45],["EE_ZONE_SUBTYPE+400",1],["EE_ZONE_SUBTYPE+400",3],["EE_ZONE_SUBTYPE+400",6],["EE_ZONE_SUBTYPE+400",8],["EE_ZONE_SUBTYPE+400",4],["EE_ZONE_SUBTYPE+400",10],["EE_ZONE_SUBTYPE+400",7],["EE_ZONE_SUBTYPE+400",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1813,[
+{"from":-1,"key":"EE_ZONE_CHIME+41","label":"Chime","addr":2657,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+410",41],["EE_ZONE_SUBTYPE+410",42],["EE_ZONE_SUBTYPE+410",45],["EE_ZONE_SUBTYPE+410",1],["EE_ZONE_SUBTYPE+410",3],["EE_ZONE_SUBTYPE+410",6],["EE_ZONE_SUBTYPE+410",8],["EE_ZONE_SUBTYPE+410",4],["EE_ZONE_SUBTYPE+410",10],["EE_ZONE_SUBTYPE+410",7],["EE_ZONE_SUBTYPE+410",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1857,[
+{"from":-1,"key":"EE_ZONE_CHIME+42","label":"Chime","addr":2658,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+420",41],["EE_ZONE_SUBTYPE+420",42],["EE_ZONE_SUBTYPE+420",45],["EE_ZONE_SUBTYPE+420",1],["EE_ZONE_SUBTYPE+420",3],["EE_ZONE_SUBTYPE+420",6],["EE_ZONE_SUBTYPE+420",8],["EE_ZONE_SUBTYPE+420",4],["EE_ZONE_SUBTYPE+420",10],["EE_ZONE_SUBTYPE+420",7],["EE_ZONE_SUBTYPE+420",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1901,[
+{"from":-1,"key":"EE_ZONE_CHIME+43","label":"Chime","addr":2659,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+430",41],["EE_ZONE_SUBTYPE+430",42],["EE_ZONE_SUBTYPE+430",45],["EE_ZONE_SUBTYPE+430",1],["EE_ZONE_SUBTYPE+430",3],["EE_ZONE_SUBTYPE+430",6],["EE_ZONE_SUBTYPE+430",8],["EE_ZONE_SUBTYPE+430",4],["EE_ZONE_SUBTYPE+430",10],["EE_ZONE_SUBTYPE+430",7],["EE_ZONE_SUBTYPE+430",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1945,[
+{"from":-1,"key":"EE_ZONE_CHIME+44","label":"Chime","addr":2660,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+440",41],["EE_ZONE_SUBTYPE+440",42],["EE_ZONE_SUBTYPE+440",45],["EE_ZONE_SUBTYPE+440",1],["EE_ZONE_SUBTYPE+440",3],["EE_ZONE_SUBTYPE+440",6],["EE_ZONE_SUBTYPE+440",8],["EE_ZONE_SUBTYPE+440",4],["EE_ZONE_SUBTYPE+440",10],["EE_ZONE_SUBTYPE+440",7],["EE_ZONE_SUBTYPE+440",254]],"base":"EE_ZONE_CHIME"}
+]],
+[1989,[
+{"from":-1,"key":"EE_ZONE_CHIME+45","label":"Chime","addr":2661,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+450",41],["EE_ZONE_SUBTYPE+450",42],["EE_ZONE_SUBTYPE+450",45],["EE_ZONE_SUBTYPE+450",1],["EE_ZONE_SUBTYPE+450",3],["EE_ZONE_SUBTYPE+450",6],["EE_ZONE_SUBTYPE+450",8],["EE_ZONE_SUBTYPE+450",4],["EE_ZONE_SUBTYPE+450",10],["EE_ZONE_SUBTYPE+450",7],["EE_ZONE_SUBTYPE+450",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2033,[
+{"from":-1,"key":"EE_ZONE_CHIME+46","label":"Chime","addr":2662,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+460",41],["EE_ZONE_SUBTYPE+460",42],["EE_ZONE_SUBTYPE+460",45],["EE_ZONE_SUBTYPE+460",1],["EE_ZONE_SUBTYPE+460",3],["EE_ZONE_SUBTYPE+460",6],["EE_ZONE_SUBTYPE+460",8],["EE_ZONE_SUBTYPE+460",4],["EE_ZONE_SUBTYPE+460",10],["EE_ZONE_SUBTYPE+460",7],["EE_ZONE_SUBTYPE+460",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2077,[
+{"from":-1,"key":"EE_ZONE_CHIME+47","label":"Chime","addr":2663,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+470",41],["EE_ZONE_SUBTYPE+470",42],["EE_ZONE_SUBTYPE+470",45],["EE_ZONE_SUBTYPE+470",1],["EE_ZONE_SUBTYPE+470",3],["EE_ZONE_SUBTYPE+470",6],["EE_ZONE_SUBTYPE+470",8],["EE_ZONE_SUBTYPE+470",4],["EE_ZONE_SUBTYPE+470",10],["EE_ZONE_SUBTYPE+470",7],["EE_ZONE_SUBTYPE+470",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2121,[
+{"from":-1,"key":"EE_ZONE_CHIME+48","label":"Chime","addr":2664,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+480",41],["EE_ZONE_SUBTYPE+480",42],["EE_ZONE_SUBTYPE+480",45],["EE_ZONE_SUBTYPE+480",1],["EE_ZONE_SUBTYPE+480",3],["EE_ZONE_SUBTYPE+480",6],["EE_ZONE_SUBTYPE+480",8],["EE_ZONE_SUBTYPE+480",4],["EE_ZONE_SUBTYPE+480",10],["EE_ZONE_SUBTYPE+480",7],["EE_ZONE_SUBTYPE+480",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2165,[
+{"from":-1,"key":"EE_ZONE_CHIME+49","label":"Chime","addr":2665,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+490",41],["EE_ZONE_SUBTYPE+490",42],["EE_ZONE_SUBTYPE+490",45],["EE_ZONE_SUBTYPE+490",1],["EE_ZONE_SUBTYPE+490",3],["EE_ZONE_SUBTYPE+490",6],["EE_ZONE_SUBTYPE+490",8],["EE_ZONE_SUBTYPE+490",4],["EE_ZONE_SUBTYPE+490",10],["EE_ZONE_SUBTYPE+490",7],["EE_ZONE_SUBTYPE+490",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2209,[
+{"from":-1,"key":"EE_ZONE_CHIME+50","label":"Chime","addr":2666,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+500",41],["EE_ZONE_SUBTYPE+500",42],["EE_ZONE_SUBTYPE+500",45],["EE_ZONE_SUBTYPE+500",1],["EE_ZONE_SUBTYPE+500",3],["EE_ZONE_SUBTYPE+500",6],["EE_ZONE_SUBTYPE+500",8],["EE_ZONE_SUBTYPE+500",4],["EE_ZONE_SUBTYPE+500",10],["EE_ZONE_SUBTYPE+500",7],["EE_ZONE_SUBTYPE+500",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2253,[
+{"from":-1,"key":"EE_ZONE_CHIME+51","label":"Chime","addr":2667,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+510",41],["EE_ZONE_SUBTYPE+510",42],["EE_ZONE_SUBTYPE+510",45],["EE_ZONE_SUBTYPE+510",1],["EE_ZONE_SUBTYPE+510",3],["EE_ZONE_SUBTYPE+510",6],["EE_ZONE_SUBTYPE+510",8],["EE_ZONE_SUBTYPE+510",4],["EE_ZONE_SUBTYPE+510",10],["EE_ZONE_SUBTYPE+510",7],["EE_ZONE_SUBTYPE+510",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2297,[
+{"from":-1,"key":"EE_ZONE_CHIME+52","label":"Chime","addr":2668,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+520",41],["EE_ZONE_SUBTYPE+520",42],["EE_ZONE_SUBTYPE+520",45],["EE_ZONE_SUBTYPE+520",1],["EE_ZONE_SUBTYPE+520",3],["EE_ZONE_SUBTYPE+520",6],["EE_ZONE_SUBTYPE+520",8],["EE_ZONE_SUBTYPE+520",4],["EE_ZONE_SUBTYPE+520",10],["EE_ZONE_SUBTYPE+520",7],["EE_ZONE_SUBTYPE+520",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2341,[
+{"from":-1,"key":"EE_ZONE_CHIME+53","label":"Chime","addr":2669,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+530",41],["EE_ZONE_SUBTYPE+530",42],["EE_ZONE_SUBTYPE+530",45],["EE_ZONE_SUBTYPE+530",1],["EE_ZONE_SUBTYPE+530",3],["EE_ZONE_SUBTYPE+530",6],["EE_ZONE_SUBTYPE+530",8],["EE_ZONE_SUBTYPE+530",4],["EE_ZONE_SUBTYPE+530",10],["EE_ZONE_SUBTYPE+530",7],["EE_ZONE_SUBTYPE+530",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2385,[
+{"from":-1,"key":"EE_ZONE_CHIME+54","label":"Chime","addr":2670,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+540",41],["EE_ZONE_SUBTYPE+540",42],["EE_ZONE_SUBTYPE+540",45],["EE_ZONE_SUBTYPE+540",1],["EE_ZONE_SUBTYPE+540",3],["EE_ZONE_SUBTYPE+540",6],["EE_ZONE_SUBTYPE+540",8],["EE_ZONE_SUBTYPE+540",4],["EE_ZONE_SUBTYPE+540",10],["EE_ZONE_SUBTYPE+540",7],["EE_ZONE_SUBTYPE+540",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2429,[
+{"from":-1,"key":"EE_ZONE_CHIME+55","label":"Chime","addr":2671,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+550",41],["EE_ZONE_SUBTYPE+550",42],["EE_ZONE_SUBTYPE+550",45],["EE_ZONE_SUBTYPE+550",1],["EE_ZONE_SUBTYPE+550",3],["EE_ZONE_SUBTYPE+550",6],["EE_ZONE_SUBTYPE+550",8],["EE_ZONE_SUBTYPE+550",4],["EE_ZONE_SUBTYPE+550",10],["EE_ZONE_SUBTYPE+550",7],["EE_ZONE_SUBTYPE+550",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2473,[
+{"from":-1,"key":"EE_ZONE_CHIME+56","label":"Chime","addr":2672,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+560",41],["EE_ZONE_SUBTYPE+560",42],["EE_ZONE_SUBTYPE+560",45],["EE_ZONE_SUBTYPE+560",1],["EE_ZONE_SUBTYPE+560",3],["EE_ZONE_SUBTYPE+560",6],["EE_ZONE_SUBTYPE+560",8],["EE_ZONE_SUBTYPE+560",4],["EE_ZONE_SUBTYPE+560",10],["EE_ZONE_SUBTYPE+560",7],["EE_ZONE_SUBTYPE+560",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2517,[
+{"from":-1,"key":"EE_ZONE_CHIME+57","label":"Chime","addr":2673,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+570",41],["EE_ZONE_SUBTYPE+570",42],["EE_ZONE_SUBTYPE+570",45],["EE_ZONE_SUBTYPE+570",1],["EE_ZONE_SUBTYPE+570",3],["EE_ZONE_SUBTYPE+570",6],["EE_ZONE_SUBTYPE+570",8],["EE_ZONE_SUBTYPE+570",4],["EE_ZONE_SUBTYPE+570",10],["EE_ZONE_SUBTYPE+570",7],["EE_ZONE_SUBTYPE+570",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2561,[
+{"from":-1,"key":"EE_ZONE_CHIME+58","label":"Chime","addr":2674,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+580",41],["EE_ZONE_SUBTYPE+580",42],["EE_ZONE_SUBTYPE+580",45],["EE_ZONE_SUBTYPE+580",1],["EE_ZONE_SUBTYPE+580",3],["EE_ZONE_SUBTYPE+580",6],["EE_ZONE_SUBTYPE+580",8],["EE_ZONE_SUBTYPE+580",4],["EE_ZONE_SUBTYPE+580",10],["EE_ZONE_SUBTYPE+580",7],["EE_ZONE_SUBTYPE+580",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2605,[
+{"from":-1,"key":"EE_ZONE_CHIME+59","label":"Chime","addr":2675,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+590",41],["EE_ZONE_SUBTYPE+590",42],["EE_ZONE_SUBTYPE+590",45],["EE_ZONE_SUBTYPE+590",1],["EE_ZONE_SUBTYPE+590",3],["EE_ZONE_SUBTYPE+590",6],["EE_ZONE_SUBTYPE+590",8],["EE_ZONE_SUBTYPE+590",4],["EE_ZONE_SUBTYPE+590",10],["EE_ZONE_SUBTYPE+590",7],["EE_ZONE_SUBTYPE+590",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2649,[
+{"from":-1,"key":"EE_ZONE_CHIME+60","label":"Chime","addr":2676,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+600",41],["EE_ZONE_SUBTYPE+600",42],["EE_ZONE_SUBTYPE+600",45],["EE_ZONE_SUBTYPE+600",1],["EE_ZONE_SUBTYPE+600",3],["EE_ZONE_SUBTYPE+600",6],["EE_ZONE_SUBTYPE+600",8],["EE_ZONE_SUBTYPE+600",4],["EE_ZONE_SUBTYPE+600",10],["EE_ZONE_SUBTYPE+600",7],["EE_ZONE_SUBTYPE+600",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2693,[
+{"from":-1,"key":"EE_ZONE_CHIME+61","label":"Chime","addr":2677,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+610",41],["EE_ZONE_SUBTYPE+610",42],["EE_ZONE_SUBTYPE+610",45],["EE_ZONE_SUBTYPE+610",1],["EE_ZONE_SUBTYPE+610",3],["EE_ZONE_SUBTYPE+610",6],["EE_ZONE_SUBTYPE+610",8],["EE_ZONE_SUBTYPE+610",4],["EE_ZONE_SUBTYPE+610",10],["EE_ZONE_SUBTYPE+610",7],["EE_ZONE_SUBTYPE+610",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2737,[
+{"from":-1,"key":"EE_ZONE_CHIME+62","label":"Chime","addr":2678,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+620",41],["EE_ZONE_SUBTYPE+620",42],["EE_ZONE_SUBTYPE+620",45],["EE_ZONE_SUBTYPE+620",1],["EE_ZONE_SUBTYPE+620",3],["EE_ZONE_SUBTYPE+620",6],["EE_ZONE_SUBTYPE+620",8],["EE_ZONE_SUBTYPE+620",4],["EE_ZONE_SUBTYPE+620",10],["EE_ZONE_SUBTYPE+620",7],["EE_ZONE_SUBTYPE+620",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2781,[
+{"from":-1,"key":"EE_ZONE_CHIME+63","label":"Chime","addr":2679,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"show_if":[["EE_ZONE_SUBTYPE+630",41],["EE_ZONE_SUBTYPE+630",42],["EE_ZONE_SUBTYPE+630",45],["EE_ZONE_SUBTYPE+630",1],["EE_ZONE_SUBTYPE+630",3],["EE_ZONE_SUBTYPE+630",6],["EE_ZONE_SUBTYPE+630",8],["EE_ZONE_SUBTYPE+630",4],["EE_ZONE_SUBTYPE+630",10],["EE_ZONE_SUBTYPE+630",7],["EE_ZONE_SUBTYPE+630",254]],"base":"EE_ZONE_CHIME"}
+]],
+[2830,[
+{"from":-1,"key":"EE_FLAGS7_LATCH_KEY","label":"Latchkey Arming","type":"BITS","addr":283,"bits":1,"bitoff":7,"options":{"0":"OFF","1":"ON"},"base":"EE_FLAGS7_LATCH_KEY"}
+]],
+[2868,[
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[2921,[
+{"from":-1,"key":"EE_FLAGS4_SEND_CS_WAS_ALARM","label":"Send 2wv Code","path":["COMMUNICATION SETTINGS","Central Station Reporting","2 Way Voice Define"],"type":"BITS","addr":280,"bits":1,"bitoff":6,"options":{"0":"disable","1":"enable"},"base":"EE_FLAGS4_SEND_CS_WAS_ALARM"},
+{"from":-1,"key":"EE_CS_2_WAY_V_TIME","label":"Two-Way Voice To Central Stations","type":"BYTE","addr":366,"bits":8,"bitoff":0,"options":{"0":"disable","10":"timeout 10 s","45":"timeout 45 s","60":"timeout 60 s","90":"timeout 90 s","120":"timeout  2 m","1":"ringback"},"base":"EE_CS_2_WAY_V_TIME"},
+{"from":-1,"key":"EE_RING_BACK_TIME","label":"Ringback Time","addr":358,"options":{"1":"1  minute","3":"3  minutes","5":"5  minutes","10":"10 minutes"},"base":"EE_RING_BACK_TIME"},
+{"from":-1,"key":"EE_MIC_AGC_ENABLE","label":"Ambient Level","addr":388,"options":{"0":"high","1":"low"},"base":"EE_MIC_AGC_ENABLE"},
+{"from":-1,"key":"EE_PRIVATE_REPORT","label":"Voice Reported To Private","path":["COMMUNICATION SETTINGS","Private Reporting","Voice Report"],"addr":361,"options":{"15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl","0":"disable report"},"base":"EE_PRIVATE_REPORT"},
+{"from":-1,"key":"EE_PRIVTEL1","label":"1st Tel. No.","type":"PHONE","addr":310,"bits":64,"options":null,"default":"ffffffffffffffff","base":"EE_PRIVTEL1"},
+{"from":-1,"key":"EE_PRIVTEL2","label":"2nd Tel. No.","addr":318,"base":"EE_PRIVTEL2"},
+{"from":-1,"key":"EE_PRIVTEL3","label":"3rd Tel. No.","addr":326,"base":"EE_PRIVTEL3"},
+{"from":-1,"key":"EE_PRIVTEL4","label":"4th Tel. No.","addr":334,"base":"EE_PRIVTEL4"},
+{"from":-1,"key":"EE_PRV_DIAL_ATT","label":"Private Telephone Dialing Attempts","type":"BYTE","addr":365,"bits":8,"options":{"1":"1 attempt","2":"2 attempts","3":"3 attempts","4":"4 attempts"},"default":null,"base":"EE_PRV_DIAL_ATT"},
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"1":"enable two-way","0":"disable two-way"},"base":"EE_FLAGS7_TWO_WAY_VOICE"},
+{"from":-1,"key":"EE_FLAGS9_DIALER_ALL_PHONES","label":"Private Telephone Acknowledge","addr":285,"bitoff":1,"options":{"0":"by single ack","1":"by all ack"},"base":"EE_FLAGS9_DIALER_ALL_PHONES"}
+]],
+[2986,[
+{"from":-1,"key":"EE_VOICE_BOX","label":"I__voice_box_mode","path":["Define Voice"],"addr":476,"options":{"1":"NO VOICE BOX","2":"VOICE BOX ONLY","3":"VOICE BOX MIXED"},"base":"EE_VOICE_BOX"}
+]]
+]}

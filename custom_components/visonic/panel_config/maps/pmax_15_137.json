@@ -1,0 +1,52 @@
+{"extends":"pmax_15_138","panel_type":15,"revision":137,"source":"PowerMaster-33 type 15 revision 137","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_ENTRY_DELAY1",
+"EE_ENTRY_DELAY2",
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS5_DISARM_ENTRY_DELAY",
+"EE_ABORT_TIME",
+"EE_ALARM_CANCEL_TIME",
+"EE_CONFIRM_ALARM_TIME",
+"EE_DURES_LOW",
+"EE_IMAGE_ON_DEMAND",
+"EE_CAMERAS_IN_FIRE"
+],
+"change":[
+[["EE_RESET_OPTION"],{"options":{"0":"by user","1":"by engineer","2":"Technist. reset"}}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text"}}]
+],
+"add":[
+[3037,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","Security Standard Active Mode"],"addr":480,"options":{"2":"EN-50131","1":"DD243"},"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"entry alarm","addr":496,"options":{"3":"DD243","0":"EN Standard"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"},
+{"from":"EE_ENTRY_DELAY1","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":-1,"key":"EE_ENTRY_DELAY2","label":"Entry Delay 2","addr":258,"base":"EE_ENTRY_DELAY2"},
+{"from":"EE_FLAGS6_EXIT_MODE","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":"EE_FLAGS5_DISARM_ENTRY_DELAY","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":"EE_CONFIRM_ALARM_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":"EE_ABORT_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":"EE_ALARM_CANCEL_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]},
+{"from":-1,"key":"EE_FLAGS9_REPORT_CONFIRM_ALARM","label":"Report Confirmed Alarm","type":"BITS","addr":285,"bits":2,"bitoff":6,"options":{"0":"report disabled","1":"report enabled"},"default":"0","base":"EE_FLAGS9_REPORT_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_CODE_VERSION","label":"Technist. Code Version","path":["PANEL DEFINITION"],"type":"BYTE","addr":271,"bits":8,"bitoff":0,"options":null,"sensitive":true,"base":"EE_CODE_VERSION"}
+]],
+[3136,[
+{"from":-1,"key":"EE_PLINK_IP","label":"IP address (Manual IP)","addr":981,"show_if":[["EE_DHCP_ENABLE",0]],"base":"EE_PLINK_IP"},
+{"from":-1,"key":"EE_PLINK_SUB_MASK","label":"Subnet mask (Manual IP)","addr":987,"base":"EE_PLINK_SUB_MASK"},
+{"from":-1,"key":"EE_DEFAULT_GATEWAY_IP","label":"Default GW (Manual IP)","addr":993,"base":"EE_DEFAULT_GATEWAY_IP"}
+]],
+[3466,[
+{"from":-1,"key":"EE_CHIME_SIGNAL_VOL_LEVEL","label":"Chime signal vol","path":["USER SETTINGS","Volume Control"],"type":"BYTE","addr":758,"bits":8,"options":{"3":"MAX","2":"MID","1":"MIN","0":"OFF"},"min":null,"max":null,"default":null,"sensitive":false,"base":"EE_CHIME_SIGNAL_VOL_LEVEL","device":null}
+]]
+]}

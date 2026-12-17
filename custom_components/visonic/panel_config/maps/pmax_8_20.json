@@ -1,0 +1,26 @@
+{"extends":"pmax_8_18","panel_type":8,"revision":20,"source":"PowerMaster-30 type 8 revision 20","title":"PowerMaster-30 type 8 revision 20",
+"remove":[
+"EE_CONFIRM_ALARM_TIME",
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM"
+],
+"change":[
+[["EE_COMM_FLAGS"],{"show":true}],
+[["EE_CAMERAS_IN_FIRE"],{"path":["COMMUNICATION SETTINGS","Motion Camera","Image On Demand"]}]
+],
+"add":[
+[2089,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","Security Standard_active_mode"],"type":"BYTE","addr":480,"bits":8,"bitoff":0,"options":{"0":"factory default","4":"CP01"},"show_if":[],"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"01:cncel anounce","path":["PANEL DEFINITION","Security Standard_active_mode","CP01"],"addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"02:abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"03:end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"04:entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"05:entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"06:abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"06:alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":"EE_FLAGS6_EXIT_MODE"}
+]],
+[2140,[
+{"from":-1,"key":"EE_WAITING_CALL_CANCEL","label":"Call waiting code off","path":["COMMUNICATION SETTINGS","Central Station Reporting"],"type":"PIN","addr":462,"bits":24,"options":null,"default":"ffffff","sensitive":true,"base":"EE_WAITING_CALL_CANCEL"}
+]]
+]}

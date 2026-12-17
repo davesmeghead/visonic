@@ -1,0 +1,43 @@
+{"extends":"pmax_8_67","panel_type":8,"revision":66,"source":"PowerMaster-30 type 8 revision 66","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM",
+"EE_BS8243_ENTRY_DLY_1",
+"EE_BS8243_ENTRY_DLY_2",
+"EE_BS8243_ABORT_TIME",
+"EE_BS8243_ALARM_CANCEL_TIME",
+"EE_DD243_ABORT_TIME",
+"EE_DD243_ALARM_CANCEL_TIME",
+"EE_SOAK_TEST_TIME",
+"EE_PIAZZO_MODE_PART_1",
+"EE_PIAZZO_MODE_PART_2",
+"EE_PIAZZO_MODE_PART_3",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION"
+],
+"change":[
+[["EE_OPERATION_MODE"],{"options":{"2":"EN-50131","1":"DD243"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131 SETUP"]}]
+],
+"add":[
+[2834,[
+{"from":-1,"key":"EE_DURES_LOW","label":"Duress","type":"CODE","addr":273,"bits":16,"bitoff":0,"options":null,"default":"0000","sensitive":true,"base":"EE_DURES_LOW"}
+]],
+[2848,[
+{"from":"EE_SOAK_TEST_TIME"},
+{"from":"EE_PIAZZO_MODE_PART_1"},
+{"from":"EE_PIAZZO_MODE_PART_2"},
+{"from":"EE_PIAZZO_MODE_PART_3"},
+{"from":"EE_RESET_OPTION"},
+{"from":"EE_CODE_VERSION"}
+]],
+[2864,[
+{"from":"EE_BS8243_ABORT_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":3032},
+{"from":"EE_BS8243_ALARM_CANCEL_TIME","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":3033}
+]]
+]}

@@ -1,0 +1,18 @@
+{"extends":"pmax_5_51","panel_type":5,"revision":10,"source":"PowerMax Complete Part type 5 revision 10","title":"PowerMax Complete Part type 5 revision 10",
+"remove":[
+"EE_SCREEN_SAVER_PART",
+"EE_CDMA_ANTENNA_SW"
+],
+"change":[
+[["EE_KEYFOBE_4PB","EE_KFB_AUX2_FUNC"],{"options":{"1":"status","2":"instant","3":"skip exit delay","4":"PGM"}}],
+[["EE_SCREEN_SAVER"],{"options":{"0":"OFF","1":"Refresh - by code","2":"Refresh - by Key"}}],
+[["EE_FLAGS7_TWO_WAY_VOICE"],{"options":{"0":"Disable","1":"Enable"}}]
+],
+"add":[
+[272,[
+{"from":-1,"key":"EE_SCREEN_SAVER_PARTITION","label":"Screen Saver","type":"BYTE","addr":269,"bits":8,"bitoff":0,"options":{"0":"OFF","1":"Text - by code","2":"Text - by Key","17":"Clock - by Code","18":"Clock - by Key"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SCREEN_SAVER_PARTITION"}
+]],
+[277,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Current Battery Charge","addr":279,"options":{"0":"7.2V","1":"9.6V"},"base":"EE_BATTERY_CHARGE_CURRENT"}
+]]
+]}

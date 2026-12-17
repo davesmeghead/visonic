@@ -1,0 +1,35 @@
+{"extends":"pmax_7_55","panel_type":11,"revision":1,"source":"Visonic panel type 11 revision 1","title":"Visonic panel type 11 revision 1",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_SMOKE_FAST_MISS_ENAB",
+"EE_LAN_RPRT_RETRY",
+"PP_INSTALLER_DOWNLOAD_CODE",
+"EE_PGM_BY_EXT_SIREN"
+],
+"change":[
+[["EE_DETECTOR_SHOCK_SENSITIVITY+0","EE_DETECTOR_SHOCK_SENSITIVITY+1","EE_DETECTOR_SHOCK_SENSITIVITY+2","EE_DETECTOR_SHOCK_SENSITIVITY+3","EE_DETECTOR_SHOCK_SENSITIVITY+4","EE_DETECTOR_SHOCK_SENSITIVITY+5","EE_DETECTOR_SHOCK_SENSITIVITY+6","EE_DETECTOR_SHOCK_SENSITIVITY+7","EE_DETECTOR_SHOCK_SENSITIVITY+8","EE_DETECTOR_SHOCK_SENSITIVITY+9","EE_DETECTOR_SHOCK_SENSITIVITY+10","EE_DETECTOR_SHOCK_SENSITIVITY+11","EE_DETECTOR_SHOCK_SENSITIVITY+12","EE_DETECTOR_SHOCK_SENSITIVITY+13","EE_DETECTOR_SHOCK_SENSITIVITY+14","EE_DETECTOR_SHOCK_SENSITIVITY+15","EE_DETECTOR_SHOCK_SENSITIVITY+16","EE_DETECTOR_SHOCK_SENSITIVITY+17","EE_DETECTOR_SHOCK_SENSITIVITY+18","EE_DETECTOR_SHOCK_SENSITIVITY+19","EE_DETECTOR_SHOCK_SENSITIVITY+20","EE_DETECTOR_SHOCK_SENSITIVITY+21","EE_DETECTOR_SHOCK_SENSITIVITY+22","EE_DETECTOR_SHOCK_SENSITIVITY+23","EE_DETECTOR_SHOCK_SENSITIVITY+24","EE_DETECTOR_SHOCK_SENSITIVITY+25","EE_DETECTOR_SHOCK_SENSITIVITY+26","EE_DETECTOR_SHOCK_SENSITIVITY+27","EE_DETECTOR_SHOCK_SENSITIVITY+28","EE_DETECTOR_SHOCK_SENSITIVITY+29"],{"label":"Sensitive Level Panel","options":{"0":"N/A","1":"1","2":"2","3":"3","4":"4","5":"5","6":"6","7":"7","8":"8","9":"9","10":"10","11":"11","12":"12","13":"13","14":"14","15":"15","16":"16","17":"17","18":"18","19":"19"}}],
+[["EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+0","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+1","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+2","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+3","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+4","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+5","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+6","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+7","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+8","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+9","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+10","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+11","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+12","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+13","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+14","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+15","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+16","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+17","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+18","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+19","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+20","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+21","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+22","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+23","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+24","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+25","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+26","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+27","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+28","EE_DETECTOR_SHOCK_LOCAL_LOW_INTEGR+29"],{"label":"Panel Accumulated"}],
+[["EE_FLAGS6_EXIT_MODE"],{"options":{"0":"normal","1":"restart>reentry","2":"end by exit","3":"restrt+arm home"}}],
+[["EE_RESET_OPTION"],{"options":{"0":"user reset","1":"engineer reset","2":"anti code reset"}}],
+[["EE_REP_PRIORITY_METHOD_1","EE_REP_PRIORITY_METHOD_2","EE_REP_PRIORITY_METHOD_3"],{"options":{"1":"cellular","3":"PSTN","0":"disable"}}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","2":"PSTN & cellular"}}],
+[["EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"options":{"0":"report disabled","1":"report enabled","2":"enabled+bypass"}}]
+],
+"add":[
+[1331,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select Mode","path":["PANEL DEFINITION","British Standard Active Mode"],"type":"BYTE","addr":480,"bits":8,"bitoff":0,"options":{"0":"EN-50131","1":"DD243"},"show_if":[],"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"01:disarm option","path":["PANEL DEFINITION","British Standard Active Mode","British Standard_DD243"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"02:entry alarm","addr":496,"options":{"3":"DD243","0":"EN standard"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"03:end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"04:fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"05:confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"06:confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"07:rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"08:entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"09:entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"}
+]],
+[1343,[
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","addr":271,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"}
+]]
+]}
