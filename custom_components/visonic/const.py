@@ -7,7 +7,7 @@ from homeassistant.const import Platform
 
 # The client version and domain information for the integration
 DOMAIN = "visonic"
-CLIENT_VERSION: Final = "0.13.1.9"
+CLIENT_VERSION: Final = "0.13.1.10"
 MANUFACTURER: Final = "Visonic"
 VISONIC_UNIQUE_NAME: Final = "Visonic Alarm"
 VISONIC_PANEL: Final = "Visonic Panel"
@@ -89,9 +89,7 @@ TRANSLATE_ERROR_CONNECTION_TYPE_INVALID: Final = "connection_type_invalid"
 TRANSLATE_ERROR_CONNECTION_TIMEOUT: Final = "cannot_connect_timeout"
 TRANSLATE_ERROR_CONNECTION_REFUSED: Final = "cannot_connect_refused"
 TRANSLATE_ERROR_SETTINGS_INVALID: Final = "settings_invalid"
-TRANSLATE_ERROR_EXCLUSIONS_INVALID: Final = "exclusion_list_invalid"
 TRANSLATE_ERROR_DL_CODE_INVALID: Final = "download_code_invalid"
-TRANSLATE_ERROR_SELECT_INVALID: Final = "select_entity_invalid"
 
 # Translation exceptions throughout the integration, maintained here to ensure consistency in language translation
 TRANSLATE_EXCEPTION_NO_PANEL_CONNECTION: Final = "no_panel_connection"
@@ -122,8 +120,10 @@ PARTITION_ID_WHEN_BASE: Final = -1
 #   These are set by the user (with a few more from HA const.py)
 # settings that are used for creation
 CONF_PANEL_NUMBER: Final = "panel_number"
+# Legacy config-entry key removed by the version 8 to 9 migration.
 CONF_ESPHOME_ENTITY_SELECT: Final = "esphome_entity_select"
-CONF_EXCLUDE_SENSOR: Final = "exclude_sensor"
+CONF_EXCLUDE_SENSOR: Final = "exclude_sensor"  # Legacy config-entry key
+# Retained only to migrate entries to config version 9.
 CONF_EXCLUDE_SWITCH: Final = "exclude_switch"
 CONF_DOWNLOAD_CODE: Final = "download_code"
 CONF_USER_CODE_SLOT: Final = "user_code_slot"

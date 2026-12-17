@@ -12,9 +12,7 @@
       "reconfigure_successful": "Reconfiguration réussie",
       "reauth_successful": "Nouvelle autorisation réussie",
       "already_in_progress": "La configuration du panneau est déjà en cours",
-      "exclusion_list_invalid": "La liste d'exclusion des capteurs ou des interrupteurs est invalide",
-      "download_code_invalid": "Le code de téléchargement est invalide",
-      "select_entity_invalid": "L'entité de sélection du débit en bauds est invalide"
+      "download_code_invalid": "Le code de téléchargement est invalide"
     },
     "error": {
       "connection_type_invalid": "Doit être Ethernet, série ou cloud",
@@ -25,9 +23,7 @@
       "settings_missing": "Des paramètres essentiels sont manquants",
       "email_invalid": "L'adresse e-mail est invalide",
       "settings_invalid": "Certains paramètres sont invalides",
-      "exclusion_list_invalid": "La liste d'exclusion des capteurs ou des interrupteurs est invalide",
-      "download_code_invalid": "Le code de téléchargement est invalide",
-      "select_entity_invalid": "L'entité de sélection du débit en bauds est invalide"
+      "download_code_invalid": "Le code de téléchargement est invalide"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Adresse de l'hôte",
           "port": "Port",
-          "esphome_entity_select": "Entité ESPHome de débit en bauds (PowerMaster uniquement)",
-          "exclude_switch": "Interrupteurs à exclure (séparés par des virgules, par ex. 2,4,5,6)",
-          "exclude_sensor": "Liste de capteurs à exclure (séparés par des virgules e.g. 2,3,4,5)",
           "emulation_mode": "Mode émulation"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Configuration série",
         "data": {
           "path": "Chemin du port série",
-          "baud": "Débit en bauds",
-          "exclude_switch": "Interrupteurs à exclure (séparés par des virgules, par ex. 2,4,5,6)",
-          "exclude_sensor": "Liste de capteurs à exclure (séparés par des virgules e.g. 2,3,4,5)",
           "emulation_mode": "Mode émulation"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Code utilisateur du panneau",
           "panel_serial": "Numéro de série du panneau (6 caractères, laisser vide pour le premier panneau)",
           "scan_interval": "Intervalle entre les interrogations du serveur cloud (secondes)",
-          "enable_keypad_alarm_entity": "Créer des entités de panneau d'alarme supplémentaires pour les claviers",
-          "exclude_switch": "Interrupteurs à exclure (séparés par des virgules, par ex. 2,4,5,6)",
-          "exclude_sensor": "Liste de capteurs à exclure (séparés par des virgules e.g. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Créer des entités de panneau d'alarme supplémentaires pour les claviers"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (ponté)",
               "download": "Téléchargement EPROM",
-              "stopped": "Integration Stoppé",
-              "minimal_only": "Centrale Minimale Connexion"
+              "stopped": "Integration Stoppé"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (ponté)",
               "download": "Téléchargement EPROM",
-              "stopped": "Integration Stoppé",
-              "minimal_only": "Centrale Minimale Connexion"
+              "stopped": "Integration Stoppé"
             }
           },
           "state": {

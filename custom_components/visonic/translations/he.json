@@ -12,9 +12,7 @@
       "reconfigure_successful": "ההגדרה מחדש הצליחה",
       "reauth_successful": "האימות מחדש הצליח",
       "already_in_progress": "הגדרת הלוח כבר מתבצעת",
-      "exclusion_list_invalid": "רשימת ההחרגות של החיישנים או המתגים אינה תקינה",
-      "download_code_invalid": "קוד ההורדה אינו תקין",
-      "select_entity_invalid": "ישות בחירת קצב התקשורת אינה תקינה"
+      "download_code_invalid": "קוד ההורדה אינו תקין"
     },
     "error": {
       "connection_type_invalid": "חייב להיות Ethernet, טורי או ענן",
@@ -25,9 +23,7 @@
       "settings_missing": "חסרות הגדרות חיוניות",
       "email_invalid": "כתובת הדוא״ל אינה תקינה",
       "settings_invalid": "יש הגדרות לא תקינות",
-      "exclusion_list_invalid": "רשימת ההחרגות של החיישנים או המתגים אינה תקינה",
-      "download_code_invalid": "קוד ההורדה אינו תקין",
-      "select_entity_invalid": "ישות בחירת קצב התקשורת אינה תקינה"
+      "download_code_invalid": "קוד ההורדה אינו תקין"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "כתובת מארח",
           "port": "יציאה",
-          "esphome_entity_select": "ישות קצב תקשורת של ESPHome (PowerMaster בלבד)",
-          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
-          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)",
           "emulation_mode": "מצב הדמיה"
         }
       },
@@ -62,9 +55,6 @@
         "title": "הגדרות חיבור טורי",
         "data": {
           "path": "נתיב טורי",
-          "baud": "קצב העברת נתונים",
-          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
-          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)",
           "emulation_mode": "מצב הדמיה"
         }
       },
@@ -78,9 +68,7 @@
           "code": "קוד משתמש של הלוח",
           "panel_serial": "מזהה סידורי של הלוח (6 תווים; יש להשאיר ריק עבור הלוח הראשון)",
           "scan_interval": "פרק הזמן בין פניות לשרת הענן (שניות)",
-          "enable_keypad_alarm_entity": "צור ישויות נוספות של לוח האזעקה עבור לוחות מקשים",
-          "exclude_switch": "מכשירי מתג להחרגה (מופרדים בפסיקים, לדוגמה: 2,4,5,6)",
-          "exclude_sensor": "רשימת חיישנים להחרגה (מופרדים בפסיקים, לדוגמה: 2,3,4,5)"
+          "enable_keypad_alarm_entity": "צור ישויות נוספות של לוח האזעקה עבור לוחות מקשים"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (מגושר)",
               "download": "הורד EPROM",
-              "stopped": "האינטגרציה נעצרה",
-              "minimal_only": "חיבור מינימלי ללוח"
+              "stopped": "האינטגרציה נעצרה"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (מגושר)",
               "download": "הורד EPROM",
-              "stopped": "האינטגרציה נעצרה",
-              "minimal_only": "חיבור מינימלי ללוח"
+              "stopped": "האינטגרציה נעצרה"
             }
           },
           "state": {

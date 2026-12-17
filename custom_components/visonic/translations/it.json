@@ -12,9 +12,7 @@
       "reconfigure_successful": "Riconfigurazione riuscita",
       "reauth_successful": "Nuova autorizzazione riuscita",
       "already_in_progress": "Configurazione della centrale già in corso",
-      "exclusion_list_invalid": "L’elenco di esclusione dei sensori o degli interruttori non è valido",
-      "download_code_invalid": "Il codice di download non è valido",
-      "select_entity_invalid": "L’entità di selezione della velocità baud non è valida"
+      "download_code_invalid": "Il codice di download non è valido"
     },
     "error": {
       "connection_type_invalid": "Deve essere Ethernet, Serial o Cloud",
@@ -25,9 +23,7 @@
       "settings_missing": "Mancano impostazioni essenziali",
       "email_invalid": "L’indirizzo e-mail non è valido",
       "settings_invalid": "Sono presenti impostazioni non valide",
-      "exclusion_list_invalid": "L’elenco di esclusione dei sensori o degli interruttori non è valido",
-      "download_code_invalid": "Il codice di download non è valido",
-      "select_entity_invalid": "L’entità di selezione della velocità baud non è valida"
+      "download_code_invalid": "Il codice di download non è valido"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Indirizzo Host",
           "port": "Porta",
-          "esphome_entity_select": "Entità baud ESPHome (solo PowerMaster)",
-          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
           "emulation_mode": "Modalità Emulazione"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Configurazione Serial",
         "data": {
           "path": "Percorso Serial",
-          "baud": "Velocità di Trasmissione",
-          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)",
           "emulation_mode": "Modalità Emulazione"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Codice utente della centrale",
           "panel_serial": "ID seriale della centrale (6 caratteri; lascia vuoto per la prima centrale)",
           "scan_interval": "Intervallo tra le interrogazioni del server cloud (secondi)",
-          "enable_keypad_alarm_entity": "Crea entità aggiuntive della centrale di allarme con tastiere",
-          "exclude_switch": "Dispositivi Switch da escludere (separati da virgole e.g. 2,4,5,6)",
-          "exclude_sensor": "Elenco dei sensori da escludere (separati da virgole e.g. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Crea entità aggiuntive della centrale di allarme con tastiere"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (con bridge)",
               "download": "Scarica EPROM",
-              "stopped": "Integrazione arrestata",
-              "minimal_only": "Connessione minima alla centrale"
+              "stopped": "Integrazione arrestata"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (con bridge)",
               "download": "Scarica EPROM",
-              "stopped": "Integrazione arrestata",
-              "minimal_only": "Connessione minima alla centrale"
+              "stopped": "Integrazione arrestata"
             }
           },
           "state": {

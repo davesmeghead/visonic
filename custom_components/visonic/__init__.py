@@ -8,14 +8,15 @@ from typing import Any
 from probatio import UNDEFINED as PROBATIO_UNDEFINED
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_DEVICE, CONF_NAME, CONF_PATH, CONF_TYPE
+from homeassistant.const import CONF_DEVICE, CONF_NAME, CONF_PATH, CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import (
     ConfigEntryAuthFailed,
     ConfigEntryError,
     ConfigEntryNotReady,
 )
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, entity_registry as er
+from homeassistant.util import slugify
 
 try:
     from homeassistant.helpers.typing import Undefined as TYPE_UNDEFINED
@@ -54,12 +55,14 @@ from .const import (
     FORM_POWERLINK,
     FORM_SERIAL,
     PANELS,
+    PARTITION_NAME_TEMPLATE,
     PLATFORMS,
     TEXT_TITLE,
     TRANSLATE_EXCEPTION_AUTHORISATION_FAILURE,
     TRANSLATE_EXCEPTION_INITIAL_CONNECTION_FAILURE,
     TRANSLATE_EXCEPTION_INVALID_CONFIG_ENTRY,
     TRANSLATE_EXCEPTION_PANEL_COORDINATOR_MISSING,
+    VISONIC_UNIQUE_NAME,
 )
 from .coordinator_base import VisonicCoordinator
 from .coordinator_cloud import VisonicCloudCoordinator
@@ -68,7 +71,6 @@ from .create_schema import FormItems, build_config_items
 from .exceptions import VisonicAuthException, VisonicException
 from .log_events import logEvents
 from .services import async_register_services
-from .utils import format_int_list
 from .visonic_data_types import (
     VisonicDomainData,
     VisonicEntryKey,
@@ -296,12 +298,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
             # We have to assume that multiple panels will be updated at the same time, otherwise it gets complicated
             # Create a panel number that is unique
             data[CONF_PANEL_NUMBER] = get_next_panel_id(hass)
-        if (
-            CONF_ESPHOME_ENTITY_SELECT not in options
-            and CONF_ESPHOME_ENTITY_SELECT not in data
-        ):
-            data[CONF_ESPHOME_ENTITY_SELECT] = ""
-
         # Split the data and options correctly:
         #     data is defined by the user on first creation and then only by reconfigure
         #     options can be edited easily and are pushed in to the integration without reload
@@ -371,10 +367,18 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
 
         CONF_EXCLUDE_X10 = "exclude_x10"  # noqa: N806
         # exclude_list explanation:
-        #   CONF_EXCLUDE_X10 changed to CONF_EXCLUDE_SWITCH after the for loops
         #   CONF_DEVICE_BAUD is set after the for loops as it is no longer a user setting
         #   CONF_NAME and CONF_USAGE are only used in the language files for discovery and zero_conf
-        exclude_list = (CONF_EXCLUDE_X10, CONF_DEVICE_BAUD, CONF_NAME, CONF_USAGE)
+        #   Sensor and switch exclusions and the ESPHome baud selector are retired
+        exclude_list = (
+            CONF_EXCLUDE_X10,
+            CONF_DEVICE_BAUD,
+            CONF_ESPHOME_ENTITY_SELECT,
+            CONF_EXCLUDE_SENSOR,
+            CONF_EXCLUDE_SWITCH,
+            CONF_NAME,
+            CONF_USAGE,
+        )
         # Use the existing value to update the defaults from the current data and options
         for key, value in data.items():
             if key in key_data_list:
@@ -398,32 +402,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
 
         # Baud has been removed from the user config, but we need to copy the old value across
         data_out[CONF_DEVICE_BAUD] = data.get(CONF_DEVICE_BAUD, DEFAULT_DEVICE_BAUD)
-        # New CONF names have been added but this is the only change of CONF name that has been made
-        data_out[CONF_EXCLUDE_SWITCH] = data.get(
-            CONF_EXCLUDE_X10, ""
-        )  # changed to CONF_EXCLUDE_SWITCH
-        # Make sure that they are strings and not lists
-        try:
-            data_out[CONF_EXCLUDE_SENSOR] = format_int_list(
-                data_out.get(CONF_EXCLUDE_SENSOR, "")
-            )
-        except ValueError:
-            _LOGGER.info(
-                "Migration of exclude sensor list to version %s unsuccessful, list contains invalid values; setting it to an empty string",
-                entry.version,
-            )
-            data_out[CONF_EXCLUDE_SENSOR] = ""
-        try:
-            data_out[CONF_EXCLUDE_SWITCH] = format_int_list(
-                data_out.get(CONF_EXCLUDE_SWITCH, "")
-            )
-        except ValueError:
-            _LOGGER.info(
-                "Migration of exclude switch list to version %s unsuccessful, list contains invalid values; setting it to an empty string",
-                entry.version,
-            )
-            data_out[CONF_EXCLUDE_SWITCH] = ""
-
         version = 6
         data = data_out
         options = options_out
@@ -450,6 +428,18 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
             options.pop(option, None)
         version = 8
         changed = True
+    if version == 8:
+        data.pop(CONF_ESPHOME_ENTITY_SELECT, None)
+        options.pop(CONF_ESPHOME_ENTITY_SELECT, None)
+        data.pop(CONF_EXCLUDE_SENSOR, None)
+        options.pop(CONF_EXCLUDE_SENSOR, None)
+        data.pop(CONF_EXCLUDE_SWITCH, None)
+        options.pop(CONF_EXCLUDE_SWITCH, None)
+        if _is_legacy_minimal_emulation_mode(data.get(CONF_EMULATION_MODE)):
+            _remove_legacy_minimal_panel_sensors(hass, entry, data)
+            data[CONF_EMULATION_MODE] = EmulationMode.STANDARD
+        version = 9
+        changed = True
     if changed:
         hass.config_entries.async_update_entry(
             entry, data=data, options=options, version=version
@@ -457,6 +447,46 @@ async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> None: 
         _LOGGER.info("Migration to version %s successful", entry.version)
     else:
         _LOGGER.info("Migration. Nothing changed, version is currently %s", version)
+
+
+def _is_legacy_minimal_emulation_mode(value: object) -> bool:
+    """Return whether a stored emulation mode is a retired Minimal value."""
+    if not isinstance(value, str):
+        return False
+    normalized = " ".join(value.strip().casefold().replace("_", " ").split())
+    return normalized in {
+        "min",
+        "minimum",
+        "minimal",
+        "minimal interaction (data only sent to obtain panel state)",
+    }
+
+
+def _remove_legacy_minimal_panel_sensors(
+    hass: HomeAssistant, entry: ConfigEntry, data: dict[str, Any]
+) -> None:
+    """Remove read-only alarm-state sensors created by Minimal mode."""
+    panel_number = data.get(CONF_PANEL_NUMBER)
+    panel_name = (
+        f"{VISONIC_UNIQUE_NAME} P{panel_number}"
+        if isinstance(panel_number, int) and panel_number > 0
+        else VISONIC_UNIQUE_NAME
+    )
+    legacy_unique_ids = {
+        slugify(f"{panel_name}_main_panel"),
+        *(
+            slugify(
+                PARTITION_NAME_TEMPLATE.format(
+                    panel_ident=panel_name, partition_index=partition
+                )
+            )
+            for partition in range(1, 4)
+        ),
+    }
+    registry = er.async_get(hass)
+    for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if entity.domain == Platform.SENSOR and entity.unique_id in legacy_unique_ids:
+            registry.async_remove(entity.entity_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:

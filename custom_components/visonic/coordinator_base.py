@@ -118,9 +118,6 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
                  lo: logEvents, update_interval: int, always_update: bool,
     ):
         """Initialize the Home Assistant base coordinator."""
-        from .alarm_control_panel import VisonicAlarm  # noqa: PLC0415
-        from .sensor import VisonicAlarmSensor  # noqa: PLC0415
-
         request_refresh_debouncer = Debouncer(
             hass,
             logger=_COORDINATOR_LOGGER,
@@ -150,11 +147,7 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         self._command_lock = asyncio.Lock()
         self._last_my_state = None
 
-        # This is the alarm control entity that is first created.
-        #      For multi partiton panels, this is changed to be the overall control entity.
-        #      For Basic Emulation Mode this is the sensor, otherwise it's the alarm_control_panel
-        #   There is not a type definition due to circular imports
-        self.alarm_entity: list[VisonicAlarmSensor | VisonicAlarm | None] = [None, None] #  VisonicAlarmSensor | VisonicAlarm | None
+        self.alarm_entity: list[Entity | None] = [None, None]
 
         # Declare image_manager and platform_manager using the base class so they can be used in this and derived classes
         self.image_manager: ImageManager = ImageManager(
@@ -174,15 +167,7 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         )
 
     @property
-    def disable_all_panel_commands(self) -> bool:  # noqa: D102
-        v = EmulationMode(self.config_entry.data.get(CONF_EMULATION_MODE, EmulationMode.POWERLINK))
-        return v == EmulationMode.MINIMAL
-
-    @property
     def force_standard_mode(self) -> bool:  # noqa: D102
-        # If disable all commands then force standard is set to True
-        if self.disable_all_panel_commands:
-            return True
         v = EmulationMode(self.config_entry.data.get(CONF_EMULATION_MODE, EmulationMode.POWERLINK))
         return v == EmulationMode.STANDARD
 
@@ -656,7 +641,7 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
 
     async def check_the_basics(self, call: ServiceCall, message: str) -> bool:
         """Common checker to check if panel is connected and user permissions."""
-        if not self._stopping and not self.disable_all_panel_commands:
+        if not self._stopping:
             # Commands are enabled
             self._event_logger.logstate_debug(f"Received {message} request")
             if call.context.user_id:
@@ -985,15 +970,11 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         )
 
 
-    def alarm_and_sensor_common_setup(
-        self, entry: ConfigEntry, alarm: bool, ref: int, piu: set[int] | None, identifier: str, show_keypad: bool
+    def alarm_control_panel_setup(
+        self, entry: ConfigEntry, ref: int, piu: set[int] | None, identifier: str, show_keypad: bool
     ) -> list[Entity]:
-        """Common function that takes in all parameters to setup either an Alarm Control Panel or a Sensor."""
-        # I import these here otherwise there is a circular import.
-        #    The alternative is to have this function repeated (almost) in VisonicAlarm and VisonicAlarmSensor
-        #     and i'd rather it was in one place i.e. here
+        """Set up the base alarm panel entity and any partition entities."""
         from .alarm_control_panel import VisonicAlarm  # noqa: PLC0415
-        from .sensor import VisonicAlarmSensor  # noqa: PLC0415
 
         if not 0 <= ref < len(self.alarm_entity):
             raise VisonicException("Alarm panel references are in error", code=300)
@@ -1003,21 +984,19 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
         # There can be a panel with no partitions    where piu = None
         # If a panel has partitions then piu is a set. Partitions are 1,2,3 but we use 0,1,2
         # The problem is, on first connection we don't know of any partitions, we only know when in powerlink/std+ "later"
-        # So on first connection create one Alarm or Sensor Entity and assume no partitions (as not many people would use them)
+        # So on first connection create one alarm entity and assume no partitions.
         # If there are partitions "later", then
         #     1) Convert the single Entity to "dumb"
         #              The entity attributes are a collation from all other partitions
         #              The partition set is {0,1,2} i.e all partitions.  Commands such as Arm/Disarm then command all partitions
-        #     2) Add new Alarm or Sensor Entities, one per partition
+        #     2) Add new alarm entities, one per partition
         #
-        #  e.g. A panel with 2 partitions will have 3 Alarm or Sensor Entities.
+        #  e.g. A panel with 2 partitions will have 3 alarm entities.
         if piu is None and self.alarm_entity[ref] is None:
             # No partitions and this is the first time the function has been called
             #   Make sure this is only done once, create the panel Entity
-            self.alarm_entity[ref] = (
-                VisonicAlarm(entry=entry, partition=None, identifier=identifier, show_keypad=show_keypad)
-                if alarm
-                else VisonicAlarmSensor(entry=entry, partition=None, identifier=identifier)
+            self.alarm_entity[ref] = VisonicAlarm(
+                entry=entry, partition=None, identifier=identifier, show_keypad=show_keypad
             )
             entities.append(self.alarm_entity[ref])
         elif piu is not None and len(piu) > 1:
@@ -1025,10 +1004,8 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
             if self.alarm_entity[ref] is None:
                 # This should probably not happen i.e. partitions are known about straight away
                 # Create the base/dumb panel first to command all partitions
-                self.alarm_entity[ref] = (
-                    VisonicAlarm(entry=entry, partition=None, identifier=identifier, show_keypad=show_keypad)
-                    if alarm
-                    else VisonicAlarmSensor(entry=entry, partition=None, identifier=identifier)
+                self.alarm_entity[ref] = VisonicAlarm(
+                    entry=entry, partition=None, identifier=identifier, show_keypad=show_keypad
                 )
                 self.alarm_entity[ref].set_as_base_panel()
                 entities.append(self.alarm_entity[ref])
@@ -1038,10 +1015,8 @@ class VisonicCoordinator(DataUpdateCoordinator[VisonicCoordinatorData]):
             # Create an entity for each partition
             entities.extend(
                 [
-                    (
-                        VisonicAlarm(entry=entry, partition=p, identifier=identifier, show_keypad=show_keypad)
-                        if alarm
-                        else VisonicAlarmSensor(entry=entry, partition=p, identifier=identifier)
+                    VisonicAlarm(
+                        entry=entry, partition=p, identifier=identifier, show_keypad=show_keypad
                     )
                     for p in piu
                 ]

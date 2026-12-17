@@ -24,8 +24,6 @@ except ImportError:
 from .const import (
     CONF_EMULATION_MODE,
     CONF_ENABLE_SENSOR_BYPASS,
-    CONF_EXCLUDE_SENSOR,
-    CONF_EXCLUDE_SWITCH,
     DOMAIN,
     MANUFACTURER,
     PARTITION_ID_WHEN_BASE,
@@ -42,7 +40,6 @@ from .utils import (
     create_switch_label,
     create_switch_unique_id,
     getAlarmPanelUniqueIdent,
-    parse_int_list,
     to_bool,
 )
 from .visonic_entity_types import (
@@ -111,16 +108,6 @@ class PlatformManager:
         # A set of sensor IDs that are PIR/Camera and have an image
         self._image_created_set: set[int] = set()
 
-        # Process the exclude sensor list
-        tmp: list[int] | str | None = self.entry.data.get(CONF_EXCLUDE_SENSOR)
-        self.exclude_sensor_list: list[int] = parse_int_list(tmp)
-        self.logger.logstate_debug("Exclude sensor list = %s", self.exclude_sensor_list)
-
-        # Process the exclude switch list
-        tmp: list[int] | str | None = self.entry.data.get(CONF_EXCLUDE_SWITCH)
-        self.exclude_switch_list: list[int] = parse_int_list(tmp)
-        self.logger.logstate_debug("Exclude switch list = %s", self.exclude_switch_list)
-
         self.panel_event_log: PanelEventLogger = PanelEventLogger(
             hass=self.hass,
             panelident=self.panel_ident,
@@ -129,15 +116,7 @@ class PlatformManager:
         )
 
     @property
-    def disable_all_panel_commands(self) -> bool:  # noqa: D102
-        v = EmulationMode(self.entry.data.get(CONF_EMULATION_MODE, EmulationMode.POWERLINK))
-        return v == EmulationMode.MINIMAL
-
-    @property
     def force_standard_mode(self) -> bool:  # noqa: D102
-        # If disable all commands then force standard is set to True
-        if self.disable_all_panel_commands:
-            return True
         v = EmulationMode(self.entry.data.get(CONF_EMULATION_MODE, EmulationMode.POWERLINK))
         return v == EmulationMode.STANDARD
 
@@ -197,14 +176,8 @@ class PlatformManager:
         siren_name = create_siren_unique_id(self.panel_ident, siren_id)
         apd = AlarmPanelData(panel_unique_id, piu, siren_id, siren_name)
 
-        if self.disable_all_panel_commands:
-            self.logger.logstate_info(
-                "Creating Sensor for Alarm indications: %s", str(apd)
-            )
-            self.setup_visonic_entity(Platform.SENSOR, apd)
-        else:
-            self.logger.logstate_info("Creating Alarm Panel Entities: %s", str(apd))
-            self.setup_visonic_entity(Platform.ALARM_CONTROL_PANEL, apd)
+        self.logger.logstate_info("Creating Alarm Panel Entities: %s", str(apd))
+        self.setup_visonic_entity(Platform.ALARM_CONTROL_PANEL, apd)
         return apd
 
     async def async_setup_alarm_panel(self, piu: set[int] | None):
@@ -217,33 +190,32 @@ class PlatformManager:
                 self.setup_connection_sensor()
                 #model = self.visonicProtocol.getPanelModel()
                 apd: AlarmPanelData = self.create_alarm_panel(piu)
-                if not self.disable_all_panel_commands:
-                    self.setup_visonic_entity(Platform.SIREN, apd)
-                    puid = apd.identifier
-                    self.setup_visonic_entity(
-                        Platform.BINARY_SENSOR,
-                        [
-                            # device_id not used for panel sensors
-                            BinarySensorData(
-                                identifier=puid,
-                                device_id=-1,
-                                sensor_definition=VisonicBinarySensorKey.PANEL_BATTERY,
-                                initial_state=None,
-                            ),
-                            BinarySensorData(
-                                identifier=puid,
-                                device_id=-1,
-                                sensor_definition=VisonicBinarySensorKey.PANEL_PROBLEM,
-                                initial_state=None,
-                            ),
-                            BinarySensorData(
-                                identifier=puid,
-                                device_id=-1,
-                                sensor_definition=VisonicBinarySensorKey.PANEL_TAMPER,
-                                initial_state=None,
-                            ),
-                        ],
-                    )
+                self.setup_visonic_entity(Platform.SIREN, apd)
+                puid = apd.identifier
+                self.setup_visonic_entity(
+                    Platform.BINARY_SENSOR,
+                    [
+                        # device_id not used for panel sensors
+                        BinarySensorData(
+                            identifier=puid,
+                            device_id=-1,
+                            sensor_definition=VisonicBinarySensorKey.PANEL_BATTERY,
+                            initial_state=None,
+                        ),
+                        BinarySensorData(
+                            identifier=puid,
+                            device_id=-1,
+                            sensor_definition=VisonicBinarySensorKey.PANEL_PROBLEM,
+                            initial_state=None,
+                        ),
+                        BinarySensorData(
+                            identifier=puid,
+                            device_id=-1,
+                            sensor_definition=VisonicBinarySensorKey.PANEL_TAMPER,
+                            initial_state=None,
+                        ),
+                    ],
+                )
 
     def rationalise_ha_devices(self, force: bool):
         """Rationalise Home Assistant devices and entities to remove any that are no longer valid."""
@@ -409,89 +381,83 @@ class PlatformManager:
         """Create new Sensor."""
         if sensor is None or sensor.id is None:
             return False
-        if sensor.id not in self.exclude_sensor_list:
-            identifier = create_sensor_unique_id(self.panel_ident, sensor.id)
-            if sensor.id not in self._sensor_dict:
-                # Create
-                d = create_sensor_label(sensor.id)
-                identifiers = {(DOMAIN, identifier)}
-                device_registry = dr.async_get(self.hass)
-                s = f"{sensor.sensor_type.name} Sensor"
-                n = (
-                    f"Visonic {d}"
-                    if self.panel_ident == 0
-                    else f"Visonic P{self.panel_ident} {d}"
+        identifier = create_sensor_unique_id(self.panel_ident, sensor.id)
+        if sensor.id not in self._sensor_dict:
+            # Create
+            d = create_sensor_label(sensor.id)
+            identifiers = {(DOMAIN, identifier)}
+            device_registry = dr.async_get(self.hass)
+            s = f"{sensor.sensor_type.name} Sensor"
+            n = (
+                f"Visonic {d}"
+                if self.panel_ident == 0
+                else f"Visonic P{self.panel_ident} {d}"
+            )
+
+            # Look up the area and assign the area to the sensor
+            area_reg = ar.async_get(self.hass)
+            area_map = {area.id: area.name for area in area_reg.async_list_areas()}
+            suggested_area: str | Sentinel | None = Undefined
+            loc0 = (
+                sensor.location[0].casefold()
+                if sensor.location is not None
+                else "area_undefined_so_do_not_match_the_area"
+            )
+            loc1 = (
+                sensor.location[1].casefold()
+                if sensor.location is not None
+                else "area_undefined_so_do_not_match_the_area"
+            )
+            for areavalue in area_map.values():
+                # casefold is similar to lower but can be used with different languages
+                if loc0 == areavalue.casefold() or loc1 == areavalue.casefold():
+                    suggested_area = areavalue
+                    break
+
+            # get/create the device registry entry for the sensor
+            _dev = device_registry.async_get_or_create(
+                config_entry_id=self.entry.entry_id,
+                identifiers=identifiers,
+                name=n,
+                manufacturer=MANUFACTURER,
+                model=s.title().replace("_", " "),
+                suggested_area=suggested_area,
+                model_id=sensor.sensor_type.name,
+                via_device_id=self._get_alarm_device_id(),
+            )
+
+            self.logger.logstate_info(
+                "Adding Sensor identifier %s with name %s", identifier, n
+            )
+            self._sensor_dict[sensor.id] = sensor
+            if sensor.id not in self._sensor_created_set:
+                self._sensor_created_set.add(sensor.id)
+                # Create the sensor entities except the image entity
+                self.sensor_create_entities(sensor, identifier)
+
+        # Update the stored state and any camera data after creation.
+        self._sensor_dict[sensor.id] = sensor
+        if (
+            self.entry.data.get(CONF_TYPE) != DeviceType.CLOUD
+            and sensor.id not in self._image_created_set
+            and sensor.sensor_type.type == AlarmSensorType.CAMERA
+        ):
+            zsd = ZoneSensorData(identifier=identifier, device_id=sensor.id)
+            self.create_image_entity(zsd)
+            if not self.created_download_active_sensor:
+                self.created_download_active_sensor = True
+                puid = getAlarmPanelUniqueIdent(self.panel_ident)
+                self.setup_visonic_entity(
+                    Platform.BINARY_SENSOR,
+                    BinaryImageDownloadData(identifier=puid),
                 )
 
-                # Look up the area and assign the area to the sensor
-                area_reg = ar.async_get(self.hass)
-                area_map = {area.id: area.name for area in area_reg.async_list_areas()}
-                suggested_area: str | Sentinel | None = Undefined
-                loc0 = (
-                    sensor.location[0].casefold()
-                    if sensor.location is not None
-                    else "area_undefined_so_do_not_match_the_area"
-                )
-                loc1 = (
-                    sensor.location[1].casefold()
-                    if sensor.location is not None
-                    else "area_undefined_so_do_not_match_the_area"
-                )
-                for areavalue in area_map.values():
-                    # casefold is similar to lower but can be used with different languages
-                    if loc0 == areavalue.casefold() or loc1 == areavalue.casefold():
-                        suggested_area = areavalue
-                        break
+        if sensor.has_image and sensor.image_data is not None:
+            self.image_manager.set_sensor_jpeg(
+                sensor.id, sensor.image_data, sensor.image_is_audio
+            )
 
-                # get/create the device registry entry for the sensor
-                _dev = device_registry.async_get_or_create(
-                    config_entry_id=self.entry.entry_id,
-                    identifiers=identifiers,
-                    name=n,
-                    manufacturer=MANUFACTURER,
-                    model=s.title().replace("_", " "),
-                    suggested_area=suggested_area,
-                    model_id=sensor.sensor_type.name,
-                    via_device_id=self._get_alarm_device_id(),
-                )
-
-                self.logger.logstate_info(
-                    "Adding Sensor identifier %s with name %s", identifier, n
-                )
-                self._sensor_dict[sensor.id] = sensor
-                if sensor.id not in self._sensor_created_set:
-                    self._sensor_created_set.add(sensor.id)
-                    # Create the sensor entities except the image entity
-                    self.sensor_create_entities(sensor, identifier)
-
-            if sensor.id in self._sensor_dict:
-                # update
-                self._sensor_dict[sensor.id] = sensor
-                if (
-                    not self.disable_all_panel_commands
-                    and self.entry.data.get(CONF_TYPE) != DeviceType.CLOUD
-                    and sensor.id not in self._image_created_set
-                    and sensor.sensor_type.type == AlarmSensorType.CAMERA
-                ):
-                    # Create the image entity as required for the camera
-                    zsd = ZoneSensorData(identifier=identifier, device_id=sensor.id)
-                    self.create_image_entity(zsd)
-                    if not self.created_download_active_sensor:
-                        self.created_download_active_sensor = True
-                        puid = getAlarmPanelUniqueIdent(self.panel_ident)
-                        self.setup_visonic_entity(
-                            Platform.BINARY_SENSOR,
-                            BinaryImageDownloadData(identifier=puid),
-                        )
-
-                if sensor.has_image and sensor.image_data is not None:
-                    self.image_manager.set_sensor_jpeg(
-                        sensor.id, sensor.image_data, sensor.image_is_audio
-                    )
-
-            return True
-        self.logger.logstate_debug("Sensor %s in exclusion list or None", sensor.id)
-        return False
+        return True
 
     def delete_sensor(
         self,
@@ -517,47 +483,39 @@ class PlatformManager:
         """Create new Switch."""
         if switch is None or switch.id is None:
             return False
-        if switch.id not in self.exclude_switch_list:
-            if switch.id not in self._switch_dict:
-                # Create
-                identifier = create_switch_unique_id(self.panel_ident, switch.id)
-                d = create_switch_label(switch.id)
-                identifiers = {(DOMAIN, identifier)}
-                device_registry = dr.async_get(self.hass)
-                n = (
-                    f"Visonic {d}"
-                    if self.panel_ident == 0
-                    else f"Visonic P{self.panel_ident} {d}"
+        if switch.id not in self._switch_dict:
+            identifier = create_switch_unique_id(self.panel_ident, switch.id)
+            d = create_switch_label(switch.id)
+            identifiers = {(DOMAIN, identifier)}
+            device_registry = dr.async_get(self.hass)
+            n = (
+                f"Visonic {d}"
+                if self.panel_ident == 0
+                else f"Visonic P{self.panel_ident} {d}"
+            )
+            device_registry.async_get_or_create(
+                config_entry_id=self.entry.entry_id,
+                identifiers=identifiers,
+                name=n,
+                manufacturer=MANUFACTURER,
+                model=(
+                    switch.model.replace("_", " ")
+                    if switch.model is not None
+                    else "Unknown"
+                ),
+                via_device_id=self._get_alarm_device_id(),
+            )
+            self.logger.logstate_info(
+                "Adding Switch identifier %s with name %s", identifier, n
+            )
+            if switch.id not in self._switch_created_set:
+                self._switch_created_set.add(switch.id)
+                self.setup_visonic_entity(
+                    Platform.SWITCH,
+                    ZoneSensorData(identifier=identifier, device_id=switch.id),
                 )
-                _dev = device_registry.async_get_or_create(
-                    config_entry_id=self.entry.entry_id,
-                    identifiers=identifiers,
-                    name=n,
-                    manufacturer=MANUFACTURER,
-                    model=(
-                        switch.model.replace("_", " ")
-                        if switch.model is not None
-                        else "Unknown"
-                    ),
-                    via_device_id=self._get_alarm_device_id(),
-                )
-                #self.logger.logstate_debug(f"Adding Switch {switch.id=}")
-                self.logger.logstate_info(
-                    "Adding Switch identifier %s with name %s", identifier, n
-                )
-                self._switch_dict[switch.id] = switch
-                if switch.id not in self._switch_created_set:
-                    self._switch_created_set.add(switch.id)
-                    self.setup_visonic_entity(
-                        Platform.SWITCH,
-                        ZoneSensorData(identifier=identifier, device_id=switch.id),
-                    )
-            if switch.id in self._switch_dict:
-                # update
-                self._switch_dict[switch.id] = switch
-            return True
-        self.logger.logstate_debug("Switch %s in exclusion list", switch.id)
-        return False
+        self._switch_dict[switch.id] = switch
+        return True
 
     def delete_switch(
         self,
@@ -665,8 +623,7 @@ class PlatformManager:
                     )
         if device_uid in self._device_dict:
             self._device_dict[device_uid] = device
-            return True
-        return False
+        return True
 
     def delete_device(
         self,

@@ -13,7 +13,7 @@
   "loggers": ["pyvisonic", "pyvisonicalarm"],
   "requirements": ["pyvisonic==4.1.6", "pyvisonicalarm==0.4.4", "serialx"],
   "single_config_entry": false,
-  "version": "0.13.1.9",
+  "version": "0.13.1.10",
   "zeroconf": [
     {
        "type": "_visonic._tcp.local.",

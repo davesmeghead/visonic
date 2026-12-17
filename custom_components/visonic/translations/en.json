@@ -12,9 +12,7 @@
       "reconfigure_successful": "Reconfiguration Successful",
       "reauth_successful": "Reauthorisation Successful",
       "already_in_progress": "Panel configuration already in progress",
-      "exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-      "download_code_invalid": "The download code is invalid",
-      "select_entity_invalid": "The baud select entity is invalid"
+      "download_code_invalid": "The download code is invalid"
     },
     "error": {
       "connection_type_invalid": "Must be one of Ethernet, Serial or Cloud",
@@ -25,9 +23,7 @@
       "settings_missing": "Essential settings are missing",
       "email_invalid": "The email address is invalid",
       "settings_invalid": "There are invalid settings",
-      "exclusion_list_invalid": "Either the Sensor or Switch exclusion lists are invalid",
-      "download_code_invalid": "The download code is invalid",
-      "select_entity_invalid": "The baud select entity is invalid"
+      "download_code_invalid": "The download code is invalid"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Host Address",
           "port": "Port",
-          "esphome_entity_select": "ESPHome Baud Entity (PowerMaster only)",
-          "exclude_switch": "Switch Devices to Exclude (comma separated e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensor List to Exclude (comma separated e.g. 2,3,4,5)",
           "emulation_mode": "Emulation Mode"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Serial Configuration",
         "data": {
           "path": "Serial Path",
-          "baud": "Baud Rate",
-          "exclude_switch": "Switch Devices to Exclude (comma separated e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensor List to Exclude (comma separated e.g. 2,3,4,5)",
           "emulation_mode": "Emulation Mode"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Panel User Code",
           "panel_serial": "Panel Serial ID (6 characters, leave blank for 1st panel)",
           "scan_interval": "The period of time between polling the cloud server (seconds)",
-          "enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads",
-          "exclude_switch": "Switch Devices to Exclude (comma separated e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensor List to Exclude (comma separated e.g. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Create Extra Alarm Panel Entities with Keypads"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Bridged)",
               "download": "Download EPROM",
-              "stopped": "Integration Stopped",
-              "minimal_only": "Minimal Panel Connection"
+              "stopped": "Integration Stopped"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Bridged)",
               "download": "Download EPROM",
-              "stopped": "Integration Stopped",
-              "minimal_only": "Minimal Panel Connection"
+              "stopped": "Integration Stopped"
             }
           },
           "state": {

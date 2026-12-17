@@ -12,9 +12,7 @@
       "reconfigure_successful": "Reconfiguração bem-sucedida",
       "reauth_successful": "Reautorização bem-sucedida",
       "already_in_progress": "Configuração da central já em andamento",
-      "exclusion_list_invalid": "A lista de exclusão de sensores ou interruptores é inválida",
-      "download_code_invalid": "O código de transferência é inválido",
-      "select_entity_invalid": "A entidade de seleção da velocidade de transmissão é inválida"
+      "download_code_invalid": "O código de transferência é inválido"
     },
     "error": {
       "connection_type_invalid": "Tem de ser Ethernet, Serial ou nuvem",
@@ -25,9 +23,7 @@
       "settings_missing": "Faltam configurações essenciais",
       "email_invalid": "O endereço de e-mail é inválido",
       "settings_invalid": "Existem configurações inválidas",
-      "exclusion_list_invalid": "A lista de exclusão de sensores ou interruptores é inválida",
-      "download_code_invalid": "O código de transferência é inválido",
-      "select_entity_invalid": "A entidade de seleção da velocidade de transmissão é inválida"
+      "download_code_invalid": "O código de transferência é inválido"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Endereço do host",
           "port": "Porta",
-          "esphome_entity_select": "Entidade de velocidade de transmissão ESPHome (apenas PowerMaster)",
-          "exclude_switch": "Dispositivos interruptores a excluir (separados por vírgulas, por exemplo, 2,4,5,6)",
-          "exclude_sensor": "Lista de sensores a excluir (separados por vírgulas, por exemplo, 2,3,4,5)",
           "emulation_mode": "Modo de emulação"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Configuração serial",
         "data": {
           "path": "Caminho Serial",
-          "baud": "Taxa de transmissão",
-          "exclude_switch": "Dispositivos interruptores a excluir (separados por vírgulas, por exemplo, 2,4,5,6)",
-          "exclude_sensor": "Lista de sensores a excluir (separados por vírgulas, por exemplo, 2,3,4,5)",
           "emulation_mode": "Modo de emulação"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Código de usuário da central",
           "panel_serial": "ID de Serial da central (6 caracteres; deixe em branco para a primeira central)",
           "scan_interval": "Intervalo entre consultas ao servidor em nuvem (segundos)",
-          "enable_keypad_alarm_entity": "Criar entidades adicionais da central de alarme para teclados",
-          "exclude_switch": "Dispositivos interruptores a excluir (separados por vírgulas, por exemplo, 2,4,5,6)",
-          "exclude_sensor": "Lista de sensores a excluir (separados por vírgulas, por exemplo, 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Criar entidades adicionais da central de alarme para teclados"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (em ponte)",
               "download": "Baixar EPROM",
-              "stopped": "Integração parada",
-              "minimal_only": "Conexão mínima à central"
+              "stopped": "Integração parada"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (em ponte)",
               "download": "Baixar EPROM",
-              "stopped": "Integração parada",
-              "minimal_only": "Conexão mínima à central"
+              "stopped": "Integração parada"
             }
           },
           "state": {

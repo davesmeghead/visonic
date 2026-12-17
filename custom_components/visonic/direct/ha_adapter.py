@@ -36,7 +36,6 @@ from ..const import (  # noqa: TID252
     CONF_DOWNLOAD_CODE,
     CONF_ENABLE_SENSOR_BYPASS,
     CONF_EPROM_ATTRIBUTES,
-    CONF_ESPHOME_ENTITY_SELECT,
     CONF_RETRY_CONNECTION_DELAY,
     CONF_USER_CODE_SLOT,
     DEFAULT_DEVICE_BAUD,
@@ -141,7 +140,6 @@ class HomeAssistantVisonicClient(PyVisonicClient):
         entry: ConfigEntry,
         diagnostics: logEvents | None,
         force_standard_mode: bool,
-        disable_all_panel_commands: bool,
         platform_manager: PlatformManager,
         panelident: int,
         state_changed_callback: Callable[..., None],
@@ -166,7 +164,6 @@ class HomeAssistantVisonicClient(PyVisonicClient):
         self.panel_last_event_action = self.language_decoder.get_event_entry(0)
         self.panel_last_event_time = get_local_time()
         self.panel_last_event_partition = -1
-        self._select_entity_id = entry.data.get(CONF_ESPHOME_ENTITY_SELECT, "")
 
         connection_type = entry.data[CONF_TYPE]
         if connection_type == "serial":
@@ -184,7 +181,7 @@ class HomeAssistantVisonicClient(PyVisonicClient):
             path=entry.data.get(CONF_DEVICE, "/dev/ttyUSB0"),
             baud=self._serial_baud_rate,
             force_standard_mode=force_standard_mode,
-            disable_all_commands=disable_all_panel_commands,
+            disable_all_commands=False,
             allow_sensor_bypass=to_bool(
                 entry.options.get(CONF_ENABLE_SENSOR_BYPASS, False)
             ),
@@ -205,7 +202,6 @@ class HomeAssistantVisonicClient(PyVisonicClient):
             device_discovery=self._on_device_discovery,
             device_change=self._on_device_change,
             event_log=self._on_event_log,
-            transport_baud_change=self._on_transport_baud_change,
         )
         super().__init__(settings, callbacks)
 
@@ -368,24 +364,6 @@ class HomeAssistantVisonicClient(PyVisonicClient):
             return
         data[CONF_DEVICE_BAUD] = baud
         update_config_entry_threadsafe(self.hass, self.entry, data=data)
-
-    async def _on_transport_baud_change(self, baud: int) -> None:
-        if not self._select_entity_id:
-            return
-        state = self.hass.states.get(self._select_entity_id)
-        if state is None or str(baud) not in state.attributes.get("options", []):
-            self._event_logger.logstate_warning(
-                "Cannot update ESPHome baud selector %s to %s",
-                self._select_entity_id,
-                baud,
-            )
-            return
-        await self.hass.services.async_call(
-            "select",
-            "select_option",
-            {"entity_id": self._select_entity_id, "option": str(baud)},
-            blocking=False,
-        )
 
     def _on_sensor_discovery(self, create: bool, sensor: Any) -> None:
         state = SensorStateExt.from_dict(self.is_power_master(), sensor.as_dict())

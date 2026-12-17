@@ -1,9 +1,6 @@
 """Visonic Sensor integration for PowerMax/PowerMaster alarm system.
 
-This module exposes 2 sensors:
-VisonicAlarmSensor: a read-only sensor entity that reports alarm status only.
-        It does NOT support arming, disarming, or other interactions with the panel.
-VisonicFloatEntity: A generic floating point entity.
+This module exposes generic floating point sensor entities.
 """
 
 from collections.abc import Mapping
@@ -23,12 +20,10 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .alarm_base_logic import AlarmBaseLogic
 from .const import DOMAIN, VISONIC_TRANSLATION_KEY
 from .sensor_base_logic import VisonicBaseEntity
 from .visonic_data_types import VisonicPanelData
 from .visonic_entity_types import (
-    AlarmPanelData,
     EntityDataType,
     FloatSensorData,
     StateField,
@@ -77,7 +72,7 @@ FLOAT_SENSOR_DEFINITIONS: Mapping[VisonicFloatSensorKey, FloatSensorDefinition] 
     )
 )
 
-SensorData = AlarmPanelData | FloatSensorData
+SensorData = FloatSensorData
 
 async def async_setup_entry(
     hass: HomeAssistant,
@@ -91,7 +86,7 @@ async def async_setup_entry(
         data: SensorData | list[SensorData],
     ) -> None:
         """Create and add Visonic sensor entities (read-only)."""
-        entities: list[VisonicAlarmSensor | VisonicFloatEntity] = []
+        entities: list[VisonicFloatEntity] = []
         data_list = data if isinstance(data, list) else [data]
 
         vcd: VisonicPanelData = entry.runtime_data
@@ -101,19 +96,6 @@ async def async_setup_entry(
                     case FloatSensorData():
                         vbs = VisonicFloatEntity(entry, item.device_id, item.identifier, item.initial_state, item.sensor_definition)
                         entities.append(vbs)
-                    case AlarmPanelData():
-                        entities.extend(
-                            e
-                            for e in vcd.coordinator.alarm_and_sensor_common_setup(
-                                entry=entry,
-                                alarm=False,
-                                ref=0,
-                                piu=item.partitions,
-                                identifier=item.identifier,
-                                show_keypad=False,
-                            )
-                            if isinstance(e, VisonicAlarmSensor)
-                        )
             if len(entities) > 0:
                 async_add_entities(entities, True)
 
@@ -123,27 +105,6 @@ async def async_setup_entry(
             hass, f"{DOMAIN}_{entry.entry_id}_add_{Platform.SENSOR}", async_add_sensor
         )
     )
-
-
-class VisonicAlarmSensor(AlarmBaseLogic, SensorEntity):
-    """A Sensor that mimics an Alarm Panel for Minimal operation."""
-    def __init__(self, entry: ConfigEntry, partition: int | None, identifier: str):
-        """Initialise and pass on the mro."""
-        super().__init__(
-            entry=entry,
-            partition=partition,
-            identifier=identifier,
-            show_keypad=False,
-        )
-
-    # Implement the abstract class
-    def update_local(self, entry: ConfigEntry) -> None:
-        """Update the sensor's state from coordinator data."""
-        self._attr_available = self.panel_state_data.connected
-        self._attr_native_value = self.panel_state_data.alarm_state
-        if self.panel_state_data.connected:
-            self._attr_extra_state_attributes = self.panel_state_data.attributes
-            self._attr_changed_by = self.panel_state_data.last_event_name
 
 
 class VisonicFloatEntity(VisonicBaseEntity, SensorEntity):

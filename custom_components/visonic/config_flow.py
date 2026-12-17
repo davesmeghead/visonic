@@ -9,8 +9,6 @@ import traceback
 from typing import Any
 import uuid
 
-import probatio as pro
-
 from homeassistant.config_entries import (
     HANDLERS,
     SOURCE_REAUTH,
@@ -33,7 +31,6 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import AbortFlow
-from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 from homeassistant.util import slugify
 
@@ -46,9 +43,6 @@ from .const import (
     CONF_ENABLE_REMOTE_ARM,
     CONF_ENABLE_REMOTE_DISARM,
     CONF_ENABLE_SENSOR_BYPASS,
-    CONF_ESPHOME_ENTITY_SELECT,
-    CONF_EXCLUDE_SENSOR,
-    CONF_EXCLUDE_SWITCH,
     CONF_PANEL_NUMBER,
     CONF_PANEL_SERIAL,
     CONF_USAGE,
@@ -74,8 +68,6 @@ from .const import (
     TRANSLATE_ERROR_CONNECTION_TYPE_INVALID,
     TRANSLATE_ERROR_DL_CODE_INVALID,
     TRANSLATE_ERROR_EMAIL_INVALID,
-    TRANSLATE_ERROR_EXCLUSIONS_INVALID,
-    TRANSLATE_ERROR_SELECT_INVALID,
     TRANSLATE_ERROR_SETTINGS_INVALID,
     TRANSLATE_ERROR_SETTINGS_MISSING,
     VISONIC_CLOUD_SERVER,
@@ -83,13 +75,12 @@ from .const import (
 )
 from .create_schema import FormItems, VisonicSchema
 from .exceptions import VisonicException
-from .utils import parse_int_list
 from .visonic_types import DeviceType, EmulationMode
 
 _LOGGER = logging.getLogger(__name__)
 
 DEFAULT_TITLE = "Visonic Security System"
-VISONIC_CONFIG_VERSION = 8
+VISONIC_CONFIG_VERSION = 9
 
 MAP_DEVICE_TO_CONFIG_STEP: dict[DeviceType, str] = {
     DeviceType.ETHERNET: FORM_ETHERNET,
@@ -133,41 +124,14 @@ class VisonicHandler:
             return EmulationMode.POWERLINK
         norm = raw.strip().upper().replace("_", "-").replace(" ", "-")
         mapping = {
-            "MIN": EmulationMode.MINIMAL,
-            "MINIMAL": EmulationMode.MINIMAL,
             "STANDARD": EmulationMode.STANDARD,
             "POWERLINK": EmulationMode.POWERLINK,
             "POWER-LINK": EmulationMode.POWERLINK,
         }
         return mapping.get(norm, EmulationMode.POWERLINK)
 
-    def baud_select_entity_or_empty(self, hass: HomeAssistant, value: str):
-        """Validator that checks entity is empty or a valid select entity."""
-        if not value or value == "":
-            return ""  # allow empty
-
-        entity = cv.entity_id(value)
-        if not entity.startswith("select."):
-            raise pro.Invalid("Entity must be from the select domain")
-
-        # Get current entity
-        state_obj = hass.states.get(entity)
-        if state_obj is None:
-            raise pro.Invalid(f"Entity {entity} not found")
-
-        # Get available options
-        options = state_obj.attributes.get("options", [])
-        if not options:
-            raise pro.Invalid("No options found for selected entity")
-
-        # Check if the available options are valid
-        required = {"9600", "38400"}
-        if not required.issubset(set(options)):
-            raise pro.Invalid(f"Invalid options for {entity}, options: {options}")
-        return entity
-
     def validate_input(  # noqa: C901
-        self, hass: HomeAssistant, data: dict[str, Any], dt: DeviceType | None = None
+        self, _hass: HomeAssistant, data: dict[str, Any], dt: DeviceType | None = None
     ) -> str | None:
         """Validate the 'data' input (but not the 'options')."""
         # This does not validate the prescence of CONF, if they are there then they are tested
@@ -225,31 +189,11 @@ class VisonicHandler:
             if c <= 0 or c > 48:  # Powermaster panels allow 48 usercodes
                 return TRANSLATE_ERROR_DL_CODE_INVALID
 
-        if CONF_EXCLUDE_SENSOR in data:
-            try:
-                parse_int_list(data.get(CONF_EXCLUDE_SENSOR, ""))
-            except ValueError:
-                return TRANSLATE_ERROR_EXCLUSIONS_INVALID
-
-        if CONF_EXCLUDE_SWITCH in data:
-            try:
-                parse_int_list(data.get(CONF_EXCLUDE_SWITCH, ""))
-            except ValueError:
-                return TRANSLATE_ERROR_EXCLUSIONS_INVALID
-
         if CONF_EMULATION_MODE in data:
             try:
                 _val = EmulationMode(data.get(CONF_EMULATION_MODE))
             except ValueError:
                 return TRANSLATE_ABORT_EMULATION_MODE
-
-        if CONF_ESPHOME_ENTITY_SELECT in data:
-            try:
-                select_entity = data.get(CONF_ESPHOME_ENTITY_SELECT, "")
-                # Use as validator
-                self.baud_select_entity_or_empty(hass, select_entity)
-            except pro.Invalid:
-                return TRANSLATE_ERROR_SELECT_INVALID
 
         return None
 
@@ -314,8 +258,6 @@ class VisonicHandler:
                                 FORM_PARAM13,
                                 FORM_PARAM15,
                             ]
-                        case EmulationMode.MINIMAL:
-                            return [FORM_PARAM10]
                 case DeviceType.CLOUD:
                     return [FORM_PARAM14, FORM_PARAM12, FORM_PARAM13]
         return []
@@ -616,7 +558,6 @@ class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
         path = ""
         error = None
         port = discovery_info.port
-        baud_entity = _get(discovery_info.properties, "baud_entity", "").lower().strip()
         # validate the ip:port connection
         error = await self.connection_tester.try_tcp_connection(host, port)
 
@@ -635,7 +576,6 @@ class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
             CONF_TYPE: DeviceType.ETHERNET,
             CONF_HOST: host,
             CONF_PORT: str(port),
-            CONF_ESPHOME_ENTITY_SELECT: baud_entity,
             CONF_PANEL_NUMBER: panel_num,
             CONF_DEVICE: path,
             CONF_EMULATION_MODE: emulation_mode,
@@ -665,12 +605,11 @@ class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
         }
 
         _LOGGER.debug(
-            "[async_step_zeroconf] type=Direct, name=%s, host=%s, port=%s, panel_num=%s, baud=%s",
+            "[async_step_zeroconf] type=Direct, name=%s, host=%s, port=%s, panel_num=%s",
             name,
             host,
             port,
             panel_num,
-            baud_entity,
         )
         # 8. We're waiting for the user to click "Add" in the frontend
         return await self.async_step_zeroconf_confirm()
@@ -687,17 +626,10 @@ class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
             self.config_options = self.myschema.get_options()
 
             # Override some defaults to make the config 'full use' as it says in the string message to the user
-            val = (
-                EmulationMode(
-                    self.config_data.get(CONF_EMULATION_MODE, EmulationMode.MINIMAL)
-                )
-                != EmulationMode.MINIMAL
-            )
-            #   False if minimal, else True
-            self.config_options[CONF_ENABLE_REMOTE_ARM] = val
-            self.config_options[CONF_ENABLE_REMOTE_DISARM] = val
-            self.config_options[CONF_ENABLE_SENSOR_BYPASS] = val
-            self.config_options[CONF_ARM_HOME_ENABLED] = val
+            self.config_options[CONF_ENABLE_REMOTE_ARM] = True
+            self.config_options[CONF_ENABLE_REMOTE_DISARM] = True
+            self.config_options[CONF_ENABLE_SENSOR_BYPASS] = True
+            self.config_options[CONF_ARM_HOME_ENABLED] = True
 
             # Merge in user_input and the config values from the zeroconf function
             self.config_options |= user_input
@@ -755,7 +687,7 @@ class VisonicConfigFlow(VisonicHandler, ConfigFlow, domain=DOMAIN):
     async def _finalise_reconfigure(
         self, step: str, data: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        #   e.g. host, port, esphome_entity_select, download_code
+        #   e.g. host, port, download_code
         # Check the content of the data dict
         device_type = data.get(CONF_TYPE)
         if device_type is None:

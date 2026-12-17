@@ -12,9 +12,7 @@
       "reconfigure_successful": "Uudelleenmääritys onnistui",
       "reauth_successful": "Uudelleentunnistautuminen onnistui",
       "already_in_progress": "Keskuksen määritys on jo käynnissä",
-      "exclusion_list_invalid": "Antureiden tai kytkinten poissulkuluettelo on virheellinen",
-      "download_code_invalid": "Latauskoodi on virheellinen",
-      "select_entity_invalid": "Siirtonopeuden valintaentiteetti on virheellinen"
+      "download_code_invalid": "Latauskoodi on virheellinen"
     },
     "error": {
       "connection_type_invalid": "Arvon on oltava Ethernet, sarja tai pilvi",
@@ -25,9 +23,7 @@
       "settings_missing": "Pakollisia asetuksia puuttuu",
       "email_invalid": "Sähköpostiosoite on virheellinen",
       "settings_invalid": "Asetuksissa on virheitä",
-      "exclusion_list_invalid": "Antureiden tai kytkinten poissulkuluettelo on virheellinen",
-      "download_code_invalid": "Latauskoodi on virheellinen",
-      "select_entity_invalid": "Siirtonopeuden valintaentiteetti on virheellinen"
+      "download_code_invalid": "Latauskoodi on virheellinen"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Isäntäosoite",
           "port": "Portti",
-          "esphome_entity_select": "ESPHome-siirtonopeusentiteetti (vain PowerMaster)",
-          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
-          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)",
           "emulation_mode": "Emulointitila"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Sarjayhteyden määritys",
         "data": {
           "path": "Sarjaportin polku",
-          "baud": "Siirtonopeus",
-          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
-          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)",
           "emulation_mode": "Emulointitila"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Keskuksen käyttäjäkoodi",
           "panel_serial": "Keskuksen sarjatunnus (6 merkkiä, jätä tyhjäksi ensimmäiselle keskukselle)",
           "scan_interval": "Pilvipalvelimen kyselyväli sekunteina",
-          "enable_keypad_alarm_entity": "Luo lisäentiteetit hälytyskeskuksen näppäimistöille",
-          "exclude_switch": "Poissuljettavat kytkinlaitteet (pilkuilla erotettuna, esim. 2,4,5,6)",
-          "exclude_sensor": "Poissuljettavat anturit (pilkuilla erotettuna, esim. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Luo lisäentiteetit hälytyskeskuksen näppäimistöille"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (sillattu)",
               "download": "Lataa EPROM",
-              "stopped": "Integraatio pysäytetty",
-              "minimal_only": "Keskuksen vähimmäisyhteys"
+              "stopped": "Integraatio pysäytetty"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (sillattu)",
               "download": "Lataa EPROM",
-              "stopped": "Integraatio pysäytetty",
-              "minimal_only": "Keskuksen vähimmäisyhteys"
+              "stopped": "Integraatio pysäytetty"
             }
           },
           "state": {

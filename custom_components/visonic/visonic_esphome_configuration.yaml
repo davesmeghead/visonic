@@ -13,7 +13,7 @@
 # go here to create a random key https://esphome.io/components/api.html
 #visonic_esphome_ip_encrypt: 12345678901234567890123456789012345678901234567890
 
-##### This file includes a "select" that creates a select entity in Home Assistant to change the baud.  Only use this if you have a PowerMaster Panel.
+##### Legacy TCP stream-server example: set a fixed UART baud rate matching the panel. For serial_proxy, use visonic_esphome_serial_proxy.yaml.
 
 ##########################################################################################################################################################################
 
@@ -58,12 +58,7 @@ esphome:
             #include <string.h>
             id(relay_enabled) = (strcasecmp("${SHOW_RELAY}", "true") == 0);
           }
-      # Change UART baud rate
-      - script.execute:
-          id: change_baud_rate
-          baud: !lambda 'return atoi(id(baud_rate).current_option().c_str());'
-          # baud: !lambda 'return atoi(id(baud_rate).current_option());'
-      # Log new UART baud rate after change
+      # Log the fixed UART baud rate
       - lambda: |-
           std::string boot_msg;
           if (esp_reset_reason() == ESP_RST_POWERON)
@@ -193,17 +188,6 @@ mdns:
       txt:
         # All settings must be a string, set the panel number in a string, if you want panel 0 then you can delete the following line
         panel: ${PANEL_NUMBER}
-        # Only include this if you have a PowerMaster panel, if PowerMax then delete the following lines
-        baud_entity: !lambda |-
-            std::string be = "select.${FRIENDLY_NAME}_baud_rate";
-            for (auto &c : be) {
-                if (isalnum(c) || c == '.') {
-                    c = std::tolower(c);   // Keep letters/digits, lowercase letters, and full stops
-                } else {
-                    c = '_';               // Replace all other characters with underscore (including underscores)
-                }
-            }
-            return be;
 
 ota:
   - platform: esphome
@@ -333,47 +317,3 @@ script:
           ESP_LOGI("web_log", "%s", msg.c_str());
           id(run_log).publish_state(msg);
 
-  - id: change_baud_rate
-    parameters:
-      baud: int
-    then:
-      - lambda: |-
-          id(uart_bus_panel).flush();
-          if (baud == 0) {
-            std::string uart_msg2 = "Not setting baud to 0, currently " + std::to_string(id(uart_bus_panel).get_baud_rate());
-            id(log_message).execute(uart_msg2);
-            ESP_LOGD("change_baud_rate", uart_msg2.c_str());
-          }
-          else if (id(uart_bus_panel).get_baud_rate() != baud) {
-            std::string uart_msg2 = "Change baud from " + std::to_string(id(uart_bus_panel).get_baud_rate());
-            id(uart_bus_panel).set_baud_rate(baud);
-            id(uart_bus_panel).load_settings();
-            uart_msg2 = uart_msg2 + " to " + std::to_string(id(uart_bus_panel).get_baud_rate()) + " (" + std::to_string(baud) + ")";
-            id(log_message).execute(uart_msg2);
-            ESP_LOGD("change_baud_rate", uart_msg2.c_str());
-          }
-          else {
-            std::string uart_msg2 = "Baud already set to " + std::to_string(id(uart_bus_panel).get_baud_rate());
-            id(log_message).execute(uart_msg2);
-            ESP_LOGD("change_baud_rate", uart_msg2.c_str());
-          }
-
-select:
-  - platform: template
-    id: baud_rate
-    name: Baud rate
-    options:
-      - "9600"
-      - "38400"
-    optimistic: true
-    initial_option: "9600"
-    restore_value: true
-    internal: false
-    entity_category: config
-    icon: mdi:swap-horizontal
-    set_action:
-      - lambda: |-
-          //id(change_baud_rate).execute({atoi(x.c_str())});
-          id(change_baud_rate).execute(atoi(x.c_str()));
-          std::string msg_text = "Selected baud: " + x + " (" + std::to_string(id(uart_bus_panel).get_baud_rate()) + ")";
-          id(log_message).execute(msg_text);

@@ -12,9 +12,7 @@
       "reconfigure_successful": "Omkonfiguration lykkedes",
       "reauth_successful": "Ny godkendelse lykkedes",
       "already_in_progress": "Konfiguration af centralen er allerede i gang",
-      "exclusion_list_invalid": "Sensorens eller kontaktens udelukkelsesliste er ugyldig",
-      "download_code_invalid": "Hentningskoden er ugyldig",
-      "select_entity_invalid": "Entiteten til valg af baudhastighed er ugyldig"
+      "download_code_invalid": "Hentningskoden er ugyldig"
     },
     "error": {
       "connection_type_invalid": "Skal være Ethernet, seriel eller cloud",
@@ -25,9 +23,7 @@
       "settings_missing": "Vigtige indstillinger mangler",
       "email_invalid": "E-mailadressen er ugyldig",
       "settings_invalid": "Der er ugyldige indstillinger",
-      "exclusion_list_invalid": "Sensorens eller kontaktens udelukkelsesliste er ugyldig",
-      "download_code_invalid": "Hentningskoden er ugyldig",
-      "select_entity_invalid": "Entiteten til valg af baudhastighed er ugyldig"
+      "download_code_invalid": "Hentningskoden er ugyldig"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Værtsadresse",
           "port": "Port",
-          "esphome_entity_select": "ESPHome-baudrateentitet (kun PowerMaster)",
-          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
-          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)",
           "emulation_mode": "Emuleringstilstand"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Seriel konfiguration",
         "data": {
           "path": "Seriel sti",
-          "baud": "Baudhastighed",
-          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
-          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)",
           "emulation_mode": "Emuleringstilstand"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Centralens brugerkode",
           "panel_serial": "Centralens serienummer (6 tegn, lad feltet være tomt for den første central)",
           "scan_interval": "Tidsinterval mellem forespørgsler til cloudserveren (sekunder)",
-          "enable_keypad_alarm_entity": "Opret ekstra alarmcentralentiteter med tastaturer",
-          "exclude_switch": "Kontaktenheder, der skal udelukkes (kommasepareret, f.eks. 2,4,5,6)",
-          "exclude_sensor": "Sensorer, der skal udelukkes (kommasepareret, f.eks. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Opret ekstra alarmcentralentiteter med tastaturer"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (brokoblet)",
               "download": "Hent EPROM",
-              "stopped": "Integration stoppet",
-              "minimal_only": "Minimal forbindelse til centralen"
+              "stopped": "Integration stoppet"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (brokoblet)",
               "download": "Hent EPROM",
-              "stopped": "Integration stoppet",
-              "minimal_only": "Minimal forbindelse til centralen"
+              "stopped": "Integration stoppet"
             }
           },
           "state": {

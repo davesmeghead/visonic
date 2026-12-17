@@ -47,7 +47,6 @@ class DeviceType(VisonicStrEnum):
 class EmulationMode(VisonicStrEnum):
     """Main emulation mode for direct connections."""
     # These are only relevant when DeviceType is ETHERNET, SERIAL
-    MINIMAL = "Minimal Interaction (data only sent to obtain panel state)"
     STANDARD = "Standard"
     POWERLINK = "Powerlink Emulation"
 
@@ -58,8 +57,6 @@ class EmulationMode(VisonicStrEnum):
             return EmulationMode.POWERLINK
         norm = raw.strip().upper().replace("_", "-").replace(" ", "-")
         mapping = {
-            "MIN": EmulationMode.MINIMAL,
-            "MINIMAL": EmulationMode.MINIMAL,
             "STANDARD": EmulationMode.STANDARD,
             "STD": EmulationMode.STANDARD,
             "POWERLINK": EmulationMode.POWERLINK,
@@ -75,8 +72,6 @@ class EmulationMode(VisonicStrEnum):
                 return "full use (powerlink emulation mode)"
             case EmulationMode.STANDARD:
                 return "standard emulation mode"
-            case EmulationMode.MINIMAL:
-                return "minimal emulation mode"
         return "this should not happen!!!"
 
 class VisonicIntEnum(IntEnum):

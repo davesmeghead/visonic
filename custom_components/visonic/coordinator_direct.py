@@ -96,7 +96,6 @@ class VisonicDirectCoordinator(VisonicCoordinator):
             entry=entry,
             diagnostics=event_logger,
             force_standard_mode=self.force_standard_mode,
-            disable_all_panel_commands=self.disable_all_panel_commands,
             platform_manager=self.platform_manager,
             panelident=panel_id,
             state_changed_callback=self.state_changed_callback,

@@ -20,11 +20,7 @@ from homeassistant.const import (
     CONF_TYPE,
 )
 from homeassistant.helpers import config_validation as cv, selector
-from homeassistant.helpers.selector import (
-    EntitySelector,
-    EntitySelectorConfig,
-    SerialPortSelector,
-)
+from homeassistant.helpers.selector import SerialPortSelector
 
 from .const import (
     CONF_ALARM_NOTIFICATIONS,
@@ -39,9 +35,6 @@ from .const import (
     CONF_ENABLE_REMOTE_DISARM,
     CONF_ENABLE_SENSOR_BYPASS,
     CONF_EPROM_ATTRIBUTES,
-    CONF_ESPHOME_ENTITY_SELECT,
-    CONF_EXCLUDE_SENSOR,
-    CONF_EXCLUDE_SWITCH,
     CONF_IMAGE_MEDIA_PATH,
     CONF_IMAGE_SINGLE_FRAME,
     CONF_INSTANT_ARM_AWAY,
@@ -96,9 +89,9 @@ FormItems: dict[str, list[str]] = {
     # The connection choices
     #     parameters in entry.data
     #     For those that support CONF_EMULATION_MODE then FORM_POWERLINK is shown next if Powerlink Emulation Mode is selected
-    FORM_ETHERNET: [CONF_HOST, CONF_PORT, CONF_ESPHOME_ENTITY_SELECT, CONF_EMULATION_MODE, CONF_EXCLUDE_SENSOR, CONF_EXCLUDE_SWITCH],
-    FORM_SERIAL: [CONF_DEVICE, CONF_EMULATION_MODE, CONF_EXCLUDE_SENSOR, CONF_EXCLUDE_SWITCH],
-    FORM_CLOUD: [CONF_EXTERNAL_URL, CONF_EMAIL, CONF_PASSWORD, CONF_CODE, CONF_PANEL_SERIAL, CONF_SCAN_INTERVAL, CONF_EXCLUDE_SENSOR, CONF_EXCLUDE_SWITCH, CONF_ENABLE_KEYPAD_ALARM_ENTITY],
+    FORM_ETHERNET: [CONF_HOST, CONF_PORT, CONF_EMULATION_MODE],
+    FORM_SERIAL: [CONF_DEVICE, CONF_EMULATION_MODE],
+    FORM_CLOUD: [CONF_EXTERNAL_URL, CONF_EMAIL, CONF_PASSWORD, CONF_CODE, CONF_PANEL_SERIAL, CONF_SCAN_INTERVAL, CONF_ENABLE_KEYPAD_ALARM_ENTITY],
     FORM_POWERLINK: [CONF_DOWNLOAD_CODE, CONF_USER_CODE_SLOT, CONF_EPROM_ATTRIBUTES, CONF_ENABLE_KEYPAD_ALARM_ENTITY],
     # Supporting forms to get the config
     #     parameters in entry.options
@@ -189,13 +182,6 @@ def build_config_items() -> dict[str, ConfigItem]:
             validator=str,
             default=str(DEFAULT_DEVICE_PORT),
         ),
-        CONF_ESPHOME_ENTITY_SELECT: ConfigItem(
-            marker=opt,
-            validator=EntitySelector(
-                EntitySelectorConfig(domain=["select"], multiple=False)
-            ),
-            default=PROBATIO_UNDEFINED,
-        ),
         CONF_EXTERNAL_URL: ConfigItem(
             marker=req,
             validator=str,
@@ -217,16 +203,6 @@ def build_config_items() -> dict[str, ConfigItem]:
             default=DEFAULT_PANEL_USER_CODE,
         ),
         CONF_PANEL_SERIAL: ConfigItem(
-            marker=opt,
-            validator=str,
-            default="",
-        ),
-        CONF_EXCLUDE_SENSOR: ConfigItem(
-            marker=opt,
-            validator=str,
-            default="",
-        ),
-        CONF_EXCLUDE_SWITCH: ConfigItem(
             marker=opt,
             validator=str,
             default="",

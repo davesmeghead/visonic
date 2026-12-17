@@ -12,9 +12,7 @@
       "reconfigure_successful": "Neukonfiguration erfolgreich",
       "reauth_successful": "Erneute Autorisierung erfolgreich",
       "already_in_progress": "Zentralenkonfiguration läuft bereits",
-      "exclusion_list_invalid": "Die Ausschlussliste für Sensoren oder Schalter ist ungültig",
-      "download_code_invalid": "Der Downloadcode ist ungültig",
-      "select_entity_invalid": "Die Baudraten-Auswahlentität ist ungültig"
+      "download_code_invalid": "Der Downloadcode ist ungültig"
     },
     "error": {
       "connection_type_invalid": "Muss Ethernet, seriell oder Cloud sein",
@@ -25,9 +23,7 @@
       "settings_missing": "Erforderliche Einstellungen fehlen",
       "email_invalid": "Die E-Mail-Adresse ist ungültig",
       "settings_invalid": "Es gibt ungültige Einstellungen",
-      "exclusion_list_invalid": "Die Ausschlussliste für Sensoren oder Schalter ist ungültig",
-      "download_code_invalid": "Der Downloadcode ist ungültig",
-      "select_entity_invalid": "Die Baudraten-Auswahlentität ist ungültig"
+      "download_code_invalid": "Der Downloadcode ist ungültig"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Hostadresse",
           "port": "Port",
-          "esphome_entity_select": "ESPHome-Baudraten-Entität (nur PowerMaster)",
-          "exclude_switch": "Auszuschließende Schaltgeräte (durch Kommas getrennt, z. B. 2,4,5,6)",
-          "exclude_sensor": "Auszuschließende Sensoren (durch Kommas getrennt, z. B. 2,3,4,5)",
           "emulation_mode": "Emulationsmodus"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Serielle Konfiguration",
         "data": {
           "path": "Serieller Pfad",
-          "baud": "Baudrate",
-          "exclude_switch": "Auszuschließende Schaltgeräte (durch Kommas getrennt, z. B. 2,4,5,6)",
-          "exclude_sensor": "Auszuschließende Sensoren (durch Kommas getrennt, z. B. 2,3,4,5)",
           "emulation_mode": "Emulationsmodus"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Benutzercode der Zentrale",
           "panel_serial": "Seriennummer der Zentrale (6 Zeichen, für die erste Zentrale leer lassen)",
           "scan_interval": "Zeitintervall zwischen den Abfragen des Cloudservers (Sekunden)",
-          "enable_keypad_alarm_entity": "Zusätzliche Alarmzentralen-Entitäten für Bedienteile erstellen",
-          "exclude_switch": "Auszuschließende Schaltgeräte (durch Kommas getrennt, z. B. 2,4,5,6)",
-          "exclude_sensor": "Auszuschließende Sensoren (durch Kommas getrennt, z. B. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Zusätzliche Alarmzentralen-Entitäten für Bedienteile erstellen"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Bridged)",
               "download": "EPROM herunterladen",
-              "stopped": "Integration angehalten",
-              "minimal_only": "Minimale Verbindung zur Alarmzentrale"
+              "stopped": "Integration angehalten"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Bridged)",
               "download": "EPROM herunterladen",
-              "stopped": "Integration angehalten",
-              "minimal_only": "Minimale Verbindung zur Alarmzentrale"
+              "stopped": "Integration angehalten"
             }
           },
           "state": {

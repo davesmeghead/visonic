@@ -12,18 +12,31 @@ from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util import slugify
 
-from .alarm_base_logic import AlarmBaseLogic
 from .const import (
     CONF_ARM_CODE_AUTO,
     CONF_ARM_CODE_AUTO_KEYPAD_ENTITY,
+    CONF_ARM_HOME_ENABLED,
+    CONF_ARM_NIGHT_ENABLED,
     CONF_ENABLE_KEYPAD_ALARM_ENTITY,
+    CONF_ENABLE_SENSOR_BYPASS,
+    CONF_INSTANT_ARM_AWAY,
+    CONF_INSTANT_ARM_HOME,
     DOMAIN,
+    MANUFACTURER,
+    PARTITION_ID_WHEN_BASE,
+    PARTITION_NAME_TEMPLATE,
+    PARTITION_NAME_TEMPLATE_SUFFIX,
     TEXT_CLIENT_VERSION,
     TRANSLATE_EXCEPTION_DISARM_CODE_NOT_ENTERED,
+    VISONIC_TRANSLATION_KEY,
 )
+from .coordinator_base import VisonicCoordinator
+from .exceptions import VisonicException
 from .utils import to_bool
 from .visonic_data_types import VisonicCoordinatorData, VisonicPanelData
 from .visonic_entity_types import AlarmPanelData
@@ -33,6 +46,7 @@ from .visonic_types import (
     AvailableNotifications,
     CommandResult,
     PanelCondition,
+    PanelStateData,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -52,8 +66,8 @@ async def async_setup_entry(
             # Create a list of alarm panels with the user settings for showing keypad
             entities: list[VisonicAlarm] = [
                 e
-                for e in vcd.coordinator.alarm_and_sensor_common_setup(
-                    entry=entry, alarm=True, ref=0, piu=alarm_data.partitions, identifier=alarm_data.identifier, show_keypad=False
+                for e in vcd.coordinator.alarm_control_panel_setup(
+                    entry=entry, ref=0, piu=alarm_data.partitions, identifier=alarm_data.identifier, show_keypad=False
                 )
                 if isinstance(e, VisonicAlarm)  # They should be but this makes certain
             ]
@@ -64,8 +78,8 @@ async def async_setup_entry(
                 # Add to list of alarm panels for showing keypad
                 entities.extend([
                     e
-                    for e in vcd.coordinator.alarm_and_sensor_common_setup(
-                        entry=entry, alarm=True, ref=1, piu=alarm_data.partitions, identifier=alarm_data.identifier, show_keypad=True
+                    for e in vcd.coordinator.alarm_control_panel_setup(
+                        entry=entry, ref=1, piu=alarm_data.partitions, identifier=alarm_data.identifier, show_keypad=True
                     )
                     if isinstance(e, VisonicAlarm)  # They should be but this makes certain
                 ])
@@ -80,14 +94,9 @@ async def async_setup_entry(
 
 
 class VisonicAlarm(
-    AlarmBaseLogic, AlarmControlPanelEntity
+    CoordinatorEntity[VisonicCoordinator], AlarmControlPanelEntity
 ):  # pyright: ignore[reportIncompatibleVariableOverride]
     """Representation of a Visonic alarm control panel."""
-
-    # This class only contains specific functions for the alarm entity, common alarm/sensor functions are in AlarmBaseLogic
-    #    The method resolution order is important here, the init in AlarmBaseLogic will overwrite variable set in the init of AlarmControlPanelEntity
-    #       i.e. the __init__ of AlarmControlPanelEntity will run first and then the __init__ of AlarmBaseLogic, updating settings as needed
-    # I also override available but it is in both Entity and Coordinator parent class with different @property / @cached_property so gives a pyright error
 
     _unrecorded_attributes = frozenset(
         {
@@ -96,8 +105,123 @@ class VisonicAlarm(
     )
 
     def __init__(self, entry: ConfigEntry, partition: int | None, identifier: str, show_keypad: bool):
-        """Initialise and pass on the mro."""
-        super().__init__(entry=entry, partition=partition, identifier=identifier, show_keypad=show_keypad)
+        """Initialize a Visonic security alarm."""
+        vcd: VisonicPanelData = entry.runtime_data
+        vc: VisonicCoordinator = vcd.coordinator
+        if vc is None:
+            raise VisonicException("Alarm has been given invalid coordinator", 101)
+        super().__init__(coordinator=vc)
+        self._entry = entry
+        self._panel_id = vcd.panel_id
+        self.show_keypad = show_keypad
+        self.last_event_name = None
+
+        self._partition = partition
+        if show_keypad:
+            self._panel_ident: str = identifier + "_keypad"
+        else:
+            self._panel_ident = identifier
+        if partition is None:
+            self._partition_set = None
+            self.coordinator.log.logstate_info("[__init__] Setting primary sensor")
+            if show_keypad:
+                self._attr_name = "Keypad"
+                self._name: str = self._panel_ident + "_main_panel_keypad"
+            else:
+                self._attr_name = ""
+                self._name = self._panel_ident + "_main_panel"
+        else:
+            self._partition_set = {partition}
+            if show_keypad:
+                self._attr_name = f"Partition {partition + 1} (Keypad)"
+                self._name = PARTITION_NAME_TEMPLATE_SUFFIX.format(
+                    panel_ident=self._panel_ident,
+                    partition_index=partition + 1,
+                    suffix="Keypad",
+                )
+            else:
+                self._attr_name = f"Partition {partition + 1}"
+                self._name = PARTITION_NAME_TEMPLATE.format(
+                    panel_ident=self._panel_ident, partition_index=partition + 1
+                )
+            self.coordinator.set_partition_name(
+                partition=partition, panel_entity_name=self._name
+            )
+            self.coordinator.log.logstate_info(
+                "[__init__] Setting partition %s", partition + 1
+            )
+
+        self._attr_unique_id = slugify(self._name)
+        self._attr_should_poll = False
+        self._attr_translation_key = VISONIC_TRANSLATION_KEY
+        self.armcode = "Unknown"
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, identifier)},
+            manufacturer=MANUFACTURER,
+        )
+        self.panel_state_data: PanelStateData = PanelStateData()
+        self.update_local(entry)
+        self.coordinator.ive_been_created()
+
+    def _update_panel_state(self) -> None:
+        """Refresh cached panel state from the coordinator."""
+        if not self.coordinator:
+            _LOGGER.warning(
+                "Coordinator not ready for alarm panel %s yet it should be by now.",
+                self._name,
+            )
+            self.panel_state_data = PanelStateData()
+            return
+        self.panel_state_data = self.coordinator.get_panel_and_partition_state(
+            self._partition
+        )
+
+    @property
+    def isarmhome(self) -> bool:
+        """Return whether arm home is enabled."""
+        return to_bool(self._entry.options.get(CONF_ARM_HOME_ENABLED, True))
+
+    @property
+    def isarmnight(self) -> bool:
+        """Return whether arm night is enabled."""
+        return to_bool(self._entry.options.get(CONF_ARM_NIGHT_ENABLED, True))
+
+    @property
+    def isarmhomeinstant(self) -> bool:
+        """Return whether instant arm home is enabled."""
+        return to_bool(self._entry.options.get(CONF_INSTANT_ARM_HOME, False))
+
+    @property
+    def isarmawayinstant(self) -> bool:
+        """Return whether instant arm away is enabled."""
+        return to_bool(self._entry.options.get(CONF_INSTANT_ARM_AWAY, False))
+
+    @property
+    def isenablesensorbypass(self) -> bool:
+        """Return whether sensor bypass is enabled."""
+        return to_bool(self._entry.options.get(CONF_ENABLE_SENSOR_BYPASS))
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        """Refresh entity state after a coordinator update."""
+        self._update_panel_state()
+        self.update_local(self._entry)
+        self.async_write_ha_state()
+
+    @property
+    def available(self) -> bool:
+        """Return whether the coordinator has a successful update."""
+        return self._attr_available and self.coordinator.last_update_success
+
+    def set_as_base_panel(self) -> None:
+        """Set this entity to represent all panel partitions."""
+        self._partition = PARTITION_ID_WHEN_BASE
+        self._partition_set = {0, 1, 2}
+        self.coordinator.log.logstate_info(
+            "Setting dumb panel  %s   %s",
+            self._name,
+            self._attr_unique_id,
+        )
 
     # Respond to the user commands
 
@@ -199,7 +323,7 @@ class VisonicAlarm(
         self._attr_available = self.panel_state_data.connected
         #_LOGGER.info(f"[alarm control panel update]  _attr_available {self._attr_available}    _attr_alarm_state {self._attr_alarm_state}      keypad={self.panel_state_data.show_keypad}")
 
-        if self.panel_state_data.connected and not self.disable_all_panel_commands:
+        if self.panel_state_data.connected:
             if self.show_keypad:
                 # Keypad Panel Entity
                 self._attr_code_arm_required = not to_bool(entry.options.get(CONF_ARM_CODE_AUTO_KEYPAD_ENTITY, False))

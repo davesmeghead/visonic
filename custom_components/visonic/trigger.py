@@ -188,8 +188,6 @@ class NoMotionForTrigger(Trigger):
                 if generation != timer_generation:
                     return
                 timer_cancel = None
-                if last_entity_id is None or unavailable_entities:
-                    return
                 run_action(
                     {"entity_id": last_entity_id, "duration": self._duration},
                     f"No motion for {self._duration}",
@@ -296,8 +294,6 @@ class MotionActiveForTrigger(Trigger):
             def fire_window_ended(_now: datetime) -> None:
                 nonlocal timer_cancel
                 timer_cancel = None
-                if last_entity_id is None:
-                    return
                 run_action(
                     {
                         "entity_id": last_entity_id,

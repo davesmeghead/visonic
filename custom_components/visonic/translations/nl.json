@@ -12,9 +12,7 @@
       "reconfigure_successful": "Opnieuw configureren gelukt",
       "reauth_successful": "Opnieuw aanmelden gelukt",
       "already_in_progress": "Paneelconfiguratie is al bezig",
-      "exclusion_list_invalid": "De uitsluitingslijst voor sensoren of schakelaars is ongeldig",
-      "download_code_invalid": "De downloadcode is ongeldig",
-      "select_entity_invalid": "De baudratekeuze-entiteit is ongeldig."
+      "download_code_invalid": "De downloadcode is ongeldig"
     },
     "error": {
       "connection_type_invalid": "Moet Ethernet, Serial of Cloud zijn",
@@ -25,9 +23,7 @@
       "settings_missing": "Essentiële instellingen ontbreken",
       "email_invalid": "Het e-mailadres is ongeldig",
       "settings_invalid": "Er zijn ongeldige instellingen",
-      "exclusion_list_invalid": "De uitsluitingslijst voor sensoren of schakelaars is ongeldig",
-      "download_code_invalid": "De downloadcode is ongeldig",
-      "select_entity_invalid": "De baudratekeuze-entiteit is ongeldig"
+      "download_code_invalid": "De downloadcode is ongeldig"
     },
     "step": {
       "device": {
@@ -51,9 +47,6 @@
         "data": {
           "host": "Hostadres",
           "port": "Poort",
-          "esphome_entity_select": "ESPHome-baudrate-entiteit (alleen PowerMaster)",
-          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
           "emulation_mode": "Emulatiemodus"
         }
       },
@@ -62,9 +55,6 @@
         "title": "Serial-configuratie",
         "data": {
           "path": "Serial bestandspad",
-          "baud": "Baudsnelheid",
-          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)",
           "emulation_mode": "Emulatiemodus"
         }
       },
@@ -78,9 +68,7 @@
           "code": "Gebruikerscode van het paneel",
           "panel_serial": "Serienummer van het paneel (6 tekens; laat leeg voor het eerste paneel)",
           "scan_interval": "Tijdsinterval tussen het opvragen van de cloudserver (seconden)",
-          "enable_keypad_alarm_entity": "Extra alarmpaneel-entiteiten met toetsenborden aanmaken",
-          "exclude_switch": "Uit te sluiten Switch-apparaten (komma gescheiden e.g. 2,4,5,6)",
-          "exclude_sensor": "Sensorlijst om uit te sluiten (komma gescheiden e.g. 2,3,4,5)"
+          "enable_keypad_alarm_entity": "Extra alarmpaneel-entiteiten met toetsenborden aanmaken"
         }
       },
       "form_powerlink": {
@@ -464,8 +452,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Overbrugd)",
               "download": "EPROM downloaden",
-              "stopped": "Integratie gestopt",
-              "minimal_only": "Minimale Panneel Verbinding"
+              "stopped": "Integratie gestopt"
             }
           },
           "state": {
@@ -951,8 +938,7 @@
               "powerlink": "Powerlink",
               "powerlink_bridged": "Powerlink (Overbrugd)",
               "download": "EPROM downloaden",
-              "stopped": "Integratie gestopt",
-              "minimal_only": "Minimale Panneel Verbinding"
+              "stopped": "Integratie gestopt"
             }
           },
           "state": {
