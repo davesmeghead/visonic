@@ -1,0 +1,164 @@
+{"extends":"pmax_13_126","panel_type":13,"revision":125,"source":"PowerMaster-360 type 13 revision 125","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_RESET_OPTION",
+"EE_CODE_VERSION",
+"EE_CAMERAS_IN_FIRE",
+"EE_UPLOAD_FILM_TO_PM",
+"EE_KIDS_COME_HOME",
+"EE_IMAGE_ON_DEMAND",
+"EE_VIEW_ON_ALARM",
+"EE_KEYPADS_BACKLIGHT+0",
+"EE_KEYPADS_SOUNDER_VOLUME+0",
+"EE_KEYPADS_BACKLIGHT+1",
+"EE_KEYPADS_SOUNDER_VOLUME+1",
+"EE_KEYPADS_BACKLIGHT+2",
+"EE_KEYPADS_SOUNDER_VOLUME+2",
+"EE_KEYPADS_BACKLIGHT+3",
+"EE_KEYPADS_SOUNDER_VOLUME+3",
+"EE_KEYPADS_BACKLIGHT+4",
+"EE_KEYPADS_SOUNDER_VOLUME+4",
+"EE_KEYPADS_BACKLIGHT+5",
+"EE_KEYPADS_SOUNDER_VOLUME+5",
+"EE_KEYPADS_BACKLIGHT+6",
+"EE_KEYPADS_SOUNDER_VOLUME+6",
+"EE_KEYPADS_BACKLIGHT+7",
+"EE_KEYPADS_SOUNDER_VOLUME+7"
+],
+"change":[
+[["EE_ZONE_SWING_COUNT"],{"label":"Swinger Stop"}],
+[["EE_FLAGS8_CROSS_ZONE"],{"label":"Cross Zoning"}],
+[["EE_FLAGS5_LOW_BATTERY_ACK"],{"label":"Low Battery Acknowledge"}],
+[["EE_OPERATION_MODE"],{"options":{"0":"Normal","2":"EN-50131","1":"DD243","3":"BS8243","5":"INCERT","4":"CP01"}}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"options":{"3":"DD243","0":"normal mode"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","OTHERS SETUP"]}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[1341,[
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[1350,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Battery type","addr":279,"options":{"0":"7.2V NiMH","1":"9.6V NiMH"},"show":false,"base":"EE_BATTERY_CHARGE_CURRENT"}
+]],
+[1359,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","BS8243 SETUP"],"addr":3021,"options":{"2":"entry/DD devs","0":"anytime/all dev","4":"entry/BS devs","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","label":"entry alarm","addr":3022,"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"normal mode"},"base":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","label":"end exit mode","addr":3023,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","label":"fob/kp panic","addr":3024,"options":{"0":"BS8243","2":"all"},"base":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","label":"confirm alarm","addr":3025,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","label":"confirm panic","addr":3026,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3027,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_1","label":"entry delay 1","addr":3028,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_BS8243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_2","label":"entry delay 2","addr":3029,"base":"EE_BS8243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_BS8243_ABORT_TIME","label":"Abort Time","addr":3030,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_BS8243_ABORT_TIME"},
+{"from":-1,"key":"EE_BS8243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3031,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_BS8243_ALARM_CANCEL_TIME"}
+]],
+[1381,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"addr":3034,"options":{"0":"any time","64":"on entry all","128":"on entry wireless","192":"entry + away kp"},"base":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"cncel anounce","addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM","label":"confirm alarm","addr":3035,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3036,"options":{"0":"disable","64":"enable"},"base":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM"}
+]],
+[1422,[
+{"from":-1,"key":"EE_ACCOUNT_TEL2","label":"Receiver 2 Account No.","addr":307,"default":"005678","base":"EE_ACCOUNT_TEL2"}
+]],
+[1466,[
+{"from":-1,"key":"PP_INSTALLER_DOWNLOAD_CODE","label":"Installer Download Code","addr":528,"default":"bbbb","base":"PP_INSTALLER_DOWNLOAD_CODE"}
+]],
+[1471,[
+{"from":"EE_IMAGE_ON_DEMAND"},
+{"from":"EE_CAMERAS_IN_FIRE"},
+{"from":"EE_UPLOAD_FILM_TO_PM"},
+{"from":"EE_KIDS_COME_HOME"},
+{"from":"EE_VIEW_ON_ALARM"}
+]],
+[1697,[
+{"from":"EE_KEYPADS_BACKLIGHT+0","path":["Wireless Devices","Keypad Params 1"]}
+]],
+[1699,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+0"}
+]],
+[1703,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+0","label":"Piezo siren","addr":53620,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+0",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+0","label":"Squawk","addr":51999,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1714,[
+{"from":"EE_KEYPADS_BACKLIGHT+1","path":["Wireless Devices","Keypad Params 2"]}
+]],
+[1716,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+1"}
+]],
+[1720,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+1","label":"Piezo siren","addr":53621,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+10",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+1","label":"Squawk","addr":52000,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1731,[
+{"from":"EE_KEYPADS_BACKLIGHT+2","path":["Wireless Devices","Keypad Params 3"]}
+]],
+[1733,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+2"}
+]],
+[1737,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+2","label":"Piezo siren","addr":53622,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+20",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+2","label":"Squawk","addr":52001,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1748,[
+{"from":"EE_KEYPADS_BACKLIGHT+3","path":["Wireless Devices","Keypad Params 4"]}
+]],
+[1750,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+3"}
+]],
+[1754,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+3","label":"Piezo siren","addr":53623,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+30",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+3","label":"Squawk","addr":52002,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1765,[
+{"from":"EE_KEYPADS_BACKLIGHT+4","path":["Wireless Devices","Keypad Params 5"]}
+]],
+[1767,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+4"}
+]],
+[1771,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+4","label":"Piezo siren","addr":53624,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+40",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+4","label":"Squawk","addr":52003,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1782,[
+{"from":"EE_KEYPADS_BACKLIGHT+5","path":["Wireless Devices","Keypad Params 6"]}
+]],
+[1784,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+5"}
+]],
+[1788,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+5","label":"Piezo siren","addr":53625,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+50",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+5","label":"Squawk","addr":52004,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1799,[
+{"from":"EE_KEYPADS_BACKLIGHT+6","path":["Wireless Devices","Keypad Params 7"]}
+]],
+[1801,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+6"}
+]],
+[1805,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+6","label":"Piezo siren","addr":53626,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+60",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+6","label":"Squawk","addr":52005,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]],
+[1816,[
+{"from":"EE_KEYPADS_BACKLIGHT+7","path":["Wireless Devices","Keypad Params 8"]}
+]],
+[1818,[
+{"from":"EE_KEYPADS_SOUNDER_VOLUME+7"}
+]],
+[1822,[
+{"from":-1,"key":"EE_KEYPADS_PIEZZO_SIREN+7","label":"Piezo siren","addr":53627,"options":{"1":"ON","0":"OFF"},"show_if":[["EE_KEYPAD_SUBTYPE+70",6]],"base":"EE_KEYPADS_PIEZZO_SIREN"},
+{"from":-1,"key":"EE_BACKUP_KEYPADS_SQUAWK+7","label":"Squawk","addr":52006,"base":"EE_BACKUP_KEYPADS_SQUAWK"}
+]]
+]}

@@ -1,0 +1,23 @@
+{"extends":"pmax_7_85","panel_type":7,"revision":100,"source":"PowerMaster-10 type 7 revision 100","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"EE_BATTERY_CHARGE_CURRENT",
+"EE_CAMERAS_IN_FIRE",
+"EE_FILM_REPORT_CHANNEL"
+],
+"change":[
+[["EE_IMAGE_ON_DEMAND","EE_VIEW_ON_ALARM"],{"path":["COMMUNICATION SETTINGS","Motion Camera"]}]
+],
+"add":[
+[1355,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]],
+[1472,[
+{"from":"EE_CAMERAS_IN_FIRE"},
+{"from":-1,"key":"EE_UPLOAD_FILM_TO_PM","label":"Upload Film","addr":54997,"base":"EE_UPLOAD_FILM_TO_PM"},
+{"from":-1,"key":"EE_KIDS_COME_HOME","label":"Kids come Ho","addr":54998,"base":"EE_KIDS_COME_HOME"}
+]],
+[1483,[
+{"from":-1,"key":"EE_DHCP_ENABLE","label":"DHCP Client","path":["COMMUNICATION SETTINGS","Broadband"],"type":"BYTE","addr":980,"bits":8,"options":{"0":"Disable","1":"Enable"},"default":null,"base":"EE_DHCP_ENABLE"},
+{"from":-1,"key":"EE_PLINK_CURRENT_IP","label":"PLINK current parameter","type":"IP_STRING","addr":2198,"bits":48,"options":null,"default":"000.000.000.000","base":"EE_PLINK_CURRENT_IP"}
+]]
+]}

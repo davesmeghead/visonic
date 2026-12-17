@@ -1,0 +1,22 @@
+{"extends":"pmax_13_142","panel_type":16,"revision":143,"source":"PowerMaster-360R type 16 revision 143","title":"PM30 ver 18.0xx Rev2",
+"change":[
+[["EE_FLAGS8_TROUBLE_BEEP_MODE","EE_FLAGS7_BACK_LIGHT"],{"show":true}]
+],
+"add":[
+[2969,[
+{"from":-1,"key":"EE_FLAGS6_SIREN_WHENLINE_FAILER","label":"Siren On Line","addr":282,"options":{"0":"disable on fail","1":"enable  on fail"},"base":"EE_FLAGS6_SIREN_WHENLINE_FAILER"}
+]],
+[2984,[
+{"from":-1,"key":"EE_FLAGS8_PIEZO_SIREN","label":"Panel Siren","type":"BITS","addr":284,"bits":1,"bitoff":5,"options":{"1":"ON","0":"OFF"},"base":"EE_FLAGS8_PIEZO_SIREN"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_1","label":"Piezo beeps P1","path":["PANEL DEFINITION","Piezo beeps"],"addr":261,"bits":2,"bitoff":0,"options":{"2":"ON","3":"OFF exit home","0":"OFF","1":"OFF when home"},"base":"EE_PIAZZO_MODE_PART_1"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_2","label":"Piezo beeps P2","bitoff":2,"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_PIAZZO_MODE_PART_2"},
+{"from":-1,"key":"EE_PIAZZO_MODE_PART_3","label":"Piezo beeps P3","bitoff":4,"base":"EE_PIAZZO_MODE_PART_3"}
+]],
+[3063,[
+{"from":-1,"key":"EE_KP_BEEPS_VOL_LEVEL","label":"KP beeps vol.","path":["USER SETTINGS","Volume Control"],"addr":757,"options":{"3":"MAX","2":"MID","1":"MIN","0":"OFF"},"base":"EE_KP_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CHIME_SIGNAL_VOL_LEVEL","label":"Chime signal vol","addr":758,"base":"EE_CHIME_SIGNAL_VOL_LEVEL"},
+{"from":-1,"key":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL","label":"Exit/Entry beeps","addr":759,"base":"EE_EXIT_ENTRY_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_CONFIRM_BEEPS_VOL_LEVEL","label":"Confirm.beeps v.","addr":760,"base":"EE_CONFIRM_BEEPS_VOL_LEVEL"},
+{"from":-1,"key":"EE_TROUBLE_BEEPS_VOL_LEVEL","label":"Trouble beeps v.","addr":761,"base":"EE_TROUBLE_BEEPS_VOL_LEVEL"}
+]]
+]}

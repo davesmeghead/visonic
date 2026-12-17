@@ -1,0 +1,55 @@
+{"extends":"pmax_13_126","panel_type":13,"revision":128,"source":"PowerMaster-360 type 13 revision 128","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_OPERATION_MODE",
+"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM",
+"EE_DD243_ENTRY_DLY_1",
+"EE_DD243_ENTRY_DLY_2",
+"EE_DD243_ABORT_TIME",
+"EE_DD243_ALARM_CANCEL_TIME",
+"EE_ENTRY_DELAY1",
+"EE_ENTRY_DELAY2",
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS5_DISARM_ENTRY_DELAY",
+"EE_CONFIRM_ALARM_TIME",
+"EE_ABORT_TIME",
+"EE_ALARM_CANCEL_TIME",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION",
+"EE_KIDS_COME_HOME"
+],
+"change":[
+[["EE_ZONE_SWING_COUNT"],{"label":"Swinger Stop"}],
+[["EE_FLAGS8_CROSS_ZONE"],{"label":"Cross Zoning"}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[1324,[
+{"from":"EE_ENTRY_DELAY1","path":["PANEL DEFINITION"]},
+{"from":"EE_ENTRY_DELAY2","path":["PANEL DEFINITION"]}
+]],
+[1327,[
+{"from":"EE_FLAGS6_EXIT_MODE","path":["PANEL DEFINITION"]}
+]],
+[1332,[
+{"from":"EE_FLAGS5_DISARM_ENTRY_DELAY","path":["PANEL DEFINITION"]}
+]],
+[1352,[
+{"from":"EE_CONFIRM_ALARM_TIME","path":["PANEL DEFINITION"]},
+{"from":"EE_ABORT_TIME","path":["PANEL DEFINITION"]},
+{"from":"EE_ALARM_CANCEL_TIME","path":["PANEL DEFINITION"]},
+{"from":"EE_RESET_OPTION","options":{"0":"user reset","1":"engineer reset"}}
+]],
+[1402,[
+{"from":"EE_FLAGS9_REPORT_CONFIRM_ALARM","path":["COMMUNICATION SETTINGS","Central Station Reporting"]}
+]]
+]}

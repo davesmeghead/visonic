@@ -1,0 +1,5 @@
+{"extends":"pmax_6_59","panel_type":6,"revision":78,"source":"PowerMax Express type 6 revision 78","title":"PowerMax Express type 6 revision 78",
+"change":[
+[["EE_FLAGS4_PGM_BY_LINE_FAILER"],{"options":{"0":"by line fail NO","1":"by line fail YES"}}],
+[["EE_VOICE_OPTIONS"],{"show":true}]
+]}

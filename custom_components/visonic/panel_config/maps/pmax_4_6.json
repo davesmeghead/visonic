@@ -1,0 +1,9 @@
+{"extends":"pmax_4_70","panel_type":4,"revision":6,"source":"PowerMax Pro Part type 4 revision 6","title":"PowerMax Pro Part type 4 revision 6",
+"remove":[
+"EE_SCREEN_SAVER_PARTITION",
+"EE_PGM_BY_EXT_SIREN"
+],
+"change":[
+[["EE_SCREEN_SAVER"],{"options":{"0":"scrn saver OFF","1":"refresh by Code","2":"refresh by Key","17":"Clock by Code","18":"Clock by Key"},"show_if":[]}],
+[["EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"show_if":[]}]
+]}

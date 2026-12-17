@@ -1,0 +1,10 @@
+{"extends":"pmax_16_143","panel_type":16,"revision":144,"source":"PowerMaster-360R type 16 revision 144","title":"PM30 ver 18.0xx Rev2",
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[3052,[
+{"from":-1,"key":"PP_INSTALLER_DOWNLOAD_CODE","label":"Installer Download Code","type":"CODE_HEX","addr":528,"bits":16,"bitoff":0,"options":null,"default":"bbbb","sensitive":true,"base":"PP_INSTALLER_DOWNLOAD_CODE"}
+]]
+]}

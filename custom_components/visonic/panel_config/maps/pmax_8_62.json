@@ -1,0 +1,23 @@
+{"extends":"pmax_10_71","panel_type":8,"revision":62,"source":"PowerMaster-30 type 8 revision 62","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_PRIVATE_REPORT",
+"EE_PRIVTEL1",
+"EE_PRIVTEL2",
+"EE_PRIVTEL3",
+"EE_PRIVTEL4",
+"EE_PRV_DIAL_ATT",
+"EE_FLAGS7_TWO_WAY_VOICE",
+"EE_FLAGS9_DIALER_ALL_PHONES"
+],
+"add":[
+[2930,[
+{"from":"EE_PRIVATE_REPORT"},
+{"from":"EE_PRIVTEL1","label":"Alarm Telephone"},
+{"from":"EE_PRIVTEL2","label":"1st Tel. No."},
+{"from":"EE_PRIVTEL3","label":"2nd Tel. No."},
+{"from":"EE_PRIVTEL4","label":"3rd Tel. No."},
+{"from":"EE_PRV_DIAL_ATT"},
+{"from":"EE_FLAGS7_TWO_WAY_VOICE"},
+{"from":"EE_FLAGS9_DIALER_ALL_PHONES"}
+]]
+]}

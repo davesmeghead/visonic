@@ -1,0 +1,13 @@
+{"extends":"pmax_7_74","panel_type":7,"revision":76,"source":"PowerMaster-10 type 7 revision 76","title":"PM10 ver 18.0xx Rev2",
+"add":[
+[1460,[
+{"from":-1,"key":"EE_X10_BY_ZONE_D","label":"PGM Behaviour By Zone D","addr":681,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"pulse active","4":"toggle"},"base":"EE_X10_BY_ZONE_D"},
+{"from":-1,"key":"EE_X10_BY_ZONE_E","label":"PGM Behaviour By Zone E","addr":697,"base":"EE_X10_BY_ZONE_E"},
+{"from":-1,"key":"EE_X10_BY_ZONE_F","label":"PGM Behaviour By Zone F","addr":713,"base":"EE_X10_BY_ZONE_F"}
+]],
+[1466,[
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_D","label":"Zone D","addr":6029,"base":"EE_X10_ACT_BY_ZONES_D"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_E","label":"Zone E","addr":6030,"base":"EE_X10_ACT_BY_ZONES_E"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_F","label":"Zone F","addr":6031,"base":"EE_X10_ACT_BY_ZONES_F"}
+]]
+]}

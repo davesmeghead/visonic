@@ -1,0 +1,26 @@
+{"extends":"pmax_10_63","panel_type":8,"revision":87,"source":"PowerMaster-30 type 8 revision 87","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_DURES_LOW",
+"EE_BS8243_ABORT_TIME#2",
+"EE_BS8243_ALARM_CANCEL_TIME#2",
+"EE_ACCOUNT_TEL2",
+"EE_TEL1",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"],{"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"EN standart"}}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"options":{"3":"DD243","0":"EN standart"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN-50131  SETUP"]}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text"}}]
+],
+"add":[
+[2868,[
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[2903,[
+{"from":"EE_TEL1"}
+]]
+]}

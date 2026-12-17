@@ -1,0 +1,9 @@
+{"extends":"pmax_7_71","panel_type":7,"revision":62,"source":"PowerMaster-10 type 7 revision 62","title":"PM10 ver 18.0xx Rev2",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["PP_MASTER_INSTALLER_CODE"],{"label":"Master Code/BIDI  code"}]
+]}

@@ -56,6 +56,14 @@ async def async_setup_entry(
         )
     )
 
+    # Optional panel configuration selects. Guarded: the alarm must load without them.
+    try:
+        from .panel_config.entities import async_setup_selects  # noqa: PLC0415
+
+        async_setup_selects(hass, entry, async_add_entities)
+    except Exception:  # noqa: BLE001
+        _LOGGER.exception("panel_config: select setup failed; continuing without config entities")
+
 
 class VisonicSelect(CoordinatorEntity[VisonicCoordinator], SelectEntity):
     """Representation of a Visonic arm/bypass select entity.

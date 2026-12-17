@@ -41,6 +41,8 @@ from .connection_test import ConnectionTest
 from .const import (
     CONF_ARM_HOME_ENABLED,
     CONF_CLOUD_APP_ID,
+    CONF_CLOUD_UPLINK_AES_KEY,
+    CONF_CLOUD_UPLINK_ENCRYPTION,
     CONF_DOWNLOAD_CODE,
     CONF_EMULATION_MODE,
     CONF_ENABLE_REMOTE_ARM,
@@ -63,6 +65,8 @@ from .const import (
     FORM_PARAM13,
     FORM_PARAM14,
     FORM_PARAM15,
+    FORM_PARAM16,
+    FORM_PARAM17,
     FORM_POWERLINK,
     FORM_SERIAL,
     TEXT_TITLE,
@@ -262,6 +266,9 @@ class VisonicHandler:
     ) -> ConfigFlowResult:
         """Show the requested form step."""
         values = values or {}
+        if step == FORM_PARAM16:
+            # never echo the AES key to the browser (it would sit in the form as a suggested value)
+            values = {k: v for k, v in values.items() if k != CONF_CLOUD_UPLINK_AES_KEY}
         if not isinstance(self, (VisonicConfigFlow | VisonicOptionsFlowHandler)):
             # This prevents things that should never happen: wrong types, but also helps validate the functions
             raise VisonicException("Invalid flow type")
@@ -384,6 +391,40 @@ class VisonicHandler:
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Parameters step 15."""
+        return self._goto_next_step(user_input)
+
+    async def async_step_parameters17(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Parameters step 17, panel configuration (opt-in)."""
+        return self._goto_next_step(user_input)
+
+    async def async_step_parameters16(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Parameters step 16, the PowerLink 3.1 cloud uplink (validated here, the form is shown again on error)."""
+        if user_input is not None:
+            from .cloud_uplink import (  # noqa: PLC0415
+                normalise_cloud_uplink_input,
+                validate_cloud_uplink,
+            )
+
+            user_input = normalise_cloud_uplink_input(user_input)
+            # The saved AES key is never sent back to the form: an empty field keeps it while
+            # encryption stays on, and turning encryption off clears it.
+            if not user_input.get(CONF_CLOUD_UPLINK_ENCRYPTION):
+                user_input[CONF_CLOUD_UPLINK_AES_KEY] = ""
+            elif not user_input[CONF_CLOUD_UPLINK_AES_KEY]:
+                saved = normalise_cloud_uplink_input(
+                    {CONF_CLOUD_UPLINK_AES_KEY: self.config_options.get(CONF_CLOUD_UPLINK_AES_KEY)}
+                )
+                user_input[CONF_CLOUD_UPLINK_AES_KEY] = saved[CONF_CLOUD_UPLINK_AES_KEY]
+            if errors := validate_cloud_uplink(user_input):
+                return self.show_form(
+                    step=FORM_PARAM16,
+                    errors=errors,
+                    values=self.config_options | user_input,
+                )
         return self._goto_next_step(user_input)
 
 
@@ -914,6 +955,12 @@ class VisonicOptionsFlowHandler(VisonicHandler, OptionsFlow):
                     return self.async_abort(reason=TRANSLATE_ABORT_EMULATION_MODE)
                 # Start the editing sequence of forms
                 self.step_sequence = self._create_step_sequence(cem, True)
+                if t == DeviceType.ETHERNET and self.step_sequence:
+                    # PowerLink 3.1 cloud uplink, through the same TCP serial bridge
+                    self.step_sequence.append(FORM_PARAM16)
+                if t == DeviceType.ETHERNET and self.step_sequence:
+                    # Panel configuration, through the same TCP serial bridge
+                    self.step_sequence.append(FORM_PARAM17)
                 if len(self.step_sequence) > 0:
                     return self._goto_next_step()
 

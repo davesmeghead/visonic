@@ -48,6 +48,15 @@ async def async_setup_entry(
         )
     )
 
+    # Optional panel configuration switches. Guarded: the alarm must load without them.
+    try:
+        from .panel_config.entities import async_setup_switches  # noqa: PLC0415
+
+        async_setup_switches(hass, entry, async_add_entities)
+    except Exception:  # noqa: BLE001
+        _LOGGER.exception("panel_config: switch setup failed; continuing without config entities")
+
+
 class VisonicSwitch(CoordinatorEntity[VisonicCoordinator], SwitchEntity):
     """Representation of a Visonic Switch."""
 

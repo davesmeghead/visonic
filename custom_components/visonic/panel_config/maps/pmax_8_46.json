@@ -1,0 +1,17 @@
+{"extends":"pmax_8_47","panel_type":8,"revision":46,"source":"PowerMaster-30 type 8 revision 46","title":"PowerMaster-30 type 8 revision 46",
+"remove":[
+"EE_RESET_OPTION",
+"EE_FILM_REPORT_CHANNEL"
+],
+"change":[
+[["EE_FLAGS6_EXIT_MODE"],{"options":{"0":"normal","1":"restart>reentry","2":"end by exit"}}]
+],
+"add":[
+[2855,[
+{"from":-1,"key":"EE_SMOKE_FAST_MISS_ENAB","label":"Smoke fast missing","addr":487,"options":{"0":"disable","1":"enable"},"base":"EE_SMOKE_FAST_MISS_ENAB"}
+]],
+[2879,[
+{"from":-1,"key":"EE_CONFIRM_ALARM_TIME","label":"Confirm Alarm Timer","path":["PANEL DEFINITION"],"addr":268,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_CONFIRM_ALARM_TIME"},
+{"from":-1,"key":"EE_CODE_VERSION","label":"Code Version","addr":271,"options":null,"default":"0","sensitive":true,"base":"EE_CODE_VERSION"}
+]]
+]}

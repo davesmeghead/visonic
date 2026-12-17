@@ -1,0 +1,75 @@
+{"extends":"pmax_16_173","panel_type":16,"revision":170,"source":"PowerMaster-360R type 16 revision 170","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_ENTRY_DELAY1",
+"EE_ENTRY_DELAY2",
+"EE_FLAGS6_EXIT_MODE",
+"EE_FLAGS5_DISARM_ENTRY_DELAY",
+"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM",
+"EE_BS8243_ENTRY_DLY_1",
+"EE_BS8243_ENTRY_DLY_2",
+"EE_BS8243_ABORT_TIME",
+"EE_BS8243_ALARM_CANCEL_TIME",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION"
+],
+"change":[
+[["EE_OPERATION_MODE"],{"options":{"0":"Normal","2":"EN-50131","1":"DD243","3":"BS8243","5":"INCERT","4":"CP01"}}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"options":{"3":"DD243","0":"normal mode"}}],
+[["EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","OTHERS SETUP"]}]
+],
+"add":[
+[4164,[
+{"from":"EE_ENTRY_DELAY1","path":["PANEL DEFINITION"],"show":false},
+{"from":"EE_ENTRY_DELAY2","path":["PANEL DEFINITION"],"show":false}
+]],
+[4167,[
+{"from":"EE_FLAGS6_EXIT_MODE","path":["PANEL DEFINITION"],"show":false}
+]],
+[4173,[
+{"from":"EE_FLAGS5_DISARM_ENTRY_DELAY","path":["PANEL DEFINITION"],"show":false}
+]],
+[4185,[
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[4205,[
+{"from":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":"EE_BS8243_ENTRY_DLY_1"},
+{"from":"EE_BS8243_ENTRY_DLY_2"},
+{"from":"EE_BS8243_ABORT_TIME"},
+{"from":"EE_BS8243_ALARM_CANCEL_TIME"}
+]],
+[4227,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"addr":3034,"options":{"0":"any time","64":"on entry all","128":"on entry wireless","192":"entry + away kp"},"base":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"cncel anounce","addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM","label":"confirm alarm","addr":3035,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3036,"options":{"0":"disable","64":"enable"},"base":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_ENTRY_DELAY1","label":"Entry Delay 1","path":["PANEL DEFINITION","Security Standard Active Mode","OTHERS SETUP"],"addr":257,"options":{"0":"0 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_ENTRY_DELAY1"},
+{"from":-1,"key":"EE_ENTRY_DELAY2","label":"Entry Delay 2","addr":258,"base":"EE_ENTRY_DELAY2"},
+{"from":-1,"key":"EE_FLAGS6_EXIT_MODE","label":"Exit Mode","type":"BITS","addr":282,"bits":2,"bitoff":6,"options":{"0":"normal","1":"restart>reentry","2":"end by exit"},"base":"EE_FLAGS6_EXIT_MODE"},
+{"from":-1,"key":"EE_FLAGS5_DISARM_ENTRY_DELAY","label":"Disarm Option","addr":281,"options":{"0":"any time","1":"on entry all","2":"on entry wrless","3":"entry + away kp"},"base":"EE_FLAGS5_DISARM_ENTRY_DELAY"}
+]],
+[4283,[
+{"from":-1,"key":"EE_FLAGS9_REPORT_CONFIRM_ALARM","label":"Report Confirmed Alarm","path":["COMMUNICATION SETTINGS","Central Station Reporting"],"type":"BITS","addr":285,"bits":2,"bitoff":6,"options":{"0":"report disabled","1":"report enabled"},"default":"0","show":false,"base":"EE_FLAGS9_REPORT_CONFIRM_ALARM"}
+]],
+[4320,[
+{"from":-1,"key":"EE_KIDS_COME_HOME","label":"Kids come Home","addr":54998,"options":{"0":"Disable","1":"Enable"},"base":"EE_KIDS_COME_HOME"}
+]]
+]}

@@ -1,0 +1,35 @@
+{"extends":"pmax_7_46","panel_type":7,"revision":45,"source":"PowerMaster-10 type 7 revision 45","title":"PowerMaster-10 type 7 revision 45",
+"remove":[
+"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM",
+"EE_DD243_ENTRY_DLY_1",
+"EE_DD243_ENTRY_DLY_2",
+"EE_CONFIRM_ALARM_TIME",
+"EE_CODE_VERSION"
+],
+"change":[
+[["EE_FLAGS6_EXIT_MODE"],{"options":{"0":"normal","1":"restart>reentry","2":"end by exit","3":"restrt+arm home"}}],
+[["EE_OPERATION_MODE"],{"path":["PANEL DEFINITION","Security Standard_active_mode"],"options":{"0":"factory default","4":"CP01"}}]
+],
+"add":[
+[1317,[
+{"from":-1,"key":"EE_RESET_OPTION","label":"Alarm Reset","type":"BYTE","addr":270,"bits":8,"bitoff":0,"options":{"0":"by user","1":"by engineer"},"base":"EE_RESET_OPTION"}
+]],
+[1336,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"01:cncel anounce","path":["PANEL DEFINITION","Security Standard_active_mode","CP01"],"addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"02:abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"03:end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"04:entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"05:entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"06:abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"07:alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"}
+]],
+[1406,[
+{"from":-1,"key":"EE_FILM_REPORT_CHANNEL","label":"Film Report Channel","addr":54995,"options":{"0":"BBA first","1":"Normal"},"show":false,"base":"EE_FILM_REPORT_CHANNEL"}
+]]
+]}

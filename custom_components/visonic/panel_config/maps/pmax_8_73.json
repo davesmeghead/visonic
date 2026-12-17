@@ -1,0 +1,13 @@
+{"extends":"pmax_10_71","panel_type":8,"revision":73,"source":"PowerMaster-30 type 8 revision 73","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS7_QUICK_ARM",
+"EE_ABORT_TIME"
+],
+"change":[
+[["EE_ZONE_SWING_COUNT"],{"options":{"0":"no stop","1":"after 1 alarm","2":"after 2 alarms","3":"after 3 alarms","4":"after 4 alarms","5":"after 5 alarms","6":"after 6 alarms","10":"after 10 alarms"}}]
+],
+"add":[
+[2860,[
+{"from":-1,"key":"EE_BELL_TIME_2","label":"Siren Time 2","addr":478,"options":{"1":"1 minute","3":"3 minutes","4":"4 minutes","8":"8 minutes","10":"10 minutes","15":"15 minutes","20":"20 minutes"},"base":"EE_BELL_TIME_2"}
+]]
+]}

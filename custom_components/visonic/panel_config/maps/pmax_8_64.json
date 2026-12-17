@@ -1,0 +1,44 @@
+{"extends":"pmax_8_66","panel_type":8,"revision":64,"source":"PowerMaster-30 type 8 revision 64","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_FLAGS5_LOW_BATTERY_ACK",
+"EE_USER_PERMIT",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION",
+"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM",
+"EE_DD243_ENTRY_DLY_1",
+"EE_DD243_ENTRY_DLY_2",
+"EE_BS8243_ABORT_TIME",
+"EE_BS8243_ALARM_CANCEL_TIME",
+"EE_ACCOUNT_TEL1"
+],
+"change":[
+[["EE_STROBE_TIMER"],{"options":{"60":"60 minutes","250":"250  minutes"}}],
+[["EE_OPERATION_MODE"],{"options":{"2":"EN-50131","5":"INCERT"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN/INCERT SETUP"]}],
+[["EE_CS_PROTOCOL"],{"options":{"0":"contact  ID","1":"SIA","4":"Scancom","5":"SIA text"}}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[2838,[
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[2843,[
+{"from":"EE_FLAGS5_LOW_BATTERY_ACK"}
+]],
+[2882,[
+{"from":"EE_ACCOUNT_TEL1"},
+{"from":-1,"key":"EE_ACCOUNT_TEL2","label":"Receiver 2 Account No.","addr":307,"default":"005678","base":"EE_ACCOUNT_TEL2"}
+]],
+[2944,[
+{"from":-1,"key":"PP_INSTALLER_DOWNLOAD_CODE","label":"Installer Download Code","addr":528,"default":"bbbb","base":"PP_INSTALLER_DOWNLOAD_CODE"}
+]]
+]}

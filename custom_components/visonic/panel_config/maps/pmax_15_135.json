@@ -1,0 +1,705 @@
+{"extends":"pmax_8_136","panel_type":15,"revision":135,"source":"PowerMaster-33 type 15 revision 135","title":"PM30 ver 18.0xx Rev2","rf_classes":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"11":{"prefix":"161","name":"Glass Break Smart"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"253":{"prefix":"051","name":"Wired Sensor EXP"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"rf_classes_by_kind":{"zone":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"11":{"prefix":"161","name":"Glass Break Smart"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"253":{"prefix":"051","name":"Wired Sensor EXP"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"keyfob":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"300","name":"keyfob"},"2":{"prefix":"301","name":"keyfob arm led"},"3":{"prefix":null,"name":"keyfob arming station"},"255":{"prefix":null,"name":"Invalid Subtype"}},"pendant":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"320","name":"Panic Btn."},"3":{"prefix":"322","name":"2 Btn.Panic"},"255":{"prefix":null,"name":null}},"keypad":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"370","name":"Keypad 140"},"2":{"prefix":"371","name":"Prox Keypad 141"},"5":{"prefix":"374","name":"KP160 (Arming Station)"},"6":{"prefix":"375","name":"KP250"},"255":{"prefix":null,"name":"Invalid Subtype"}},"siren":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"410","name":"Siren Outdoor"},"2":{"prefix":"400","name":"Siren Indoor"},"3":{"prefix":"411","name":"Siren Outdoor AC"},"255":{"prefix":null,"name":"Invalid Subtype"}}},
+"remove":[
+"EE_FLAGS5_LOW_BATTERY_ACK",
+"EE_SOAK_TEST_TIME",
+"EE_PIAZZO_MODE_PART_1",
+"EE_PIAZZO_MODE_PART_2",
+"EE_PIAZZO_MODE_PART_3",
+"EE_RESET_OPTION",
+"EE_CODE_VERSION",
+"EE_HOME_AUTO_SERVICE",
+"EE_ACCOUNT_TEL1",
+"PP_X10_START_HOUR_MIN",
+"PP_X10_STOP_HOUR_MIN",
+"EE_PGM_5_OPTION",
+"EE_KEYPADS_BACKLIGHT+0",
+"EE_KEYPADS_BACKLIGHT+1",
+"EE_KEYPADS_BACKLIGHT+2",
+"EE_KEYPADS_BACKLIGHT+3",
+"EE_KEYPADS_BACKLIGHT+4",
+"EE_KEYPADS_BACKLIGHT+5",
+"EE_KEYPADS_BACKLIGHT+6",
+"EE_KEYPADS_BACKLIGHT+7",
+"EE_KEYPADS_BACKLIGHT+8",
+"EE_KEYPADS_BACKLIGHT+9",
+"EE_KEYPADS_BACKLIGHT+10",
+"EE_KEYPADS_BACKLIGHT+11",
+"EE_KEYPADS_BACKLIGHT+12",
+"EE_KEYPADS_BACKLIGHT+13",
+"EE_KEYPADS_BACKLIGHT+14",
+"EE_KEYPADS_BACKLIGHT+15",
+"EE_KEYPADS_BACKLIGHT+16",
+"EE_KEYPADS_BACKLIGHT+17",
+"EE_KEYPADS_BACKLIGHT+18",
+"EE_KEYPADS_BACKLIGHT+19",
+"EE_KEYPADS_BACKLIGHT+20",
+"EE_KEYPADS_BACKLIGHT+21",
+"EE_KEYPADS_BACKLIGHT+22",
+"EE_KEYPADS_BACKLIGHT+23",
+"EE_KEYPADS_BACKLIGHT+24",
+"EE_KEYPADS_BACKLIGHT+25",
+"EE_KEYPADS_BACKLIGHT+26",
+"EE_KEYPADS_BACKLIGHT+27",
+"EE_KEYPADS_BACKLIGHT+28",
+"EE_KEYPADS_BACKLIGHT+29",
+"EE_KEYPADS_BACKLIGHT+30",
+"EE_KEYPADS_BACKLIGHT+31"
+],
+"change":[
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_ZONE_TYPE+30","EE_ZONE_TYPE+31","EE_ZONE_TYPE+32","EE_ZONE_TYPE+33","EE_ZONE_TYPE+34","EE_ZONE_TYPE+35","EE_ZONE_TYPE+36","EE_ZONE_TYPE+37","EE_ZONE_TYPE+38","EE_ZONE_TYPE+39","EE_ZONE_TYPE+40","EE_ZONE_TYPE+41","EE_ZONE_TYPE+42","EE_ZONE_TYPE+43","EE_ZONE_TYPE+44","EE_ZONE_TYPE+45","EE_ZONE_TYPE+46","EE_ZONE_TYPE+47","EE_ZONE_TYPE+48","EE_ZONE_TYPE+49","EE_ZONE_TYPE+50","EE_ZONE_TYPE+51","EE_ZONE_TYPE+52","EE_ZONE_TYPE+53","EE_ZONE_TYPE+54","EE_ZONE_TYPE+55","EE_ZONE_TYPE+56","EE_ZONE_TYPE+57","EE_ZONE_TYPE+58","EE_ZONE_TYPE+59","EE_ZONE_TYPE+60","EE_ZONE_TYPE+61","EE_ZONE_TYPE+62","EE_ZONE_TYPE+63"],{"options":{"4":"1. Exit/Entry 1","5":"2. Exit/Entry 2","13":"3. Home Delay","6":"4. Inter-Follow","12":"5. Interior","7":"6. Perimeter","8":"7. Perim-Follow","9":"8. 24h silent","10":"9. 24h audible","1":"10.Emergency","15":"11.Arming Key","0":"12.Non-Alarm","11":"13. Fire","3":"14. Gas","2":"15. Flood","14":"16. Temperature","16":"17.Guard keybox","17":"18.Outdoor","18":"20.Gas CO","19":"19.Interior-delay","20":"21.ZT_TAMPER","21":"22.ZT_LINE_FAIL","22":"23.ZT_PSU_FAIL","23":"24.ZT_PANIC","254":"Wired Sensor","255":"N/A"}}],
+[["EE_ZONE_SUBTYPE+0","EE_ZONE_SUBTYPE+10","EE_ZONE_SUBTYPE+20","EE_ZONE_SUBTYPE+30","EE_ZONE_SUBTYPE+40","EE_ZONE_SUBTYPE+50","EE_ZONE_SUBTYPE+60","EE_ZONE_SUBTYPE+70","EE_ZONE_SUBTYPE+80","EE_ZONE_SUBTYPE+90","EE_ZONE_SUBTYPE+100","EE_ZONE_SUBTYPE+110","EE_ZONE_SUBTYPE+120","EE_ZONE_SUBTYPE+130","EE_ZONE_SUBTYPE+140","EE_ZONE_SUBTYPE+150","EE_ZONE_SUBTYPE+160","EE_ZONE_SUBTYPE+170","EE_ZONE_SUBTYPE+180","EE_ZONE_SUBTYPE+190","EE_ZONE_SUBTYPE+200","EE_ZONE_SUBTYPE+210","EE_ZONE_SUBTYPE+220","EE_ZONE_SUBTYPE+230","EE_ZONE_SUBTYPE+240","EE_ZONE_SUBTYPE+250","EE_ZONE_SUBTYPE+260","EE_ZONE_SUBTYPE+270","EE_ZONE_SUBTYPE+280","EE_ZONE_SUBTYPE+290","EE_ZONE_SUBTYPE+300","EE_ZONE_SUBTYPE+310","EE_ZONE_SUBTYPE+320","EE_ZONE_SUBTYPE+330","EE_ZONE_SUBTYPE+340","EE_ZONE_SUBTYPE+350","EE_ZONE_SUBTYPE+360","EE_ZONE_SUBTYPE+370","EE_ZONE_SUBTYPE+380","EE_ZONE_SUBTYPE+390","EE_ZONE_SUBTYPE+400","EE_ZONE_SUBTYPE+410","EE_ZONE_SUBTYPE+420","EE_ZONE_SUBTYPE+430","EE_ZONE_SUBTYPE+440","EE_ZONE_SUBTYPE+450","EE_ZONE_SUBTYPE+460","EE_ZONE_SUBTYPE+470","EE_ZONE_SUBTYPE+480","EE_ZONE_SUBTYPE+490","EE_ZONE_SUBTYPE+500","EE_ZONE_SUBTYPE+510","EE_ZONE_SUBTYPE+520","EE_ZONE_SUBTYPE+530","EE_ZONE_SUBTYPE+540","EE_ZONE_SUBTYPE+550","EE_ZONE_SUBTYPE+560","EE_ZONE_SUBTYPE+570","EE_ZONE_SUBTYPE+580","EE_ZONE_SUBTYPE+590","EE_ZONE_SUBTYPE+600","EE_ZONE_SUBTYPE+610","EE_ZONE_SUBTYPE+620","EE_ZONE_SUBTYPE+630"],{"options":{"0":"N/A","1":"Motion","2":"Motion_n_energy","3":"Curtain","4":"Motion_n_camera","5":"Glass Break","11":"Glass Break Smart","6":"Motion_v_am","7":"Motion Dual","8":"Motion Outdoor","10":"Outdoor Cam","21":"Smoke","22":"Smoke_n_heat","23":"Gas","24":"CO","25":"Flood","26":"Temperature","27":"None","28":"Flood + Probe","41":"Contact","42":"Contact Aux","43":"Universal","45":"Contact Vanish","53":"Shock+Aux.+Contact AM","51":"Shock+Aux.","52":"Shock+Contact G3","54":"Shock+Contact G2","254":"Wired Sensor","253":"Wired Sensor EXP","255":"Invalid Suptype"}}],
+[["EE_DET_TEMP_FREEZING 0"],{"addr":53038}],
+[["EE_GLASS_BREAK_ALARM_LED+0"],{"addr":53102}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+0"],{"addr":53880}],
+[["EE_DET_TEMP_FREEZING 1"],{"addr":53039}],
+[["EE_GLASS_BREAK_ALARM_LED+1"],{"addr":53103}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+1"],{"addr":53881}],
+[["EE_DET_TEMP_FREEZING 2"],{"addr":53040}],
+[["EE_GLASS_BREAK_ALARM_LED+2"],{"addr":53104}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+2"],{"addr":53882}],
+[["EE_DET_TEMP_FREEZING 3"],{"addr":53041}],
+[["EE_GLASS_BREAK_ALARM_LED+3"],{"addr":53105}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+3"],{"addr":53883}],
+[["EE_DET_TEMP_FREEZING 4"],{"addr":53042}],
+[["EE_GLASS_BREAK_ALARM_LED+4"],{"addr":53106}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+4"],{"addr":53884}],
+[["EE_DET_TEMP_FREEZING 5"],{"addr":53043}],
+[["EE_GLASS_BREAK_ALARM_LED+5"],{"addr":53107}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+5"],{"addr":53885}],
+[["EE_DET_TEMP_FREEZING 6"],{"addr":53044}],
+[["EE_GLASS_BREAK_ALARM_LED+6"],{"addr":53108}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+6"],{"addr":53886}],
+[["EE_DET_TEMP_FREEZING 7"],{"addr":53045}],
+[["EE_GLASS_BREAK_ALARM_LED+7"],{"addr":53109}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+7"],{"addr":53887}],
+[["EE_DET_TEMP_FREEZING 8"],{"addr":53046}],
+[["EE_GLASS_BREAK_ALARM_LED+8"],{"addr":53110}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+8"],{"addr":53888}],
+[["EE_DET_TEMP_FREEZING 9"],{"addr":53047}],
+[["EE_GLASS_BREAK_ALARM_LED+9"],{"addr":53111}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+9"],{"addr":53889}],
+[["EE_DET_TEMP_FREEZING 10"],{"addr":53048}],
+[["EE_GLASS_BREAK_ALARM_LED+10"],{"addr":53112}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+10"],{"addr":53890}],
+[["EE_DET_TEMP_FREEZING 11"],{"addr":53049}],
+[["EE_GLASS_BREAK_ALARM_LED+11"],{"addr":53113}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+11"],{"addr":53891}],
+[["EE_DET_TEMP_FREEZING 12"],{"addr":53050}],
+[["EE_GLASS_BREAK_ALARM_LED+12"],{"addr":53114}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+12"],{"addr":53892}],
+[["EE_DET_TEMP_FREEZING 13"],{"addr":53051}],
+[["EE_GLASS_BREAK_ALARM_LED+13"],{"addr":53115}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+13"],{"addr":53893}],
+[["EE_DET_TEMP_FREEZING 14"],{"addr":53052}],
+[["EE_GLASS_BREAK_ALARM_LED+14"],{"addr":53116}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+14"],{"addr":53894}],
+[["EE_DET_TEMP_FREEZING 15"],{"addr":53053}],
+[["EE_GLASS_BREAK_ALARM_LED+15"],{"addr":53117}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+15"],{"addr":53895}],
+[["EE_DET_TEMP_FREEZING 16"],{"addr":53054}],
+[["EE_GLASS_BREAK_ALARM_LED+16"],{"addr":53118}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+16"],{"addr":53896}],
+[["EE_DET_TEMP_FREEZING 17"],{"addr":53055}],
+[["EE_GLASS_BREAK_ALARM_LED+17"],{"addr":53119}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+17"],{"addr":53897}],
+[["EE_DET_TEMP_FREEZING 18"],{"addr":53056}],
+[["EE_GLASS_BREAK_ALARM_LED+18"],{"addr":53120}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+18"],{"addr":53898}],
+[["EE_DET_TEMP_FREEZING 19"],{"addr":53057}],
+[["EE_GLASS_BREAK_ALARM_LED+19"],{"addr":53121}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+19"],{"addr":53899}],
+[["EE_DET_TEMP_FREEZING 20"],{"addr":53058}],
+[["EE_GLASS_BREAK_ALARM_LED+20"],{"addr":53122}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+20"],{"addr":53900}],
+[["EE_DET_TEMP_FREEZING 21"],{"addr":53059}],
+[["EE_GLASS_BREAK_ALARM_LED+21"],{"addr":53123}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+21"],{"addr":53901}],
+[["EE_DET_TEMP_FREEZING 22"],{"addr":53060}],
+[["EE_GLASS_BREAK_ALARM_LED+22"],{"addr":53124}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+22"],{"addr":53902}],
+[["EE_DET_TEMP_FREEZING 23"],{"addr":53061}],
+[["EE_GLASS_BREAK_ALARM_LED+23"],{"addr":53125}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+23"],{"addr":53903}],
+[["EE_DET_TEMP_FREEZING 24"],{"addr":53062}],
+[["EE_GLASS_BREAK_ALARM_LED+24"],{"addr":53126}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+24"],{"addr":53904}],
+[["EE_DET_TEMP_FREEZING 25"],{"addr":53063}],
+[["EE_GLASS_BREAK_ALARM_LED+25"],{"addr":53127}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+25"],{"addr":53905}],
+[["EE_DET_TEMP_FREEZING 26"],{"addr":53064}],
+[["EE_GLASS_BREAK_ALARM_LED+26"],{"addr":53128}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+26"],{"addr":53906}],
+[["EE_DET_TEMP_FREEZING 27"],{"addr":53065}],
+[["EE_GLASS_BREAK_ALARM_LED+27"],{"addr":53129}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+27"],{"addr":53907}],
+[["EE_DET_TEMP_FREEZING 28"],{"addr":53066}],
+[["EE_GLASS_BREAK_ALARM_LED+28"],{"addr":53130}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+28"],{"addr":53908}],
+[["EE_DET_TEMP_FREEZING 29"],{"addr":53067}],
+[["EE_GLASS_BREAK_ALARM_LED+29"],{"addr":53131}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+29"],{"addr":53909}],
+[["EE_DET_TEMP_FREEZING 30"],{"addr":53068}],
+[["EE_GLASS_BREAK_ALARM_LED+30"],{"addr":53132}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+30"],{"addr":53910}],
+[["EE_DET_TEMP_FREEZING 31"],{"addr":53069}],
+[["EE_GLASS_BREAK_ALARM_LED+31"],{"addr":53133}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+31"],{"addr":53911}],
+[["EE_DET_TEMP_FREEZING 32"],{"addr":53070}],
+[["EE_GLASS_BREAK_ALARM_LED+32"],{"addr":53134}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+32"],{"addr":53912}],
+[["EE_DET_TEMP_FREEZING 33"],{"addr":53071}],
+[["EE_GLASS_BREAK_ALARM_LED+33"],{"addr":53135}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+33"],{"addr":53913}],
+[["EE_DET_TEMP_FREEZING 34"],{"addr":53072}],
+[["EE_GLASS_BREAK_ALARM_LED+34"],{"addr":53136}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+34"],{"addr":53914}],
+[["EE_DET_TEMP_FREEZING 35"],{"addr":53073}],
+[["EE_GLASS_BREAK_ALARM_LED+35"],{"addr":53137}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+35"],{"addr":53915}],
+[["EE_DET_TEMP_FREEZING 36"],{"addr":53074}],
+[["EE_GLASS_BREAK_ALARM_LED+36"],{"addr":53138}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+36"],{"addr":53916}],
+[["EE_DET_TEMP_FREEZING 37"],{"addr":53075}],
+[["EE_GLASS_BREAK_ALARM_LED+37"],{"addr":53139}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+37"],{"addr":53917}],
+[["EE_DET_TEMP_FREEZING 38"],{"addr":53076}],
+[["EE_GLASS_BREAK_ALARM_LED+38"],{"addr":53140}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+38"],{"addr":53918}],
+[["EE_DET_TEMP_FREEZING 39"],{"addr":53077}],
+[["EE_GLASS_BREAK_ALARM_LED+39"],{"addr":53141}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+39"],{"addr":53919}],
+[["EE_DET_TEMP_FREEZING 40"],{"addr":53078}],
+[["EE_GLASS_BREAK_ALARM_LED+40"],{"addr":53142}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+40"],{"addr":53920}],
+[["EE_DET_TEMP_FREEZING 41"],{"addr":53079}],
+[["EE_GLASS_BREAK_ALARM_LED+41"],{"addr":53143}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+41"],{"addr":53921}],
+[["EE_DET_TEMP_FREEZING 42"],{"addr":53080}],
+[["EE_GLASS_BREAK_ALARM_LED+42"],{"addr":53144}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+42"],{"addr":53922}],
+[["EE_DET_TEMP_FREEZING 43"],{"addr":53081}],
+[["EE_GLASS_BREAK_ALARM_LED+43"],{"addr":53145}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+43"],{"addr":53923}],
+[["EE_DET_TEMP_FREEZING 44"],{"addr":53082}],
+[["EE_GLASS_BREAK_ALARM_LED+44"],{"addr":53146}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+44"],{"addr":53924}],
+[["EE_DET_TEMP_FREEZING 45"],{"addr":53083}],
+[["EE_GLASS_BREAK_ALARM_LED+45"],{"addr":53147}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+45"],{"addr":53925}],
+[["EE_DET_TEMP_FREEZING 46"],{"addr":53084}],
+[["EE_GLASS_BREAK_ALARM_LED+46"],{"addr":53148}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+46"],{"addr":53926}],
+[["EE_DET_TEMP_FREEZING 47"],{"addr":53085}],
+[["EE_GLASS_BREAK_ALARM_LED+47"],{"addr":53149}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+47"],{"addr":53927}],
+[["EE_DET_TEMP_FREEZING 48"],{"addr":53086}],
+[["EE_GLASS_BREAK_ALARM_LED+48"],{"addr":53150}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+48"],{"addr":53928}],
+[["EE_DET_TEMP_FREEZING 49"],{"addr":53087}],
+[["EE_GLASS_BREAK_ALARM_LED+49"],{"addr":53151}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+49"],{"addr":53929}],
+[["EE_DET_TEMP_FREEZING 50"],{"addr":53088}],
+[["EE_GLASS_BREAK_ALARM_LED+50"],{"addr":53152}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+50"],{"addr":53930}],
+[["EE_DET_TEMP_FREEZING 51"],{"addr":53089}],
+[["EE_GLASS_BREAK_ALARM_LED+51"],{"addr":53153}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+51"],{"addr":53931}],
+[["EE_DET_TEMP_FREEZING 52"],{"addr":53090}],
+[["EE_GLASS_BREAK_ALARM_LED+52"],{"addr":53154}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+52"],{"addr":53932}],
+[["EE_DET_TEMP_FREEZING 53"],{"addr":53091}],
+[["EE_GLASS_BREAK_ALARM_LED+53"],{"addr":53155}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+53"],{"addr":53933}],
+[["EE_DET_TEMP_FREEZING 54"],{"addr":53092}],
+[["EE_GLASS_BREAK_ALARM_LED+54"],{"addr":53156}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+54"],{"addr":53934}],
+[["EE_DET_TEMP_FREEZING 55"],{"addr":53093}],
+[["EE_GLASS_BREAK_ALARM_LED+55"],{"addr":53157}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+55"],{"addr":53935}],
+[["EE_DET_TEMP_FREEZING 56"],{"addr":53094}],
+[["EE_GLASS_BREAK_ALARM_LED+56"],{"addr":53158}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+56"],{"addr":53936}],
+[["EE_DET_TEMP_FREEZING 57"],{"addr":53095}],
+[["EE_GLASS_BREAK_ALARM_LED+57"],{"addr":53159}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+57"],{"addr":53937}],
+[["EE_DET_TEMP_FREEZING 58"],{"addr":53096}],
+[["EE_GLASS_BREAK_ALARM_LED+58"],{"addr":53160}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+58"],{"addr":53938}],
+[["EE_DET_TEMP_FREEZING 59"],{"addr":53097}],
+[["EE_GLASS_BREAK_ALARM_LED+59"],{"addr":53161}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+59"],{"addr":53939}],
+[["EE_DET_TEMP_FREEZING 60"],{"addr":53098}],
+[["EE_GLASS_BREAK_ALARM_LED+60"],{"addr":53162}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+60"],{"addr":53940}],
+[["EE_DET_TEMP_FREEZING 61"],{"addr":53099}],
+[["EE_GLASS_BREAK_ALARM_LED+61"],{"addr":53163}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+61"],{"addr":53941}],
+[["EE_DET_TEMP_FREEZING 62"],{"addr":53100}],
+[["EE_GLASS_BREAK_ALARM_LED+62"],{"addr":53164}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+62"],{"addr":53942}],
+[["EE_DET_TEMP_FREEZING 63"],{"addr":53101}],
+[["EE_GLASS_BREAK_ALARM_LED+63"],{"addr":53165}],
+[["EE_DETECTOR_SELF_TEST_CONFIG+63"],{"addr":53943}],
+[["EE_ZONE_SWING_COUNT"],{"label":"Swinger Stop"}],
+[["EE_FLAGS8_CROSS_ZONE"],{"label":"Cross Zoning"}],
+[["EE_OPERATION_MODE"],{"options":{"0":"Normal","2":"EN-50131","1":"DD243","3":"BS8243","5":"INCERT","4":"CP01"}}],
+[["EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"],{"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"normal mode"}}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"options":{"3":"DD243","0":"normal mode"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","OTHERS SETUP"]}],
+[["EE_CS_PROTOCOL"],{"options":{"0":"contact  ID","1":"SIA","4":"Scancom","5":"SIA text"}}],
+[["EE_X10_PULSE_TIME","EE_X10_WHEN_AWAY","EE_X10_WHEN_HOME","EE_X10_WHEN_DISARM","EE_X10_WHEN_DELAY","EE_X10_BY_KEYFOB_T","EE_X10_BY_ZONE_A","EE_X10_BY_ZONE_B","EE_X10_BY_ZONE_C","EE_X10_ACT_BY_ZONES_A","EE_X10_ACT_BY_ZONES_B","EE_X10_ACT_BY_ZONES_C"],{"path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P01: PGM PIN #1"]}],
+[["EE_X10_WHEN_MEMORY"],{"label":"By ALARM","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P01: PGM PIN #1"]}],
+[["EE_FLAGS4_PGM_BY_LINE_FAILER"],{"path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P01: PGM PIN #1"],"addr":2824}],
+[["EE_PGM_BY_EXT_SIREN"],{"label":"PGM: by OTHER","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P01: PGM PIN #1"],"addr":2808,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"}}],
+[["EE_KEYPAD_SUBTYPE+0","EE_KEYPAD_SUBTYPE+10","EE_KEYPAD_SUBTYPE+20","EE_KEYPAD_SUBTYPE+30","EE_KEYPAD_SUBTYPE+40","EE_KEYPAD_SUBTYPE+50","EE_KEYPAD_SUBTYPE+60","EE_KEYPAD_SUBTYPE+70","EE_KEYPAD_SUBTYPE+80","EE_KEYPAD_SUBTYPE+90","EE_KEYPAD_SUBTYPE+100","EE_KEYPAD_SUBTYPE+110","EE_KEYPAD_SUBTYPE+120","EE_KEYPAD_SUBTYPE+130","EE_KEYPAD_SUBTYPE+140","EE_KEYPAD_SUBTYPE+150","EE_KEYPAD_SUBTYPE+160","EE_KEYPAD_SUBTYPE+170","EE_KEYPAD_SUBTYPE+180","EE_KEYPAD_SUBTYPE+190","EE_KEYPAD_SUBTYPE+200","EE_KEYPAD_SUBTYPE+210","EE_KEYPAD_SUBTYPE+220","EE_KEYPAD_SUBTYPE+230","EE_KEYPAD_SUBTYPE+240","EE_KEYPAD_SUBTYPE+250","EE_KEYPAD_SUBTYPE+260","EE_KEYPAD_SUBTYPE+270","EE_KEYPAD_SUBTYPE+280","EE_KEYPAD_SUBTYPE+290","EE_KEYPAD_SUBTYPE+300","EE_KEYPAD_SUBTYPE+310"],{"options":{"0":"N/A","1":"Keypad 140","2":"Prox Keypad 141","5":"KP160 (Arming Station)","6":"KP250","255":"Invalid Subtype"}}]
+],
+"add":[
+[2,[
+{"from":-1,"key":"PP_INSTALLER_CODE","label":"Installer Code","addr":522,"default":"8888","base":"PP_INSTALLER_CODE"},
+{"from":-1,"key":"PP_G_CODE_1","label":"Guard code","addr":504,"default":"0000","base":"PP_G_CODE_1"}
+]],
+[50,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+0","label":"Wiring type","addr":52531,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+0",254],["EE_ZONE_SUBTYPE+0",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[97,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+1","label":"Wiring type","addr":52532,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+10",254],["EE_ZONE_SUBTYPE+10",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[144,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+2","label":"Wiring type","addr":52533,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+20",254],["EE_ZONE_SUBTYPE+20",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[191,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+3","label":"Wiring type","addr":52534,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+30",254],["EE_ZONE_SUBTYPE+30",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[238,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+4","label":"Wiring type","addr":52535,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+40",254],["EE_ZONE_SUBTYPE+40",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[285,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+5","label":"Wiring type","addr":52536,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+50",254],["EE_ZONE_SUBTYPE+50",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[332,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+6","label":"Wiring type","addr":52537,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+60",254],["EE_ZONE_SUBTYPE+60",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[379,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+7","label":"Wiring type","addr":52538,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+70",254],["EE_ZONE_SUBTYPE+70",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[426,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+8","label":"Wiring type","addr":52539,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+80",254],["EE_ZONE_SUBTYPE+80",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[473,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+9","label":"Wiring type","addr":52540,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+90",254],["EE_ZONE_SUBTYPE+90",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[520,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+10","label":"Wiring type","addr":52541,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+100",254],["EE_ZONE_SUBTYPE+100",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[567,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+11","label":"Wiring type","addr":52542,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+110",254],["EE_ZONE_SUBTYPE+110",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[614,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+12","label":"Wiring type","addr":52543,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+120",254],["EE_ZONE_SUBTYPE+120",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[661,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+13","label":"Wiring type","addr":52544,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+130",254],["EE_ZONE_SUBTYPE+130",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[708,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+14","label":"Wiring type","addr":52545,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+140",254],["EE_ZONE_SUBTYPE+140",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[755,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+15","label":"Wiring type","addr":52546,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+150",254],["EE_ZONE_SUBTYPE+150",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[802,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+16","label":"Wiring type","addr":52547,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+160",254],["EE_ZONE_SUBTYPE+160",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[849,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+17","label":"Wiring type","addr":52548,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+170",254],["EE_ZONE_SUBTYPE+170",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[896,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+18","label":"Wiring type","addr":52549,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+180",254],["EE_ZONE_SUBTYPE+180",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[943,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+19","label":"Wiring type","addr":52550,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+190",254],["EE_ZONE_SUBTYPE+190",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[990,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+20","label":"Wiring type","addr":52551,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+200",254],["EE_ZONE_SUBTYPE+200",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1037,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+21","label":"Wiring type","addr":52552,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+210",254],["EE_ZONE_SUBTYPE+210",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1084,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+22","label":"Wiring type","addr":52553,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+220",254],["EE_ZONE_SUBTYPE+220",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1131,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+23","label":"Wiring type","addr":52554,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+230",254],["EE_ZONE_SUBTYPE+230",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1178,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+24","label":"Wiring type","addr":52555,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+240",254],["EE_ZONE_SUBTYPE+240",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1225,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+25","label":"Wiring type","addr":52556,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+250",254],["EE_ZONE_SUBTYPE+250",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1272,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+26","label":"Wiring type","addr":52557,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+260",254],["EE_ZONE_SUBTYPE+260",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1319,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+27","label":"Wiring type","addr":52558,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+270",254],["EE_ZONE_SUBTYPE+270",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1366,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+28","label":"Wiring type","addr":52559,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+280",254],["EE_ZONE_SUBTYPE+280",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1413,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+29","label":"Wiring type","addr":52560,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+290",254],["EE_ZONE_SUBTYPE+290",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1460,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+30","label":"Wiring type","addr":52561,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+300",254],["EE_ZONE_SUBTYPE+300",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1507,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+31","label":"Wiring type","addr":52562,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+310",254],["EE_ZONE_SUBTYPE+310",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1554,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+32","label":"Wiring type","addr":52563,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+320",254],["EE_ZONE_SUBTYPE+320",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1601,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+33","label":"Wiring type","addr":52564,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+330",254],["EE_ZONE_SUBTYPE+330",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1648,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+34","label":"Wiring type","addr":52565,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+340",254],["EE_ZONE_SUBTYPE+340",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1695,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+35","label":"Wiring type","addr":52566,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+350",254],["EE_ZONE_SUBTYPE+350",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1742,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+36","label":"Wiring type","addr":52567,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+360",254],["EE_ZONE_SUBTYPE+360",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1789,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+37","label":"Wiring type","addr":52568,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+370",254],["EE_ZONE_SUBTYPE+370",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1836,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+38","label":"Wiring type","addr":52569,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+380",254],["EE_ZONE_SUBTYPE+380",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1883,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+39","label":"Wiring type","addr":52570,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+390",254],["EE_ZONE_SUBTYPE+390",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1930,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+40","label":"Wiring type","addr":52571,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+400",254],["EE_ZONE_SUBTYPE+400",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[1977,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+41","label":"Wiring type","addr":52572,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+410",254],["EE_ZONE_SUBTYPE+410",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2024,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+42","label":"Wiring type","addr":52573,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+420",254],["EE_ZONE_SUBTYPE+420",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2071,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+43","label":"Wiring type","addr":52574,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+430",254],["EE_ZONE_SUBTYPE+430",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2118,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+44","label":"Wiring type","addr":52575,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+440",254],["EE_ZONE_SUBTYPE+440",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2165,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+45","label":"Wiring type","addr":52576,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+450",254],["EE_ZONE_SUBTYPE+450",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2212,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+46","label":"Wiring type","addr":52577,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+460",254],["EE_ZONE_SUBTYPE+460",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2259,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+47","label":"Wiring type","addr":52578,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+470",254],["EE_ZONE_SUBTYPE+470",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2306,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+48","label":"Wiring type","addr":52579,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+480",254],["EE_ZONE_SUBTYPE+480",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2353,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+49","label":"Wiring type","addr":52580,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+490",254],["EE_ZONE_SUBTYPE+490",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2400,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+50","label":"Wiring type","addr":52581,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+500",254],["EE_ZONE_SUBTYPE+500",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2447,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+51","label":"Wiring type","addr":52582,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+510",254],["EE_ZONE_SUBTYPE+510",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2494,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+52","label":"Wiring type","addr":52583,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+520",254],["EE_ZONE_SUBTYPE+520",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2541,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+53","label":"Wiring type","addr":52584,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+530",254],["EE_ZONE_SUBTYPE+530",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2588,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+54","label":"Wiring type","addr":52585,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+540",254],["EE_ZONE_SUBTYPE+540",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2635,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+55","label":"Wiring type","addr":52586,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+550",254],["EE_ZONE_SUBTYPE+550",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2682,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+56","label":"Wiring type","addr":52587,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+560",254],["EE_ZONE_SUBTYPE+560",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2729,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+57","label":"Wiring type","addr":52588,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+570",254],["EE_ZONE_SUBTYPE+570",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2776,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+58","label":"Wiring type","addr":52589,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+580",254],["EE_ZONE_SUBTYPE+580",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2823,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+59","label":"Wiring type","addr":52590,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+590",254],["EE_ZONE_SUBTYPE+590",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2870,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+60","label":"Wiring type","addr":52591,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+600",254],["EE_ZONE_SUBTYPE+600",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2917,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+61","label":"Wiring type","addr":52592,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+610",254],["EE_ZONE_SUBTYPE+610",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[2964,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+62","label":"Wiring type","addr":52593,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+620",254],["EE_ZONE_SUBTYPE+620",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[3011,[
+{"from":-1,"key":"EE_HW_ZONES_WIRING_TYPE+63","label":"Wiring type","addr":52594,"options":{"1":"End of Line","2":"Normally Open","3":"Normally Close"},"show_if":[["EE_ZONE_SUBTYPE+630",254],["EE_ZONE_SUBTYPE+630",253]],"base":"EE_HW_ZONES_WIRING_TYPE"}
+]],
+[3028,[
+{"from":-1,"key":"EE_DURES_LOW","label":"Duress","type":"CODE","addr":273,"bits":16,"bitoff":0,"options":null,"default":"0000","sensitive":true,"base":"EE_DURES_LOW"}
+]],
+[3030,[
+{"from":"EE_RESET_OPTION","label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}
+]],
+[3035,[
+{"from":"EE_FLAGS5_LOW_BATTERY_ACK","label":"Low Battery Acknowledge"}
+]],
+[3043,[
+{"from":"EE_SOAK_TEST_TIME"},
+{"from":"EE_HOME_AUTO_SERVICE"},
+{"from":"EE_PIAZZO_MODE_PART_1"},
+{"from":"EE_PIAZZO_MODE_PART_2"},
+{"from":"EE_PIAZZO_MODE_PART_3"}
+]],
+[3071,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"addr":3034,"options":{"0":"any time","64":"on entry all","128":"on entry wireless","192":"entry + away kp"},"base":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"cncel anounce","addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"end exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL","label":"alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM","label":"confirm alarm","addr":3035,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3036,"options":{"0":"disable","64":"enable"},"base":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM"}
+]],
+[3115,[
+{"from":"EE_ACCOUNT_TEL1"},
+{"from":-1,"key":"EE_ACCOUNT_TEL2","label":"Receiver 2 Account No.","addr":307,"default":"005678","base":"EE_ACCOUNT_TEL2"}
+]],
+[3177,[
+{"from":-1,"key":"PP_INSTALLER_DOWNLOAD_CODE","label":"Installer Download Code","addr":528,"default":"bbbb","base":"PP_INSTALLER_DOWNLOAD_CODE"}
+]],
+[3189,[
+{"from":-1,"key":"EE_EXPNDR_AND_BUS_CNTRL_UNIT_ENABLED","label":"ENABLE EXPANDER","path":["Outputs"],"type":"BYTE","addr":2840,"bits":8,"options":{"0":"disable","1":"enable"},"default":null,"base":"EE_EXPNDR_AND_BUS_CNTRL_UNIT_ENABLED"},
+{"from":-1,"key":"EE_BANK11 + 25","label":"PIN#1","path":["Outputs","SET EXP I/O PINS"],"addr":2841,"options":{"0":"ZONE","1":"PGM"},"base":"EE_BANK11 + 25"},
+{"from":-1,"key":"EE_BANK11 + 26","label":"PIN#2","addr":2842,"base":"EE_BANK11 + 26"},
+{"from":-1,"key":"EE_BANK11 + 27","label":"PIN#3","addr":2843,"base":"EE_BANK11 + 27"},
+{"from":-1,"key":"EE_BANK11 + 28","label":"PIN#4","addr":2844,"base":"EE_BANK11 + 28"},
+{"from":-1,"key":"EE_BANK11 + 29","label":"PIN#5","addr":2845,"base":"EE_BANK11 + 29"},
+{"from":-1,"key":"EE_BANK11 + 30","label":"PIN#6","addr":2846,"base":"EE_BANK11 + 30"},
+{"from":-1,"key":"EE_BANK11 + 31","label":"PIN#7","addr":2847,"base":"EE_BANK11 + 31"},
+{"from":-1,"key":"EE_BANK11 + 32","label":"PIN#8","addr":2848,"base":"EE_BANK11 + 32"},
+{"from":"PP_X10_START_HOUR_MIN","path":["Outputs","Lockout Time"]},
+{"from":"PP_X10_STOP_HOUR_MIN","path":["Outputs","Lockout Time"]},
+{"from":"EE_PGM_5_OPTION","path":["Outputs","External PGM"]}
+]],
+[3216,[
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P02: PGM PIN #2"],"addr":682,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":538,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":554,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":570,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":586,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":602,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":618,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":634,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":650,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":666,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":700,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":701,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":702,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2825,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2809,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P03: PGM PIN #3"],"addr":683,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":539,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":555,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":571,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":587,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":603,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":619,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":635,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":651,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":667,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":704,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":705,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":706,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2826,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2810,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P04: PGM PIN #4"],"addr":684,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":540,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":556,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":572,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":588,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":604,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":620,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":636,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":652,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":668,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":707,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":708,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":709,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2811,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":746,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P05: PGM PIN #5"],"addr":685,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":541,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":557,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":573,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":589,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":605,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":621,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":637,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":653,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":669,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":710,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":711,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":712,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2828,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2812,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P06: PGM PIN #6"],"addr":686,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":542,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":558,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":574,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":590,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":606,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":622,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":638,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":654,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":670,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":713,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":714,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":715,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2829,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2813,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P07: PGM PIN #7"],"addr":687,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":543,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":559,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":575,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":591,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":607,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":623,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":639,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":655,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":671,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":716,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":717,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":718,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2830,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2814,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"},
+{"from":-1,"key":"EE_X10_PULSE_TIME","label":"Pulse Time","path":["Outputs","PGM  Outputs","PGM ON EXPANDER","P08: PGM PIN #8"],"addr":688,"options":{"2":"pulse time 2s","30":"pulse time 30s","120":"pulse time 2m","240":"pulse time 4m"},"base":"EE_X10_PULSE_TIME"},
+{"from":-1,"key":"EE_X10_WHEN_AWAY","label":"By Arm Away","addr":544,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE"},"base":"EE_X10_WHEN_AWAY"},
+{"from":-1,"key":"EE_X10_WHEN_HOME","label":"By Arm Home","addr":560,"base":"EE_X10_WHEN_HOME"},
+{"from":-1,"key":"EE_X10_WHEN_DISARM","label":"By Disarm","addr":576,"base":"EE_X10_WHEN_DISARM"},
+{"from":-1,"key":"EE_X10_WHEN_DELAY","label":"By Delay","addr":592,"base":"EE_X10_WHEN_DELAY"},
+{"from":-1,"key":"EE_X10_WHEN_MEMORY","label":"By ALARM","addr":608,"base":"EE_X10_WHEN_MEMORY"},
+{"from":-1,"key":"EE_X10_BY_KEYFOB_T","label":"By Keyfob","addr":624,"options":{"0":"disable","1":"turn ON","2":"turn OFF","3":"activate PULSE","4":"toggle"},"base":"EE_X10_BY_KEYFOB_T"},
+{"from":-1,"key":"EE_X10_BY_ZONE_A","label":"PGM Behaviour By Zone A","addr":640,"base":"EE_X10_BY_ZONE_A"},
+{"from":-1,"key":"EE_X10_BY_ZONE_B","label":"PGM Behaviour By Zone B","addr":656,"base":"EE_X10_BY_ZONE_B"},
+{"from":-1,"key":"EE_X10_BY_ZONE_C","label":"PGM Behaviour By Zone C","addr":672,"base":"EE_X10_BY_ZONE_C"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_A","label":"Zone A","addr":697,"options":null,"min":0,"max":64,"default":"0","base":"EE_X10_ACT_BY_ZONES_A"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_B","label":"Zone B","addr":698,"base":"EE_X10_ACT_BY_ZONES_B"},
+{"from":-1,"key":"EE_X10_ACT_BY_ZONES_C","label":"Zone C","addr":699,"base":"EE_X10_ACT_BY_ZONES_C"},
+{"from":-1,"key":"EE_FLAGS4_PGM_BY_LINE_FAILER","label":"PGM by Line Fail","type":"BITS","addr":2831,"bits":1,"bitoff":2,"options":{"0":"by line fail NO","1":"by line failYES"},"min":null,"max":null,"default":null,"base":"EE_FLAGS4_PGM_BY_LINE_FAILER"},
+{"from":-1,"key":"EE_PGM_BY_EXT_SIREN","label":"PGM: by OTHER","type":"BYTE","addr":2815,"bits":8,"bitoff":0,"options":{"0":"disable","1":"ON  by SIREN","2":"ON  by STROBE","3":"ON by COMM FAIL"},"base":"EE_PGM_BY_EXT_SIREN"}
+]],
+[3891,[
+{"from":"EE_KEYPADS_BACKLIGHT+0"}
+]],
+[3908,[
+{"from":"EE_KEYPADS_BACKLIGHT+1"}
+]],
+[3925,[
+{"from":"EE_KEYPADS_BACKLIGHT+2"}
+]],
+[3942,[
+{"from":"EE_KEYPADS_BACKLIGHT+3"}
+]],
+[3959,[
+{"from":"EE_KEYPADS_BACKLIGHT+4"}
+]],
+[3976,[
+{"from":"EE_KEYPADS_BACKLIGHT+5"}
+]],
+[3993,[
+{"from":"EE_KEYPADS_BACKLIGHT+6"}
+]],
+[4010,[
+{"from":"EE_KEYPADS_BACKLIGHT+7"}
+]],
+[4027,[
+{"from":"EE_KEYPADS_BACKLIGHT+8"}
+]],
+[4044,[
+{"from":"EE_KEYPADS_BACKLIGHT+9"}
+]],
+[4061,[
+{"from":"EE_KEYPADS_BACKLIGHT+10"}
+]],
+[4078,[
+{"from":"EE_KEYPADS_BACKLIGHT+11"}
+]],
+[4095,[
+{"from":"EE_KEYPADS_BACKLIGHT+12"}
+]],
+[4112,[
+{"from":"EE_KEYPADS_BACKLIGHT+13"}
+]],
+[4129,[
+{"from":"EE_KEYPADS_BACKLIGHT+14"}
+]],
+[4146,[
+{"from":"EE_KEYPADS_BACKLIGHT+15"}
+]],
+[4163,[
+{"from":"EE_KEYPADS_BACKLIGHT+16"}
+]],
+[4180,[
+{"from":"EE_KEYPADS_BACKLIGHT+17"}
+]],
+[4197,[
+{"from":"EE_KEYPADS_BACKLIGHT+18"}
+]],
+[4214,[
+{"from":"EE_KEYPADS_BACKLIGHT+19"}
+]],
+[4231,[
+{"from":"EE_KEYPADS_BACKLIGHT+20"}
+]],
+[4248,[
+{"from":"EE_KEYPADS_BACKLIGHT+21"}
+]],
+[4265,[
+{"from":"EE_KEYPADS_BACKLIGHT+22"}
+]],
+[4282,[
+{"from":"EE_KEYPADS_BACKLIGHT+23"}
+]],
+[4299,[
+{"from":"EE_KEYPADS_BACKLIGHT+24"}
+]],
+[4316,[
+{"from":"EE_KEYPADS_BACKLIGHT+25"}
+]],
+[4333,[
+{"from":"EE_KEYPADS_BACKLIGHT+26"}
+]],
+[4350,[
+{"from":"EE_KEYPADS_BACKLIGHT+27"}
+]],
+[4367,[
+{"from":"EE_KEYPADS_BACKLIGHT+28"}
+]],
+[4384,[
+{"from":"EE_KEYPADS_BACKLIGHT+29"}
+]],
+[4401,[
+{"from":"EE_KEYPADS_BACKLIGHT+30"}
+]],
+[4418,[
+{"from":"EE_KEYPADS_BACKLIGHT+31"}
+]]
+]}

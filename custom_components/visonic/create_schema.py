@@ -32,6 +32,24 @@ from .const import (
     CONF_ARM_CODE_AUTO_KEYPAD_ENTITY,
     CONF_ARM_HOME_ENABLED,
     CONF_ARM_NIGHT_ENABLED,
+    CONF_CLOUD_UPLINK,
+    CONF_CLOUD_UPLINK_AES_KEY,
+    CONF_CLOUD_UPLINK_ALLOW_ARM,
+    CONF_CLOUD_UPLINK_ALLOW_DOWNLOAD,
+    CONF_CLOUD_UPLINK_ALLOW_WRITE,
+    CONF_CLOUD_UPLINK_BACKOFF,
+    CONF_CLOUD_UPLINK_BACKOFF_MAX,
+    CONF_CLOUD_UPLINK_ENCRYPTION,
+    CONF_CLOUD_UPLINK_HOST,
+    CONF_CLOUD_UPLINK_IMAGES,
+    CONF_CLOUD_UPLINK_KEEPALIVE,
+    CONF_CLOUD_UPLINK_MAX_WINDOW,
+    CONF_CLOUD_UPLINK_PANEL_ID,
+    CONF_CLOUD_UPLINK_PORT,
+    CONF_CLOUD_UPLINK_START_ID,
+    CONF_CLOUD_UPLINK_UPDATE_URL,
+    CONF_CLOUD_UPLINK_WINDOW,
+    CONF_PANEL_CONFIG,
     CONF_DOWNLOAD_CODE,
     CONF_EMULATION_MODE,
     CONF_ENABLE_KEYPAD_ALARM_ENTITY,
@@ -59,6 +77,8 @@ from .const import (
     CONF_SIREN_SOUNDING,
     CONF_USER_CODE_SLOT,
     DEFAULT_CLOUD_SCAN_INTERVAL,
+    DEFAULT_CLOUD_UPLINK_HOST,
+    DEFAULT_CLOUD_UPLINK_PORT,
     DEFAULT_DEVICE_HOST,
     DEFAULT_DEVICE_PORT,
     DEFAULT_IMAGE_MEDIA_PATH,
@@ -72,6 +92,8 @@ from .const import (
     FORM_PARAM13,
     FORM_PARAM14,
     FORM_PARAM15,
+    FORM_PARAM16,
+    FORM_PARAM17,
     FORM_POWERLINK,
     FORM_SERIAL,
 )
@@ -108,6 +130,13 @@ FormItems: dict[str, list[str]] = {
     FORM_PARAM13: [CONF_LOG_EVENT, CONF_LOG_DONE, CONF_LOG_REVERSE, CONF_LOG_CSV_TITLE, CONF_LOG_XML_FN, CONF_LOG_CSV_FN, CONF_LOG_MAX_ENTRIES],
     FORM_PARAM14: [CONF_SIREN_SOUNDING, CONF_ALARM_NOTIFICATIONS],
     FORM_PARAM15: [CONF_IMAGE_MEDIA_PATH, CONF_IMAGE_SINGLE_FRAME],
+    # PowerLink 3.1 cloud uplink, only offered for ethernet connections
+    FORM_PARAM16: [CONF_CLOUD_UPLINK, CONF_CLOUD_UPLINK_PANEL_ID, CONF_CLOUD_UPLINK_HOST, CONF_CLOUD_UPLINK_PORT, CONF_CLOUD_UPLINK_UPDATE_URL,
+                   CONF_CLOUD_UPLINK_ALLOW_DOWNLOAD, CONF_CLOUD_UPLINK_ALLOW_WRITE, CONF_CLOUD_UPLINK_ALLOW_ARM, CONF_CLOUD_UPLINK_IMAGES,
+                   CONF_CLOUD_UPLINK_KEEPALIVE, CONF_CLOUD_UPLINK_START_ID, CONF_CLOUD_UPLINK_BACKOFF, CONF_CLOUD_UPLINK_BACKOFF_MAX,
+                   CONF_CLOUD_UPLINK_WINDOW, CONF_CLOUD_UPLINK_MAX_WINDOW, CONF_CLOUD_UPLINK_ENCRYPTION, CONF_CLOUD_UPLINK_AES_KEY],
+    # Panel configuration (installer settings, enrol, remove), only offered for ethernet connections
+    FORM_PARAM17: [CONF_PANEL_CONFIG],
 }
 
 # fmt: on
@@ -139,6 +168,21 @@ def opt(key: str, *, default: Any):
     if default is PROBATIO_UNDEFINED:
         return pro.Optional(key)
     return pro.Optional(key, default=default)
+
+def opt_cleared(key: str, *, default: Any):  # noqa: ARG001
+    """Optional without a schema default, so a field the user clears stays cleared.
+
+    The form still shows the current value, as a suggested value.
+    """
+    return pro.Optional(key)
+
+def _number_box(minimum: float, maximum: float, step: float = 1) -> selector.NumberSelector:
+    """A number entry box."""
+    return selector.NumberSelector(
+        selector.NumberSelectorConfig(
+            min=minimum, max=maximum, step=step, mode=selector.NumberSelectorMode.BOX
+        )
+    )
 
 def build_config_items() -> dict[str, ConfigItem]:
     """Build the config_item dictionary."""
@@ -393,6 +437,30 @@ def build_config_items() -> dict[str, ConfigItem]:
             marker=opt,
             validator=bool,
             default=False,
+        ),
+        CONF_CLOUD_UPLINK: ConfigItem(marker=opt, validator=bool, default=False),
+        CONF_CLOUD_UPLINK_PANEL_ID: ConfigItem(marker=opt_cleared, validator=str, default=""),
+        CONF_CLOUD_UPLINK_HOST: ConfigItem(marker=opt, validator=str, default=DEFAULT_CLOUD_UPLINK_HOST),
+        CONF_CLOUD_UPLINK_PORT: ConfigItem(marker=opt, validator=_number_box(1, 65535), default=DEFAULT_CLOUD_UPLINK_PORT),
+        CONF_CLOUD_UPLINK_UPDATE_URL: ConfigItem(marker=opt_cleared, validator=str, default=""),
+        CONF_CLOUD_UPLINK_ALLOW_DOWNLOAD: ConfigItem(marker=opt, validator=bool, default=True),
+        CONF_CLOUD_UPLINK_ALLOW_WRITE: ConfigItem(marker=opt, validator=bool, default=False),
+        CONF_CLOUD_UPLINK_ALLOW_ARM: ConfigItem(marker=opt, validator=bool, default=False),
+        CONF_CLOUD_UPLINK_IMAGES: ConfigItem(marker=opt, validator=bool, default=True),
+        CONF_CLOUD_UPLINK_KEEPALIVE: ConfigItem(marker=opt, validator=_number_box(0, 3600), default=0),
+        CONF_CLOUD_UPLINK_START_ID: ConfigItem(marker=opt, validator=_number_box(1, 9999), default=6000),
+        CONF_CLOUD_UPLINK_BACKOFF: ConfigItem(marker=opt, validator=_number_box(1, 3600), default=5),
+        CONF_CLOUD_UPLINK_BACKOFF_MAX: ConfigItem(marker=opt, validator=_number_box(1, 3600), default=300),
+        CONF_CLOUD_UPLINK_WINDOW: ConfigItem(marker=opt, validator=_number_box(0.5, 120, 0.5), default=10),
+        CONF_CLOUD_UPLINK_MAX_WINDOW: ConfigItem(marker=opt, validator=_number_box(0.5, 600, 0.5), default=30),
+        CONF_CLOUD_UPLINK_ENCRYPTION: ConfigItem(marker=opt, validator=bool, default=False),
+        CONF_PANEL_CONFIG: ConfigItem(marker=opt, validator=bool, default=False),
+        CONF_CLOUD_UPLINK_AES_KEY: ConfigItem(
+            marker=opt_cleared,
+            validator=selector.TextSelector(
+                selector.TextSelectorConfig(type=selector.TextSelectorType.PASSWORD)
+            ),
+            default="",
         ),
     }
 

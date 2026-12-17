@@ -1,0 +1,14 @@
+{"extends":"pmax_7_129","panel_type":7,"revision":128,"source":"PowerMaster-10 type 7 revision 128","title":"PM10 ver 18.0xx Rev2",
+"change":[
+[["EE_FORCE_HOME_NETWORK"],{"options":{"0":"modem roam enable","1":"roam disable","2":"manual roam en","3":"lock network"}}]
+],
+"add":[
+[1377,[
+{"from":-1,"key":"EE_REQUEST_OPERATOR","label":"REQUEST OPERATOR","type":"PIN","addr":2178,"bits":24,"options":null,"default":"ffffff","sensitive":true,"base":"EE_REQUEST_OPERATOR"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_1","label":"OPERATOR #1","path":["COMMUNICATION SETTINGS","GSM/GPRS/SMS","OP. BLACK LIST"],"addr":2181,"base":"EE_BLACK_OPERATOR_1"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_2","label":"OPERATOR #2","addr":2184,"base":"EE_BLACK_OPERATOR_2"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_3","label":"OPERATOR #3","addr":2187,"base":"EE_BLACK_OPERATOR_3"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_4","label":"OPERATOR #4","addr":2190,"base":"EE_BLACK_OPERATOR_4"},
+{"from":-1,"key":"EE_BLACK_OPERATOR_5","label":"OPERATOR #5","addr":2193,"base":"EE_BLACK_OPERATOR_5"}
+]]
+]}

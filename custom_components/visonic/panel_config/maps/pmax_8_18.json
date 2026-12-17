@@ -1,0 +1,30 @@
+{"extends":"pmax_8_6","panel_type":8,"revision":18,"source":"PowerMaster-30 type 8 revision 18","title":"PowerMaster-30 type 8 revision 18",
+"remove":[
+"EE_CODE_VERSION",
+"EE_CONFIRM_ALARM_TIME",
+"EE_NO_ARM_FOR_LONG_TIME"
+],
+"change":[
+[["EE_ZONE_CHIME+0","EE_ZONE_CHIME+1","EE_ZONE_CHIME+2","EE_ZONE_CHIME+3","EE_ZONE_CHIME+4","EE_ZONE_CHIME+5","EE_ZONE_CHIME+6","EE_ZONE_CHIME+7","EE_ZONE_CHIME+8","EE_ZONE_CHIME+9","EE_ZONE_CHIME+10","EE_ZONE_CHIME+11","EE_ZONE_CHIME+12","EE_ZONE_CHIME+13","EE_ZONE_CHIME+14","EE_ZONE_CHIME+15","EE_ZONE_CHIME+16","EE_ZONE_CHIME+17","EE_ZONE_CHIME+18","EE_ZONE_CHIME+19","EE_ZONE_CHIME+20","EE_ZONE_CHIME+21","EE_ZONE_CHIME+22","EE_ZONE_CHIME+23","EE_ZONE_CHIME+24","EE_ZONE_CHIME+25","EE_ZONE_CHIME+26","EE_ZONE_CHIME+27","EE_ZONE_CHIME+28","EE_ZONE_CHIME+29","EE_ZONE_CHIME+30","EE_ZONE_CHIME+31","EE_ZONE_CHIME+32","EE_ZONE_CHIME+33","EE_ZONE_CHIME+34","EE_ZONE_CHIME+35","EE_ZONE_CHIME+36","EE_ZONE_CHIME+37","EE_ZONE_CHIME+38","EE_ZONE_CHIME+39","EE_ZONE_CHIME+40","EE_ZONE_CHIME+41","EE_ZONE_CHIME+42","EE_ZONE_CHIME+43","EE_ZONE_CHIME+44","EE_ZONE_CHIME+45","EE_ZONE_CHIME+46","EE_ZONE_CHIME+47","EE_ZONE_CHIME+48","EE_ZONE_CHIME+49","EE_ZONE_CHIME+50","EE_ZONE_CHIME+51","EE_ZONE_CHIME+52","EE_ZONE_CHIME+53","EE_ZONE_CHIME+54","EE_ZONE_CHIME+55","EE_ZONE_CHIME+56","EE_ZONE_CHIME+57","EE_ZONE_CHIME+58","EE_ZONE_CHIME+59","EE_ZONE_CHIME+60","EE_ZONE_CHIME+61","EE_ZONE_CHIME+62","EE_ZONE_CHIME+63"],{"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"}}],
+[["EE_RESET_OPTION"],{"label":"Alarm Reset","options":{"0":"by user","1":"by engineer"}}],
+[["EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"default":null}],
+[["EE_PRIVATE_REPORT"],{"options":{"15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl","0":"disable report"}}],
+[["EE_CAMERAS_IN_FIRE"],{"path":["COMMUNICATION SETTINGS","Motion Camera"]}],
+[["EE_X10_ACT_BY_ZONES_A","EE_X10_ACT_BY_ZONES_B","EE_X10_ACT_BY_ZONES_C"],{"max":64}]
+],
+"add":[
+[2058,[
+{"from":"EE_CONFIRM_ALARM_TIME"}
+]],
+[2087,[
+{"from":-1,"key":"EE_ABOTR_FIRE_TIME","label":"Abort Fire Time","addr":481,"options":{"0":"0 seconds","30":"30 seconds","60":"60 seconds","90":"90 seconds"},"base":"EE_ABOTR_FIRE_TIME"}
+]],
+[2103,[
+{"from":-1,"key":"EE_FLAGS9","label":"Transfer Protocol","type":"BITS","addr":285,"bits":1,"bitoff":3,"options":{"0":"TCP","1":"UDP"},"base":"EE_FLAGS9"},
+{"from":-1,"key":"EE_COMM_FLAGS","label":"GPRS Always ON","type":"BYTE","addr":1003,"bits":8,"bitoff":0,"options":{"0":"Disable","2":"Enable"},"show":false,"base":"EE_COMM_FLAGS"}
+]],
+[2125,[
+{"from":-1,"key":"EE_CHANGE_24_HOURS_TYPE","label":"24H Report","type":"BYTE","addr":389,"bits":8,"options":{"0":"both as burglary","1":"silent as panic","2":"audible as panic","3":"both as panic"},"show":false,"base":"EE_CHANGE_24_HOURS_TYPE"},
+{"from":"EE_NO_ARM_FOR_LONG_TIME"}
+]]
+]}

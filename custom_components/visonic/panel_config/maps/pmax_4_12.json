@@ -1,0 +1,14 @@
+{"extends":"pmax_4_66","panel_type":4,"revision":12,"source":"PowerMax Pro Part type 4 revision 12","title":"PowerMax Pro Part type 4 revision 12",
+"remove":[
+"EE_COMM_FLAGS",
+"EE_SMS_REPORT"
+],
+"change":[
+[["EE_GSM_AUTO_TEST"],{"label":"GSM Auto Test"}],
+[["PP_INSTALLER_DOWNLOAD_CODE"],{"label":"Installer Code"}]
+],
+"add":[
+[281,[
+{"from":-1,"key":"EE_USER_PERMIT","label":"User Permit","path":["PANEL DEFINITION"],"addr":276,"bits":8,"bitoff":0,"options":{"0":"Disable","1":"Enable"},"show_if":[],"base":"EE_USER_PERMIT"}
+]]
+]}

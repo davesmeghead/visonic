@@ -1,0 +1,16 @@
+{"extends":"pmax_6_79","panel_type":6,"revision":59,"source":"PowerMax Express type 6 revision 59","title":"PowerMax Express type 6 revision 59",
+"remove":[
+"EE_LAN_RPRT_RETRY",
+"EE_PGM_BY_EXT_SIREN"
+],
+"change":[
+[["EE_KEYFOBE_4PB","EE_KFB_AUX2_FUNC"],{"options":{"2":"instant","3":"skip exit delay","4":"PGM"}}]
+],
+"add":[
+[307,[
+{"from":-1,"key":"EE_CHANGE_24_HOURS_TYPE","label":"Report 24 hours zones","addr":389,"options":{"0":"both original","2":"audibl as panic","1":"silent as panic","3":"both as panic"},"default":"0","base":"EE_CHANGE_24_HOURS_TYPE"}
+]],
+[351,[
+{"from":-1,"key":"EE_VOICE_OPTIONS","label":"Set Voice Option","path":["USER SETTINGS"],"type":"BYTE","addr":763,"bits":8,"options":{"1":"enable prompts","0":"disable prompts"},"default":null,"show":false,"base":"EE_VOICE_OPTIONS"}
+]]
+]}

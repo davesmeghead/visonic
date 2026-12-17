@@ -1,0 +1,54 @@
+{"extends":"pmax_5_80","panel_type":5,"revision":70,"source":"PowerMax Complete Part type 5 revision 70","title":"PowerMax Complete Part type 5 revision 70",
+"remove":[
+"EE_RESET_OPTION",
+"EE_CHANGE_24_HOURS_TYPE",
+"EE_ASU_1_DEF_PARAMS_TAMPER_TYPE ",
+"EE_ASU_1_DEF_PARAMS_SCREEN_SAVER",
+"EE_ASU_1_DEF_PARAMS_AC_FAILURE",
+"EE_ASU_1_DEF_PARAMS_SUPERVISION",
+"EE_ASU_1_DEF_PARAMS_EXIT_ENTRY_BEEPS",
+"EE_ASU_1_DEF_PARAMS_SOUNDER_VOLUME",
+"EE_ASU_1_DEF_PARAMS_SHOW_MEM_TRBL",
+"EE_ASU_2_DEF_PARAMS_TAMPER_TYPE ",
+"EE_ASU_2_DEF_PARAMS_SCREEN_SAVER",
+"EE_ASU_2_DEF_PARAMS_AC_FAILURE",
+"EE_ASU_2_DEF_PARAMS_SUPERVISION",
+"EE_ASU_2_DEF_PARAMS_EXIT_ENTRY_BEEPS",
+"EE_ASU_2_DEF_PARAMS_SOUNDER_VOLUME",
+"EE_ASU_2_DEF_PARAMS_SHOW_MEM_TRBL"
+],
+"change":[
+[["EE_ZONE_ID_CHIME+0","EE_ZONE_ID_CHIME+4","EE_ZONE_ID_CHIME+8","EE_ZONE_ID_CHIME+12","EE_ZONE_ID_CHIME+16","EE_ZONE_ID_CHIME+20","EE_ZONE_ID_CHIME+24","EE_ZONE_ID_CHIME+28","EE_ZONE_ID_CHIME+32","EE_ZONE_ID_CHIME+36","EE_ZONE_ID_CHIME+40","EE_ZONE_ID_CHIME+44","EE_ZONE_ID_CHIME+48","EE_ZONE_ID_CHIME+52","EE_ZONE_ID_CHIME+56","EE_ZONE_ID_CHIME+60","EE_ZONE_ID_CHIME+64","EE_ZONE_ID_CHIME+68","EE_ZONE_ID_CHIME+72","EE_ZONE_ID_CHIME+76","EE_ZONE_ID_CHIME+80","EE_ZONE_ID_CHIME+84","EE_ZONE_ID_CHIME+88","EE_ZONE_ID_CHIME+92","EE_ZONE_ID_CHIME+96","EE_ZONE_ID_CHIME+100","EE_ZONE_ID_CHIME+104","EE_ZONE_ID_CHIME+108","EE_ZONE_ID_CHIME+112"],{"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"}}],
+[["EE_FLAGS6_EXIT_MODE","EE_CONFIRM_ALARM_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM","EE_VOICE_OPTIONS"],{"show":true}],
+[["EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"options":{"1":"enable  beeps","2":"off when home","0":"disable beeps","3":"OFF exit home"}}],
+[["EE_COMM_FLAGS"],{"type":"BYTE","bits":8,"bitoff":0,"options":{"0":"always ON","2":"off on timeout"}}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","1":"PSTN   broadband","2":"PSTN   cellular","3":"broadband   cellular"}}],
+[["EE_PRIVATE_REPORT"],{"options":{"0":"disable report","15":"all","7":"all (-op/cl)","13":"all (-alerts)","1":"alarms","2":"alerts","8":"op/cl"}}],
+[["EE_X10_ACT_BY_ZONES_A","EE_X10_ACT_BY_ZONES_B","EE_X10_ACT_BY_ZONES_C"],{"max":30}],
+[["PP_X10_START_HOUR_MIN","PP_X10_STOP_HOUR_MIN"],{"path":["Define Outputs","PGM General Definition","Lockout Time"]}]
+],
+"add":[
+[235,[
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+0","label":"Partition 1","path":["ZONE DEFINITION","Zone No. 30","Zone Partition"],"type":"BITS","addr":814,"bits":1,"options":{"0":"Disable","1":"Enable"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_ZONES_ENROLLED_PARTITON+0","device":{"kind":"zone","number":30}},
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+1","label":"Partition 2","bitoff":1,"base":"EE_ZONES_ENROLLED_PARTITON+1"},
+{"from":-1,"key":"EE_ZONES_ENROLLED_PARTITON+29+2","label":"Partition 3","bitoff":2,"base":"EE_ZONES_ENROLLED_PARTITON+2"},
+{"from":-1,"key":"EE_ZONE_DESCRIPT+29","label":"Location","path":["ZONE DEFINITION","Zone No. 30"],"type":"BYTE","addr":2909,"bits":8,"bitoff":0,"options":{"12":"Front door","0":"Attic","1":"Back door","2":"Basement","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Closet","7":"Den","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","13":"Garage","14":"Garage door","15":"Guest room","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Office","23":"Upstairs","24":"Utility room","25":"Yard","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5"},"show_if":[],"base":"EE_ZONE_DESCRIPT"},
+{"from":-1,"key":"EE_ZONE_ID_ENROLL_ID+116","label":"Enrolled ID","type":"BYTES","addr":2420,"bits":24,"options":null,"default":"0","base":"EE_ZONE_ID_ENROLL_ID"},
+{"from":-1,"key":"EE_ZONE_ID_CHIME+116","label":"Chime","type":"BITS","addr":2423,"bits":2,"bitoff":4,"options":{"0":"chime OFF","1":"melody-chime","2":"zone name-chime"},"default":null,"base":"EE_ZONE_ID_CHIME"},
+{"from":-1,"key":"EE_ZONE_ID_ENROLL+116","label":"Enroll","bits":1,"bitoff":6,"options":null,"default":"0","base":"EE_ZONE_ID_ENROLL"},
+{"from":-1,"key":"EE_ZONE_ID_TYPE+116","label":"Zone Type","type":"BYTE","addr":2521,"bits":8,"bitoff":0,"options":{"4":"4. Delay 1","6":"1. Inter-Follow","7":"2. Perimeter","8":"3. Perim-Follow","5":"5. Delay 2","9":"6. 24h silent","10":"7. 24h audible","11":"8. Fire","0":"9. Non-alarm","1":"10.Emergency","3":"11.Gas","2":"12.Flood","12":"13.Interior","14":"14.Temperature","13":"15.Home Delay","17":"18.Outdoor"},"default":null,"base":"EE_ZONE_ID_TYPE"}
+]],
+[277,[
+{"from":-1,"key":"EE_BATTERY_CHARGE_CURRENT","label":"Current Battery Charge","addr":279,"options":{"0":"7.2V","1":"9.6V"},"base":"EE_BATTERY_CHARGE_CURRENT"}
+]],
+[281,[
+{"from":"EE_RESET_OPTION"}
+]],
+[342,[
+{"from":-1,"key":"EE_FLAGS7_TWO_WAY_VOICE","label":"Voice <  --   > Private","type":"BITS","addr":283,"bits":1,"bitoff":6,"options":{"0":"disable two-way","1":"enable two-way"},"base":"EE_FLAGS7_TWO_WAY_VOICE"}
+]],
+[365,[
+{"from":-1,"key":"EE_FLAGS7_STROB_OR_INTSIR","label":"Define INT/Strobe","path":["Define Outputs","INT/Strobe Define"],"type":"BITS","addr":283,"bits":1,"bitoff":1,"options":{"0":"internal siren","1":"strobe"},"default":null,"base":"EE_FLAGS7_STROB_OR_INTSIR"},
+{"from":-1,"key":"EE_VOICE_BOX","label":"Voice Box Mode","path":["Define Voice"],"type":"BYTE","addr":476,"bits":8,"bitoff":0,"options":{"1":"NO VOICE BOX","2":"VOICE BOX ONLY","3":"VOICE BOX MIXED"},"base":"EE_VOICE_BOX"}
+]]
+]}

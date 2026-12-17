@@ -1,0 +1,173 @@
+{"extends":"pmax_7_53","panel_type":7,"revision":57,"source":"PowerMaster-10 type 7 revision 57","title":"PowerMaster-10 type 7 revision 57",
+"remove":[
+"PP_INSTALLER_CODE",
+"PP_G_CODE_1",
+"EE_SMOKE_FAST_MISS_ENAB",
+"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION",
+"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE",
+"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM",
+"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC",
+"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM",
+"EE_BS8243_ENTRY_DLY_1",
+"EE_BS8243_ENTRY_DLY_2",
+"EE_BS8243_ABORT_TIME",
+"EE_BS8243_ALARM_CANCEL_TIME",
+"EE_BS8243_ABORT_TIME#2",
+"EE_BS8243_ALARM_CANCEL_TIME#2",
+"EE_NO_ARM_FOR_LONG_TIME",
+"EE_FILM_REPORT_CHANNEL",
+"PP_INSTALLER_DOWNLOAD_CODE"
+],
+"change":[
+[["EE_ZONE_DESCRIPT+0","EE_ZONE_DESCRIPT+1","EE_ZONE_DESCRIPT+2","EE_ZONE_DESCRIPT+3","EE_ZONE_DESCRIPT+4","EE_ZONE_DESCRIPT+5","EE_ZONE_DESCRIPT+6","EE_ZONE_DESCRIPT+7","EE_ZONE_DESCRIPT+8","EE_ZONE_DESCRIPT+9","EE_ZONE_DESCRIPT+10","EE_ZONE_DESCRIPT+11","EE_ZONE_DESCRIPT+12","EE_ZONE_DESCRIPT+13","EE_ZONE_DESCRIPT+14","EE_ZONE_DESCRIPT+15","EE_ZONE_DESCRIPT+16","EE_ZONE_DESCRIPT+17","EE_ZONE_DESCRIPT+18","EE_ZONE_DESCRIPT+19","EE_ZONE_DESCRIPT+20","EE_ZONE_DESCRIPT+21","EE_ZONE_DESCRIPT+22","EE_ZONE_DESCRIPT+23","EE_ZONE_DESCRIPT+24","EE_ZONE_DESCRIPT+25","EE_ZONE_DESCRIPT+26","EE_ZONE_DESCRIPT+27","EE_ZONE_DESCRIPT+28","EE_ZONE_DESCRIPT+29"],{"options":{"0":"Loft","1":"Back door","2":"Cellar","3":"Bathroom","4":"Bedroom","5":"Child room","6":"Conservatory","7":"Play room","8":"Dining room","9":"Downstairs","10":"Emergency","11":"Fire","12":"Front door","13":"Garage","14":"Garage door","15":"Office","16":"Hall","17":"Kitchen","18":"Laundry room","19":"Living room","20":"Master bath","21":"Master Bdrm","22":"Study","23":"Upstairs","24":"Utility room","25":"Garden","26":"Custom 1","27":"Custom 2","28":"Custom 3","29":"Custom 4","30":"Custom 5","31":"Not installed"}}],
+[["EE_ZONE_TYPE+0","EE_ZONE_TYPE+1","EE_ZONE_TYPE+2","EE_ZONE_TYPE+3","EE_ZONE_TYPE+4","EE_ZONE_TYPE+5","EE_ZONE_TYPE+6","EE_ZONE_TYPE+7","EE_ZONE_TYPE+8","EE_ZONE_TYPE+9","EE_ZONE_TYPE+10","EE_ZONE_TYPE+11","EE_ZONE_TYPE+12","EE_ZONE_TYPE+13","EE_ZONE_TYPE+14","EE_ZONE_TYPE+15","EE_ZONE_TYPE+16","EE_ZONE_TYPE+17","EE_ZONE_TYPE+18","EE_ZONE_TYPE+19","EE_ZONE_TYPE+20","EE_ZONE_TYPE+21","EE_ZONE_TYPE+22","EE_ZONE_TYPE+23","EE_ZONE_TYPE+24","EE_ZONE_TYPE+25","EE_ZONE_TYPE+26","EE_ZONE_TYPE+27","EE_ZONE_TYPE+28","EE_ZONE_TYPE+29","EE_REP_PRIORITY_METHOD_1","EE_REP_PRIORITY_METHOD_2","EE_REP_PRIORITY_METHOD_3"],{}],
+[["EE_DETECTOR_SHOCK_ALARM_LED+0","EE_DETECTOR_SHOCK_ALARM_LED+1","EE_DETECTOR_SHOCK_ALARM_LED+2","EE_DETECTOR_SHOCK_ALARM_LED+3","EE_DETECTOR_SHOCK_ALARM_LED+4","EE_DETECTOR_SHOCK_ALARM_LED+5","EE_DETECTOR_SHOCK_ALARM_LED+6","EE_DETECTOR_SHOCK_ALARM_LED+7","EE_DETECTOR_SHOCK_ALARM_LED+8","EE_DETECTOR_SHOCK_ALARM_LED+9","EE_DETECTOR_SHOCK_ALARM_LED+10","EE_DETECTOR_SHOCK_ALARM_LED+11","EE_DETECTOR_SHOCK_ALARM_LED+12","EE_DETECTOR_SHOCK_ALARM_LED+13","EE_DETECTOR_SHOCK_ALARM_LED+14","EE_DETECTOR_SHOCK_ALARM_LED+15","EE_DETECTOR_SHOCK_ALARM_LED+16","EE_DETECTOR_SHOCK_ALARM_LED+17","EE_DETECTOR_SHOCK_ALARM_LED+18","EE_DETECTOR_SHOCK_ALARM_LED+19","EE_DETECTOR_SHOCK_ALARM_LED+20","EE_DETECTOR_SHOCK_ALARM_LED+21","EE_DETECTOR_SHOCK_ALARM_LED+22","EE_DETECTOR_SHOCK_ALARM_LED+23","EE_DETECTOR_SHOCK_ALARM_LED+24","EE_DETECTOR_SHOCK_ALARM_LED+25","EE_DETECTOR_SHOCK_ALARM_LED+26","EE_DETECTOR_SHOCK_ALARM_LED+27","EE_DETECTOR_SHOCK_ALARM_LED+28","EE_DETECTOR_SHOCK_ALARM_LED+29"],{"label":"alarm led"}],
+[["EE_DETECTOR_SHOCK_REED_SW+0"],{"show_if":[["EE_ZONE_SUBTYPE+0",52],["EE_ZONE_SUBTYPE+0",53],["EE_ZONE_SUBTYPE+0",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+1"],{"show_if":[["EE_ZONE_SUBTYPE+10",52],["EE_ZONE_SUBTYPE+10",53],["EE_ZONE_SUBTYPE+10",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+2"],{"show_if":[["EE_ZONE_SUBTYPE+20",52],["EE_ZONE_SUBTYPE+20",53],["EE_ZONE_SUBTYPE+20",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+3"],{"show_if":[["EE_ZONE_SUBTYPE+30",52],["EE_ZONE_SUBTYPE+30",53],["EE_ZONE_SUBTYPE+30",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+4"],{"show_if":[["EE_ZONE_SUBTYPE+40",52],["EE_ZONE_SUBTYPE+40",53],["EE_ZONE_SUBTYPE+40",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+5"],{"show_if":[["EE_ZONE_SUBTYPE+50",52],["EE_ZONE_SUBTYPE+50",53],["EE_ZONE_SUBTYPE+50",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+6"],{"show_if":[["EE_ZONE_SUBTYPE+60",52],["EE_ZONE_SUBTYPE+60",53],["EE_ZONE_SUBTYPE+60",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+7"],{"show_if":[["EE_ZONE_SUBTYPE+70",52],["EE_ZONE_SUBTYPE+70",53],["EE_ZONE_SUBTYPE+70",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+8"],{"show_if":[["EE_ZONE_SUBTYPE+80",52],["EE_ZONE_SUBTYPE+80",53],["EE_ZONE_SUBTYPE+80",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+9"],{"show_if":[["EE_ZONE_SUBTYPE+90",52],["EE_ZONE_SUBTYPE+90",53],["EE_ZONE_SUBTYPE+90",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+10"],{"show_if":[["EE_ZONE_SUBTYPE+100",52],["EE_ZONE_SUBTYPE+100",53],["EE_ZONE_SUBTYPE+100",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+11"],{"show_if":[["EE_ZONE_SUBTYPE+110",52],["EE_ZONE_SUBTYPE+110",53],["EE_ZONE_SUBTYPE+110",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+12"],{"show_if":[["EE_ZONE_SUBTYPE+120",52],["EE_ZONE_SUBTYPE+120",53],["EE_ZONE_SUBTYPE+120",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+13"],{"show_if":[["EE_ZONE_SUBTYPE+130",52],["EE_ZONE_SUBTYPE+130",53],["EE_ZONE_SUBTYPE+130",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+14"],{"show_if":[["EE_ZONE_SUBTYPE+140",52],["EE_ZONE_SUBTYPE+140",53],["EE_ZONE_SUBTYPE+140",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+15"],{"show_if":[["EE_ZONE_SUBTYPE+150",52],["EE_ZONE_SUBTYPE+150",53],["EE_ZONE_SUBTYPE+150",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+16"],{"show_if":[["EE_ZONE_SUBTYPE+160",52],["EE_ZONE_SUBTYPE+160",53],["EE_ZONE_SUBTYPE+160",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+17"],{"show_if":[["EE_ZONE_SUBTYPE+170",52],["EE_ZONE_SUBTYPE+170",53],["EE_ZONE_SUBTYPE+170",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+18"],{"show_if":[["EE_ZONE_SUBTYPE+180",52],["EE_ZONE_SUBTYPE+180",53],["EE_ZONE_SUBTYPE+180",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+19"],{"show_if":[["EE_ZONE_SUBTYPE+190",52],["EE_ZONE_SUBTYPE+190",53],["EE_ZONE_SUBTYPE+190",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+20"],{"show_if":[["EE_ZONE_SUBTYPE+200",52],["EE_ZONE_SUBTYPE+200",53],["EE_ZONE_SUBTYPE+200",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+21"],{"show_if":[["EE_ZONE_SUBTYPE+210",52],["EE_ZONE_SUBTYPE+210",53],["EE_ZONE_SUBTYPE+210",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+22"],{"show_if":[["EE_ZONE_SUBTYPE+220",52],["EE_ZONE_SUBTYPE+220",53],["EE_ZONE_SUBTYPE+220",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+23"],{"show_if":[["EE_ZONE_SUBTYPE+230",52],["EE_ZONE_SUBTYPE+230",53],["EE_ZONE_SUBTYPE+230",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+24"],{"show_if":[["EE_ZONE_SUBTYPE+240",52],["EE_ZONE_SUBTYPE+240",53],["EE_ZONE_SUBTYPE+240",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+25"],{"show_if":[["EE_ZONE_SUBTYPE+250",52],["EE_ZONE_SUBTYPE+250",53],["EE_ZONE_SUBTYPE+250",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+26"],{"show_if":[["EE_ZONE_SUBTYPE+260",52],["EE_ZONE_SUBTYPE+260",53],["EE_ZONE_SUBTYPE+260",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+27"],{"show_if":[["EE_ZONE_SUBTYPE+270",52],["EE_ZONE_SUBTYPE+270",53],["EE_ZONE_SUBTYPE+270",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+28"],{"show_if":[["EE_ZONE_SUBTYPE+280",52],["EE_ZONE_SUBTYPE+280",53],["EE_ZONE_SUBTYPE+280",54]]}],
+[["EE_DETECTOR_SHOCK_REED_SW+29"],{"show_if":[["EE_ZONE_SUBTYPE+290",52],["EE_ZONE_SUBTYPE+290",53],["EE_ZONE_SUBTYPE+290",54]]}],
+[["EE_OPERATION_MODE"],{"options":{"1":"DD243","2":"EN-50131"}}],
+[["EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"],{"label":"01:disarm option"}],
+[["EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"],{"label":"02:entry alarm","options":{"3":"DD243","0":"EN standard"}}],
+[["EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"],{"label":"03:end exit mode"}],
+[["EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"],{"label":"04:fob/kp panic"}],
+[["EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"],{"label":"05:confirm alarm"}],
+[["EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"],{"label":"06:confirm panic"}],
+[["EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"],{"label":"07:rpt cnfm alrm"}],
+[["EE_DD243_ENTRY_DLY_1"],{"label":"08:entry delay 1"}],
+[["EE_DD243_ENTRY_DLY_2"],{"label":"09:entry delay 2"}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","EN50131  SETUP"]}],
+[["EE_DUAL_REPORTING_DEFIN"],{"options":{"0":"disable","2":"PSTN & cellular","1":"PSTN   broadband"}}],
+[["EE_CS_PROTOCOL"],{"options":{"1":"SIA","4":"Scancom","5":"SIA text"}}]
+],
+"add":[
+[45,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+0","label":"Reed Switch #1","addr":52352,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+0",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[89,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+1","label":"Reed Switch #1","addr":52353,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+10",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[133,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+2","label":"Reed Switch #1","addr":52354,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+20",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[177,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+3","label":"Reed Switch #1","addr":52355,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+30",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[221,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+4","label":"Reed Switch #1","addr":52356,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+40",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[265,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+5","label":"Reed Switch #1","addr":52357,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+50",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[309,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+6","label":"Reed Switch #1","addr":52358,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+60",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[353,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+7","label":"Reed Switch #1","addr":52359,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+70",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[397,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+8","label":"Reed Switch #1","addr":52360,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+80",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[441,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+9","label":"Reed Switch #1","addr":52361,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+90",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[485,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+10","label":"Reed Switch #1","addr":52362,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+100",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[529,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+11","label":"Reed Switch #1","addr":52363,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+110",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[573,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+12","label":"Reed Switch #1","addr":52364,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+120",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[617,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+13","label":"Reed Switch #1","addr":52365,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+130",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[661,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+14","label":"Reed Switch #1","addr":52366,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+140",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[705,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+15","label":"Reed Switch #1","addr":52367,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+150",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[749,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+16","label":"Reed Switch #1","addr":52368,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+160",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[793,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+17","label":"Reed Switch #1","addr":52369,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+170",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[837,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+18","label":"Reed Switch #1","addr":52370,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+180",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[881,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+19","label":"Reed Switch #1","addr":52371,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+190",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[925,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+20","label":"Reed Switch #1","addr":52372,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+200",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[969,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+21","label":"Reed Switch #1","addr":52373,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+210",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1013,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+22","label":"Reed Switch #1","addr":52374,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+220",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1057,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+23","label":"Reed Switch #1","addr":52375,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+230",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1101,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+24","label":"Reed Switch #1","addr":52376,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+240",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1145,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+25","label":"Reed Switch #1","addr":52377,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+250",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1189,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+26","label":"Reed Switch #1","addr":52378,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+260",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1233,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+27","label":"Reed Switch #1","addr":52379,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+270",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1277,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+28","label":"Reed Switch #1","addr":52380,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+280",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1321,[
+{"from":-1,"key":"EE_DET_CONT_REED_SWITCH_N1+29","label":"Reed Switch #1","addr":52381,"options":{"1":"Enable","0":"Disable"},"show_if":[["EE_ZONE_SUBTYPE+290",42]],"base":"EE_DET_CONT_REED_SWITCH_N1"}
+]],
+[1365,[
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"}
+]],
+[1377,[
+{"from":"EE_SMOKE_FAST_MISS_ENAB"}
+]],
+[1415,[
+{"from":"EE_NO_ARM_FOR_LONG_TIME"},
+{"from":-1,"key":"EE_LAN_RPRT_RETRY","label":"LAN Report Retry","addr":948,"options":{"4":"4 attempts","2":"2 attempts","8":"8 attempts","12":"12 attempts","16":"16 attempts"},"base":"EE_LAN_RPRT_RETRY"}
+]]
+]}

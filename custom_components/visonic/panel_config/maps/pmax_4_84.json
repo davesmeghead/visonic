@@ -1,0 +1,28 @@
+{"extends":"pmax_4_87","panel_type":4,"revision":84,"source":"PowerMax Pro Part type 4 revision 84","title":"PowerMax Pro Part type 4 revision 84",
+"remove":[
+"EE_SCREEN_SAVER_PARTITION"
+],
+"change":[
+[["EE_FLAGS6_EXIT_MODE","EE_CONFIRM_ALARM_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"show":false}],
+[["EE_SCREEN_SAVER"],{"options":{"0":"scrn saver OFF","1":"refresh by Code","2":"refresh by Key"}}],
+[["EE_PIAZZO_MODE_PART_1","EE_PIAZZO_MODE_PART_2","EE_PIAZZO_MODE_PART_3"],{"options":{"2":"enable  beeps","1":"off when home","0":"disable beeps","3":"OFF exit home"}}],
+[["EE_COMM_FLAGS"],{"type":"BITS","bits":1,"bitoff":1,"options":{"0":"always ON","1":"off on timeout"}}]
+],
+"add":[
+[273,[
+{"from":-1,"key":"EE_SCREEN_SAVER_PART","label":"Screen Saver","type":"BYTE","addr":269,"bits":8,"bitoff":0,"options":{"0":"scrn saver OFF","1":"refresh by Code","2":"refresh by Key","17":"Clock by Code","18":"Clock by Key"},"show_if":[["EE_PARTITIONIG_SET",1]],"base":"EE_SCREEN_SAVER_PART"}
+]],
+[320,[
+{"from":-1,"key":"EE_CHANGE_24_HOURS_TYPE","label":"24H Zones Report","type":"BYTE","addr":389,"bits":8,"options":{"0":"both as burglary","1":"silent as panic","2":"audible as panic","3":"both as panic"},"base":"EE_CHANGE_24_HOURS_TYPE"}
+]],
+[685,[
+{"from":-1,"key":"EE_OPERATION_MODE","label":"Select mode","path":["Security Standard active mode"],"addr":480,"options":{"0":"factory default","4":"CP-01"},"base":"EE_OPERATION_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE","label":"Cancel anounce","path":["Security Standard active mode","CP-01 Setup"],"addr":2856,"options":{"1":"enable","0":"disable"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE","label":"Abort anounce","addr":2857,"base":"EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE","label":"End exit mode","addr":2858,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only","3":"restrt+arm home"},"base":"EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1","label":"Entry delay 1","addr":2859,"options":{"30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","180":"in 3  minutes","240":"in 4  minutes"},"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2","label":"Entry delay 2","addr":2860,"base":"EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME","label":"Abort time","addr":2861,"options":{"15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds"},"base":"EE_BS_DEF_PARAMS_CP01_ABORT_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CANCEL_TIME","label":"Alarm cancel time","addr":2862,"options":{"5":"in 5  minutes","15":"in 15  minutes","60":"in 60  minutes","240":"in 4     hours"},"base":"EE_BS_DEF_PARAMS_CP01_CANCEL_TIME"}
+]]
+]}

@@ -1,0 +1,14 @@
+{"extends":"pmax_8_64","panel_type":8,"revision":72,"source":"PowerMaster-30 type 8 revision 72","title":"PM30 ver 18.0xx Rev2",
+"remove":[
+"EE_OPERATION_MODE",
+"EE_FLAGS9_REPORT_CONFIRM_ALARM"
+],
+"change":[
+[["EE_STROBE_TIMER"],{"options":{"60":"60 minutes","250":"250 minutes"}}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME"],{"path":["PANEL DEFINITION"]}]
+],
+"add":[
+[2903,[
+{"from":"EE_FLAGS9_REPORT_CONFIRM_ALARM","path":["COMMUNICATION SETTINGS","Central Station Reporting"]}
+]]
+]}

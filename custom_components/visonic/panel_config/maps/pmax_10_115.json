@@ -1,0 +1,66 @@
+{"extends":"pmax_10_68","panel_type":10,"revision":115,"source":"PowerMaster-33 type 10 revision 115","title":"PM30 ver 18.0xx Rev2","rf_classes_by_kind":{"zone":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"120","name":"Motion"},"2":{"prefix":"121","name":"Motion_n_energy"},"3":{"prefix":"122","name":"Curtain"},"4":{"prefix":"140","name":"Motion_n_camera"},"5":{"prefix":"160","name":"Glass Break"},"6":{"prefix":"123","name":"Motion_v_am"},"7":{"prefix":"150","name":"Motion Dual"},"8":{"prefix":"130","name":"Motion Outdoor"},"10":{"prefix":"142","name":"Outdoor Cam"},"21":{"prefix":"200","name":"Smoke"},"22":{"prefix":"201","name":"Smoke_n_heat"},"23":{"prefix":"230","name":"Gas"},"24":{"prefix":"220","name":"CO"},"25":{"prefix":"240","name":"Flood"},"26":{"prefix":"250","name":"Temperature"},"27":{"prefix":null,"name":"None"},"28":{"prefix":"241","name":"Flood + Probe"},"41":{"prefix":"100","name":"Contact"},"42":{"prefix":"101","name":"Contact Aux"},"43":{"prefix":null,"name":"Universal"},"45":{"prefix":"104","name":"Contact Vanish"},"51":{"prefix":"171","name":"Shock+Aux."},"52":{"prefix":"172","name":"Shock+Contact G3"},"53":{"prefix":"170","name":"Shock+Aux.+Contact AM"},"54":{"prefix":"173","name":"Shock+Contact G2"},"254":{"prefix":"050","name":"Wired Sensor"},"255":{"prefix":null,"name":"Invalid Suptype"}},"keyfob":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"300","name":"keyfob"},"2":{"prefix":"301","name":"keyfob arm led"},"3":{"prefix":null,"name":"keyfob arming station"},"255":{"prefix":null,"name":"Invalid Subtype"}},"pendant":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"320","name":"Panic Btn."},"3":{"prefix":"322","name":"2 Btn.Panic"},"255":{"prefix":null,"name":null}},"keypad":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"370","name":"Keypad 140"},"2":{"prefix":"371","name":"Prox Keypad 141"},"5":{"prefix":"374","name":"KP160 (Arming Station)"},"6":{"prefix":"375","name":"KP250"},"255":{"prefix":null,"name":"Invalid Subtype"}},"siren":{"0":{"prefix":"000","name":"N/A"},"1":{"prefix":"410","name":"Siren Outdoor"},"2":{"prefix":"400","name":"Siren Indoor"},"3":{"prefix":"411","name":"Siren Outdoor AC"},"255":{"prefix":null,"name":"Invalid Subtype"}}},
+"remove":[
+"EE_OPERATION_MODE",
+"EE_IMAGE_ON_DEMAND",
+"EE_VIEW_ON_ALARM",
+"EE_CAMERAS_IN_FIRE",
+"EE_FILM_REPORT_CHANNEL"
+],
+"change":[
+[["EE_BS_DEF_PARAMS_CP01_CANCEL_ANOUNCE"],{"label":"cncel anounce","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_BS_DEF_PARAMS_CP01_ABORT_ANOUNCE"],{"label":"abort anounce","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_BS_DEF_PARAMS_CP01_END_EXIT_MODE"],{"label":"end exit mode","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","3":"restrt+arm home"}}],
+[["EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_1"],{"label":"entry delay 1","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_BS_DEF_PARAMS_CP01_ENTRY_DELAY_2"],{"label":"entry delay 2","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_BS_DEF_PARAMS_CP01_ABORT_TIME"],{"label":"abort time","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_BS_DEF_PARAMS_CP01_ALARM_CANCEL"],{"label":"alarm cancel time","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"]}],
+[["EE_ENTRY_DELAY1","EE_ENTRY_DELAY2","EE_FLAGS6_EXIT_MODE","EE_FLAGS5_DISARM_ENTRY_DELAY","EE_CONFIRM_ALARM_TIME","EE_ABORT_TIME","EE_ALARM_CANCEL_TIME","EE_FLAGS9_REPORT_CONFIRM_ALARM"],{"path":["PANEL DEFINITION","Security Standard Active Mode","OTHERS SETUP"]}],
+[["EE_KEYPAD_SUBTYPE+0","EE_KEYPAD_SUBTYPE+10","EE_KEYPAD_SUBTYPE+20","EE_KEYPAD_SUBTYPE+30","EE_KEYPAD_SUBTYPE+40","EE_KEYPAD_SUBTYPE+50","EE_KEYPAD_SUBTYPE+60","EE_KEYPAD_SUBTYPE+70","EE_KEYPAD_SUBTYPE+80","EE_KEYPAD_SUBTYPE+90","EE_KEYPAD_SUBTYPE+100","EE_KEYPAD_SUBTYPE+110","EE_KEYPAD_SUBTYPE+120","EE_KEYPAD_SUBTYPE+130","EE_KEYPAD_SUBTYPE+140","EE_KEYPAD_SUBTYPE+150","EE_KEYPAD_SUBTYPE+160","EE_KEYPAD_SUBTYPE+170","EE_KEYPAD_SUBTYPE+180","EE_KEYPAD_SUBTYPE+190","EE_KEYPAD_SUBTYPE+200","EE_KEYPAD_SUBTYPE+210","EE_KEYPAD_SUBTYPE+220","EE_KEYPAD_SUBTYPE+230","EE_KEYPAD_SUBTYPE+240","EE_KEYPAD_SUBTYPE+250","EE_KEYPAD_SUBTYPE+260","EE_KEYPAD_SUBTYPE+270","EE_KEYPAD_SUBTYPE+280","EE_KEYPAD_SUBTYPE+290","EE_KEYPAD_SUBTYPE+300","EE_KEYPAD_SUBTYPE+310"],{"options":{"0":"N/A","1":"Keypad 140","2":"Prox Keypad 141","5":"KP160 (Arming Station)","6":"KP250","255":"Invalid Subtype"}}]
+],
+"add":[
+[2852,[
+{"from":-1,"key":"EE_HOME_AUTO_SERVICE","label":"3rd party HA","addr":2175,"options":{"0":"Disable","1":"Enable"},"base":"EE_HOME_AUTO_SERVICE"}
+]],
+[2856,[
+{"from":"EE_OPERATION_MODE","options":{"0":"Normal","2":"EN-50131","1":"DD243","3":"BS8243","5":"INCERT","4":"CP01"}},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","BS8243 SETUP"],"addr":3021,"options":{"2":"entry/DD devs","0":"anytime/all dev","4":"entry/BS devs","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_BS8243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM","label":"entry alarm","addr":3022,"options":{"1":"BS8243","2":"BS8243 no cnfrm","3":"DD243","0":"normal mode"},"base":"EE_BS_DEF_PARAMS_BS8243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE","label":"end exit mode","addr":3023,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_BS8243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC","label":"fob/kp panic","addr":3024,"options":{"0":"BS8243","2":"all"},"base":"EE_BS_DEF_PARAMS_BS8243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM","label":"confirm alarm","addr":3025,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC","label":"confirm panic","addr":3026,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_BS8243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3027,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_BS8243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_1","label":"entry delay 1","addr":3028,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_BS8243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_BS8243_ENTRY_DLY_2","label":"entry delay 2","addr":3029,"base":"EE_BS8243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_BS8243_ABORT_TIME","label":"Abort Time","addr":3030,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_BS8243_ABORT_TIME"},
+{"from":-1,"key":"EE_BS8243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3031,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_BS8243_ALARM_CANCEL_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","DD243 SETUP"],"addr":495,"options":{"2":"entry/DD devs","0":"anytime/all dev","3":"entry/wl+awy kp","1":"entry/all devs"},"base":"EE_BS_DEF_PARAMS_DD243_DISARM_OPTION"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM","label":"entry alarm","addr":496,"options":{"3":"DD243","0":"normal mode"},"base":"EE_BS_DEF_PARAMS_DD243_ENTRY_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE","label":"end exit mode","addr":497,"options":{"1":"restart reentry","2":"door/fob/timer","0":"fob/timer","4":"door/fob only"},"base":"EE_BS_DEF_PARAMS_DD243_END_EXIT_MODE"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC","label":"fob/kp panic","addr":498,"options":{"1":"DD243","2":"all"},"base":"EE_BS_DEF_PARAMS_DD243_FOB_KP_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM","label":"confirm alarm","addr":499,"options":{"30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC","label":"confirm panic","addr":500,"options":{"0":"disabled","4":"in 4 hours","8":"in 8 hours","12":"in 12 hours","20":"in 20 hours","24":"in 24 hours"},"base":"EE_BS_DEF_PARAMS_DD243_CONFIRM_PANIC"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":501,"options":{"0":"disable","1":"enable","2":"enable + bypass"},"base":"EE_BS_DEF_PARAMS_DD243_RPT_CNFM_ALRM"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_1","label":"entry delay 1","addr":502,"options":{"10":"10 seconds","15":"15 seconds","30":"30 seconds","45":"45 seconds","60":"60 seconds","180":"3 minutes","240":"4 minutes"},"base":"EE_DD243_ENTRY_DLY_1"},
+{"from":-1,"key":"EE_DD243_ENTRY_DLY_2","label":"entry delay 2","addr":503,"base":"EE_DD243_ENTRY_DLY_2"},
+{"from":-1,"key":"EE_DD243_ABORT_TIME","label":"Abort Time","addr":3032,"options":{"0":"in  0 seconds","15":"in 15 seconds","30":"in 30 seconds","45":"in 45 seconds","60":"in 60 seconds","120":"in 2 minutes","180":"in 3 minutes","240":"in 4 minutes"},"base":"EE_DD243_ABORT_TIME"},
+{"from":-1,"key":"EE_DD243_ALARM_CANCEL_TIME","label":"Cancel Alarm","addr":3033,"options":{"1":"in 1 minute","5":"in 5 minutes","15":"in 15 minutes","60":"in 60 minutes","240":"in 4 hours","0":"not active"},"base":"EE_DD243_ALARM_CANCEL_TIME"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION","label":"disarm option","path":["PANEL DEFINITION","Security Standard Active Mode","CP01 SETUP"],"addr":3034,"options":{"0":"any time","64":"on entry all","128":"on entry wireless","192":"entry + away kp"},"base":"EE_BS_DEF_PARAMS_CP01_DISARM_OPTION"}
+]],
+[2887,[
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM","label":"confirm alarm","addr":3035,"options":{"0":"disable","30":"in 30 minutes","45":"in 45 minutes","60":"in 60 minutes","90":"in 90 minutes"},"base":"EE_BS_DEF_PARAMS_CP01_CONFIRM_ALARM"},
+{"from":-1,"key":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM","label":"rpt cnfm alrm","addr":3036,"options":{"0":"disable","64":"enable"},"base":"EE_BS_DEF_PARAMS_CP01_RPT_CNFM_ALRM"}
+]],
+[2911,[
+{"from":-1,"key":"EE_GSM_NETWORK_TYPE","label":"Network Type","addr":2196,"options":{"0":"Automatic","1":"3G","2":"2G"},"base":"EE_GSM_NETWORK_TYPE"}
+]],
+[2981,[
+{"from":"EE_IMAGE_ON_DEMAND","path":["COMMUNICATION SETTINGS","Motion Camera"]},
+{"from":"EE_CAMERAS_IN_FIRE"},
+{"from":-1,"key":"EE_UPLOAD_FILM_TO_PM","label":"Upload Film","addr":54997,"base":"EE_UPLOAD_FILM_TO_PM"},
+{"from":-1,"key":"EE_KIDS_COME_HOME","label":"Kids come Home","addr":54998,"base":"EE_KIDS_COME_HOME"},
+{"from":"EE_VIEW_ON_ALARM","path":["COMMUNICATION SETTINGS","Motion Camera"]},
+{"from":-1,"key":"EE_DHCP_ENABLE","label":"DHCP Client","path":["COMMUNICATION SETTINGS","Broadband"],"addr":980,"options":{"0":"Disable","1":"Enable"},"base":"EE_DHCP_ENABLE"},
+{"from":-1,"key":"EE_PLINK_CURRENT_IP","label":"PLINK current parameter","type":"IP_STRING","addr":2198,"bits":48,"options":null,"default":"000.000.000.000","base":"EE_PLINK_CURRENT_IP"}
+]]
+]}
