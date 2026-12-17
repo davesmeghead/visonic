@@ -37,6 +37,8 @@ class VisonicPanelData:
     coordinator: VisonicCoordinator
     # panel identifier
     panel_id: int
+    # PowerLink 3.1 cloud uplink (cloud_uplink.VisonicCloudUplink), ethernet connections only
+    cloud_uplink: Any = None
 
 # This class is the data that is saved in hass.data[VisonicEntryKey]
 #    PANELS:       These are the various client entries in the configuration

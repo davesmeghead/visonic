@@ -170,7 +170,10 @@
       "settings_missing": "Essential settings are missing",
       "email_invalid": "The email address is invalid",
       "settings_invalid": "There are invalid settings",
-      "emulation_mode_error": "Incorrect Emulation Mode Setting"
+      "emulation_mode_error": "Incorrect Emulation Mode Setting",
+      "uplink_panel_id_invalid": "The panel id must be 6 hex digits, as shown on the panel or in the Visonic app",
+      "uplink_aes_key_invalid": "The AES key must be 32, 48 or 64 hex digits",
+      "uplink_setting_invalid": "This setting is out of range"
     },
     "step": {
       "parameters10": {
@@ -224,6 +227,29 @@
         "data": {
           "image_media_path": "Media path to store videos, audio and images (a relative path is put into /config/media)",
           "image_single_frame": "Do not create mp4 videos, keep all images separate"
+        }
+      },
+      "parameters16": {
+        "description": "Stand in for a PowerLink 3.1 module so the Visonic cloud and app see the panel online. The uplink uses one more client connection on the ethernet serial bridge, and these bridges accept only a few clients. Stop any other PowerLink 3.1 bridge first. Keep reading the panel settings allowed: the cloud reads them at the start of each session and closes the session when those requests go unanswered. Repeat reads are answered from the last real ones for an hour. Changing settings is off by default.",
+        "title": "Visonic Cloud Uplink (PowerLink 3.1 emulation)",
+        "data": {
+          "cloud_uplink": "Enable Visonic cloud uplink (PowerLink emulation)",
+          "cloud_uplink_panel_id": "Panel id (6 hex digits)",
+          "cloud_uplink_host": "Cloud server",
+          "cloud_uplink_port": "Cloud server port",
+          "cloud_uplink_update_url": "update.php URL to poll before connecting (optional)",
+          "cloud_uplink_allow_download": "Allow the cloud to read the panel settings (download mode)",
+          "cloud_uplink_allow_write": "Allow the cloud to change panel settings",
+          "cloud_uplink_allow_arm": "Allow the cloud to arm and disarm",
+          "cloud_uplink_images": "Acknowledge camera images the cloud asked for",
+          "cloud_uplink_keepalive": "Keepalive after this many idle seconds (0 = off)",
+          "cloud_uplink_start_id": "First message id (used until one has been saved)",
+          "cloud_uplink_backoff": "Reconnect delay (seconds)",
+          "cloud_uplink_backoff_max": "Maximum reconnect delay (seconds) after a failed connection. When the cloud ends a session itself the uplink reconnects after 10 seconds",
+          "cloud_uplink_window": "Wait this long for the panel's first reply (seconds)",
+          "cloud_uplink_max_window": "Maximum time for one cloud request (seconds)",
+          "cloud_uplink_encryption": "Encrypt the cloud link (SIA DC-09 AES, untested with Visonic)",
+          "cloud_uplink_aes_key": "AES key: 32 hex digits (AES-128), 48 or 64 also accepted; the receiver must have the same key"
         }
       }
     }
@@ -447,6 +473,32 @@
       }
     },
     "sensor": {
+      "cloud_uplink_state": {
+        "name": "Cloud uplink state",
+        "state": {
+          "connected": "Connected",
+          "paused": "Paused",
+          "backing_off": "Backing off",
+          "disconnected": "Disconnected"
+        },
+        "state_attributes": {
+          "last_message_id": {
+            "name": "Last message id"
+          },
+          "last_cloud_request": {
+            "name": "Last cloud request"
+          },
+          "cloud_connections": {
+            "name": "Cloud connections"
+          },
+          "refused_requests": {
+            "name": "Refused requests"
+          },
+          "encrypted": {
+            "name": "Encrypted"
+          }
+        }
+      },
       "alarm_panel_key": {
         "state_attributes": {
           "panel": {
@@ -558,6 +610,9 @@
       }
     },
     "binary_sensor": {
+      "cloud_uplink_connected": {
+        "name": "Cloud connected"
+      },
       "connection": {
         "name": "Connection",
         "state_attributes": {

@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import partial
 from types import MappingProxyType
+from typing import Any
 
 from homeassistant.components.sensor import (
     SensorDeviceClass,
@@ -18,13 +19,14 @@ from homeassistant.components.sensor import (
 )
 from homeassistant.components.sensor.const import SensorStateClass
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import LIGHT_LUX, Platform, UnitOfTemperature
+from homeassistant.const import LIGHT_LUX, EntityCategory, Platform, UnitOfTemperature
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .alarm_base_logic import AlarmBaseLogic
-from .const import DOMAIN, VISONIC_TRANSLATION_KEY
+from .const import DOMAIN, MANUFACTURER, VISONIC_TRANSLATION_KEY
 from .sensor_base_logic import VisonicBaseEntity
 from .visonic_data_types import VisonicPanelData
 from .visonic_entity_types import (
@@ -123,6 +125,56 @@ async def async_setup_entry(
             hass, f"{DOMAIN}_{entry.entry_id}_add_{Platform.SENSOR}", async_add_sensor
         )
     )
+
+    @callback
+    def async_add_cloud_uplink_sensor(uplink: Any) -> None:
+        """Add the PowerLink 3.1 cloud uplink state entity."""
+        async_add_entities([VisonicCloudUplinkSensor(uplink)])
+
+    entry.async_on_unload(
+        async_dispatcher_connect(
+            hass, f"{DOMAIN}_{entry.entry_id}_add_cloud_uplink", async_add_cloud_uplink_sensor
+        )
+    )
+
+
+class VisonicCloudUplinkSensor(SensorEntity):
+    """State of the PowerLink 3.1 cloud uplink: connected, paused, backing off or disconnected."""
+
+    _attr_has_entity_name = True
+    _attr_device_class = SensorDeviceClass.ENUM
+    _attr_options = ["connected", "paused", "backing_off", "disconnected"]
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_translation_key = "cloud_uplink_state"
+    _attr_should_poll = False
+
+    def __init__(self, uplink: Any) -> None:
+        """Initialize from a cloud_uplink.VisonicCloudUplink."""
+        self._uplink = uplink
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, uplink.identifier)},
+            manufacturer=MANUFACTURER,
+        )
+        self._attr_unique_id = uplink.unique_ids["sensor"]
+
+    async def async_added_to_hass(self) -> None:
+        """Follow the uplink's state changes."""
+        self.async_on_remove(self._uplink.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def available(self) -> bool:
+        """Available while the uplink is running."""
+        return self._uplink.running
+
+    @property
+    def native_value(self) -> str:
+        """Return the uplink state."""
+        return self._uplink.state
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Last message id and last cloud request time (no host, key or panel data)."""
+        return self._uplink.attributes
 
 
 class VisonicAlarmSensor(AlarmBaseLogic, SensorEntity):

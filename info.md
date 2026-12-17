@@ -36,6 +36,20 @@ This Home Assistant Integration allows you to:
 - Use the X10 devices (on supported panel types).
 - On PowerMaster panels, trigger the Siren, Panic Alarm and Fire Emergency
 
+### Visonic Cloud Uplink (PowerLink 3.1 emulation)
+
+For PowerMaster panels on a __"Direct"__ ethernet connection, the integration can stand in for a PowerLink 3.1 module, so the Visonic cloud and the Visonic Go app see the panel online. It is off by default. Turn it on in the integration's options ("Enable Visonic cloud uplink (PowerLink emulation)") and enter the 6 hex digit panel id.
+
+- It opens one more TCP connection to the same serial bridge (ESP32 stream_server). These bridges accept only a few clients, so make sure one is free.
+- It talks to `visonic.tycomonitor.com:5001` by default, relays the cloud's requests to the panel and backs off while Home Assistant downloads the panel settings.
+- Options: allow the cloud to read the panel settings (default on), change settings (default __off__), arm and disarm (default __off__), acknowledge camera images (default on), keepalive, first message id, reconnect delays and reply windows. The message id is saved across restarts.
+- Leave reading the panel settings on: the cloud reads them at the start of each session and closes the session when those requests go unanswered. Repeat reads within an hour are answered from the last real ones, so the panel is not put into download mode every few minutes.
+- The cloud asks for a disconnect after each poll; that is normal, and the uplink reconnects 10 seconds later. After a real failure (no connection, no ACK, NAK, a close the cloud did not ask for) the reconnect delay doubles, up to 5 minutes by default.
+- The cloud shows the panel online only while the module polls `https://<cloud host>:8443/scripts/update.php`, so the uplink also POSTs that JSON keep-alive every 5 to 60 seconds (as the cloud asks), even while the 5001 link is down or paused; the "Cloud uplink state" entity shows the last good one as `last_keepalive`.
+- Optional SIA DC-09 AES encryption with a hex key (32 hex digits for AES-128; 48 or 64 also accepted). The frame format follows the standard, but it is untested with the Visonic receiver and only works if the receiver has the same key.
+- Diagnostic entities on the panel device: "Cloud connected" and "Cloud uplink state".
+- Stop any other PowerLink 3.1 bridge (and its relays) for the same panel before enabling this, or the cloud sees two modules.
+
 ### Cloud Connection
 
 For PowerMaster Panels using a Powerlink 3.1 hardware module connected to your LAN, a connection to a __"Cloud"__ server that you have a login and password for. This integration operates in parallel with your Visonic Go app on your mobile phone.

@@ -290,6 +290,19 @@ async def async_setup_entry(
     )
 
     @callback
+    def async_add_cloud_uplink_sensor(uplink: Any) -> None:
+        """Add the PowerLink 3.1 cloud uplink diagnostic entity."""
+        async_add_entities([VisonicCloudUplinkBinarySensor(uplink)])
+
+    entry.async_on_unload(
+        async_dispatcher_connect(
+            hass,
+            f"{DOMAIN}_{entry.entry_id}_add_cloud_uplink",
+            async_add_cloud_uplink_sensor,
+        )
+    )
+
+    @callback
     def async_add_connection_sensor(identifier: str) -> None:
         """Add the direct panel connection diagnostic entity."""
         async_add_entities([VisonicConnectionBinarySensor(entry, identifier)])
@@ -374,6 +387,39 @@ class VisonicCloudConnectionBinarySensor(
         if self._connection == "power_manage":
             return self.coordinator.cloud_api_connected
         return self.coordinator.panel_cloud_connected
+
+
+class VisonicCloudUplinkBinarySensor(BinarySensorEntity):
+    """On while the PowerLink 3.1 cloud uplink has its cloud link up."""
+
+    _attr_has_entity_name = True
+    _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_translation_key = "cloud_uplink_connected"
+    _attr_should_poll = False
+
+    def __init__(self, uplink: Any) -> None:
+        """Initialize from a cloud_uplink.VisonicCloudUplink."""
+        self._uplink = uplink
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, uplink.identifier)},
+            manufacturer=MANUFACTURER,
+        )
+        self._attr_unique_id = uplink.unique_ids["binary_sensor"]
+
+    async def async_added_to_hass(self) -> None:
+        """Follow the uplink's state changes."""
+        self.async_on_remove(self._uplink.async_add_listener(self.async_write_ha_state))
+
+    @property
+    def available(self) -> bool:
+        """Available while the uplink is running."""
+        return self._uplink.running
+
+    @property
+    def is_on(self) -> bool:
+        """Return whether the cloud link is up."""
+        return self._uplink.connected
 
 
 class VisonicConnectionBinarySensor(
