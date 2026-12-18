@@ -197,6 +197,12 @@ PE_PARTITION: Final = "partition"
 PE_TIME: Final = "time"
 PE_EVENT: Final = "event"
 PE_NAME: Final = "name"
+# Structured detail added to each panel event: the raw event code, and what caused it
+PE_EVENT_CODE: Final = "event_code"
+PE_SOURCE_TYPE: Final = "source_type"      # system, zone, fob, user, pad, siren, 2pad, switch, pgm, gsm, powerlink, ptag, repeater, undefined
+PE_SOURCE_NUMBER: Final = "source_number"  # number within that type (Fob 03 is 3), absent when the type has no number
+PE_SOURCE_CODE: Final = "source_code"      # the source index the names are looked up by (PowerMax: masked to 7 bits)
+SIGNAL_PANEL_ACTIVITY: Final = f"{DOMAIN}_{{}}_panel_activity"  # format with the config entry id
 
 PANELS: Final = "PANELS"
 

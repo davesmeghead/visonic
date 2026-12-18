@@ -1,9 +1,10 @@
-"""Event entities for Visonic alarm zones."""
+"""Event entities for Visonic alarm zones, and the panel activity event entity."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import datetime
 from types import MappingProxyType
-from typing import override
+from typing import Any, override
 
 from homeassistant.components.event import (
     EventDeviceClass,
@@ -14,10 +15,26 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_TYPE, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.dispatcher import async_dispatcher_connect
+from homeassistant.helpers.entity import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import slugify
 
-from .const import DOMAIN
+from .const import (
+    DOMAIN,
+    MANUFACTURER,
+    PE_EVENT,
+    PE_EVENT_CODE,
+    PE_NAME,
+    PE_PARTITION,
+    PE_SOURCE_CODE,
+    PE_SOURCE_NUMBER,
+    PE_SOURCE_TYPE,
+    PE_TIME,
+    SIGNAL_PANEL_ACTIVITY,
+)
+from .direct.language_decoder import LanguageDecoder
 from .sensor_base_logic import VisonicBaseEntity
+from .utils import getAlarmPanelUniqueIdent
 from .visonic_entity_types import (
     DeviceState,
     EntityDataType,
@@ -79,6 +96,12 @@ async def async_setup_entry(
         )
     )
 
+    if entry.data.get(CONF_TYPE) != DeviceType.CLOUD:
+        # The panel device must exist, with its name, before its first entity is added; otherwise
+        # a fresh install names the entity event.panel_activity instead of event.<panel>_panel_activity.
+        entry.runtime_data.coordinator.platform_manager.set_alarm_device_information()
+        async_add_entities([VisonicPanelActivityEntity(entry)])
+
 
 class VisonicEventEntity(VisonicBaseEntity, EventEntity):
     """Emit an event whenever the direct panel's trigger counter changes."""
@@ -129,3 +152,75 @@ class VisonicEventEntity(VisonicBaseEntity, EventEntity):
             return
         if self._update():
             self.async_write_ha_state()
+
+
+# One event type per panel event, from the English event names so that the types do not change
+# with the language setting. The localised text is in the "event" attribute.
+_EVENT_TYPE_BY_CODE: list[str] = [slugify(name) or "unknown" for name in LanguageDecoder.log_event]
+PANEL_ACTIVITY_EVENT_TYPES: list[str] = sorted({*_EVENT_TYPE_BY_CODE, "unknown"})
+
+
+def panel_activity_event_type(code: Any) -> str:
+    """Event type for a panel event code."""
+    if isinstance(code, int) and 0 <= code < len(_EVENT_TYPE_BY_CODE):
+        return _EVENT_TYPE_BY_CODE[code]
+    return "unknown"
+
+
+def panel_activity_attributes(data: Mapping[str, Any]) -> dict[str, Any]:
+    """Attributes recorded with one panel event."""
+    when = data.get(PE_TIME)
+    attributes: dict[str, Any] = {
+        "event": data.get(PE_EVENT),
+        "event_code": data.get(PE_EVENT_CODE),
+        "source": data.get(PE_NAME),
+        "source_type": data.get(PE_SOURCE_TYPE),
+        "source_number": data.get(PE_SOURCE_NUMBER),
+        "source_code": data.get(PE_SOURCE_CODE),
+        "partition": data.get(PE_PARTITION),
+        "panel_time": when.isoformat() if isinstance(when, datetime) else when,
+    }
+    return {key: value for key, value in attributes.items() if value is not None}
+
+
+class VisonicPanelActivityEntity(EventEntity):
+    """Record every panel event (arm, disarm, alarm, trouble...) with what caused it.
+
+    For example arm away by Fob 03 gives event type "armed_away" with source_type "fob" and
+    source_number 3. The same events are still fired on the bus as visonic_alarm_panel_state.
+    """
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "panel_activity"
+    _attr_should_poll = False
+    _attr_event_types = PANEL_ACTIVITY_EVENT_TYPES
+
+    def __init__(self, entry: ConfigEntry) -> None:
+        """Initialise on the alarm panel device."""
+        self._entry = entry
+        identifier = getAlarmPanelUniqueIdent(entry.runtime_data.panel_id)
+        self._attr_unique_id = slugify(f"{identifier}_panel_activity")
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, identifier)},
+            manufacturer=MANUFACTURER,
+        )
+
+    async def async_added_to_hass(self) -> None:
+        """Listen for panel events."""
+        await super().async_added_to_hass()
+        self.async_on_remove(
+            async_dispatcher_connect(
+                self.hass,
+                SIGNAL_PANEL_ACTIVITY.format(self._entry.entry_id),
+                self._handle_panel_event,
+            )
+        )
+
+    @callback
+    def _handle_panel_event(self, data: Mapping[str, Any]) -> None:
+        """Record one panel event."""
+        self._trigger_event(
+            panel_activity_event_type(data.get(PE_EVENT_CODE)),
+            panel_activity_attributes(data),
+        )
+        self.async_write_ha_state()

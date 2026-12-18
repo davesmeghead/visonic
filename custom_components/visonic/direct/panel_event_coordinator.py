@@ -15,7 +15,16 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity import CALLBACK_TYPE
 from homeassistant.helpers.event import async_call_later
 
-from ..const import PE_EVENT, PE_NAME, PE_PARTITION, PE_TIME  # noqa: TID252
+from ..const import (  # noqa: TID252
+    PE_EVENT,
+    PE_EVENT_CODE,
+    PE_NAME,
+    PE_PARTITION,
+    PE_SOURCE_CODE,
+    PE_SOURCE_NUMBER,
+    PE_SOURCE_TYPE,
+    PE_TIME,
+)
 from ..log_events import logEvents  # noqa: TID252
 from ..visonic_types import PanelCondition  # noqa: TID252
 from .language_decoder import LanguageDecoder
@@ -54,7 +63,6 @@ class PanelEventCoordinator:
         self._timer_already_sent = True
         self._save_sent_data = None
         self._save_time = None
-
     async def close(self):
         """Coordinate panel events."""
         if self._my_event_timer_task is not None:
@@ -85,20 +93,20 @@ class PanelEventCoordinator:
     def _convert(self) -> dict[str, Any]:
         """Coordinate panel events."""
         d: dict[str, Any] = {}
-        # Set the name
-        d[PE_NAME] = "Unknown"
-        if self.is_power_master:
-            d[PE_NAME] = (
-                self.languageDecoder.user_log_power_master[int(self.EventName & 0x7F)]
-                or "Unknown"
-            )
-        else:
-            d[PE_NAME] = (
-                self.languageDecoder.user_log_power_max[int(self.EventName & 0x7F)]
-                or "Unknown"
-            )
+        # Set the name. A PowerMaster source index runs to 246 (keypads start at 145), so it is not
+        # masked to 7 bits; a PowerMax index stays masked as before.
+        index = int(self.EventName) if self.is_power_master else int(self.EventName & 0x7F)
+        d[PE_NAME] = (
+            self.languageDecoder.get_zone_entry(self.is_power_master, index) or "Unknown"
+        )
+        source_type, source_number = self.languageDecoder.get_source(self.is_power_master, index)
+        d[PE_SOURCE_TYPE] = source_type
+        if source_number is not None:
+            d[PE_SOURCE_NUMBER] = source_number
+        d[PE_SOURCE_CODE] = index
         # Set the event
         d[PE_EVENT] = self.languageDecoder.get_event_entry(self.EventAction)
+        d[PE_EVENT_CODE] = int(self.EventAction)
 
         # Set the time
         d[PE_TIME] = self.EventTime
