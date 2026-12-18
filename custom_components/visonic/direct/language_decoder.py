@@ -255,6 +255,28 @@ class LanguageDecoder:
             return self.user_log_power_max[index]
         return "Unknown"
 
+    def get_source(self, is_pm: bool, index: int | None) -> tuple[str, int | None]:
+        """Return the type of device that caused an event and its number within that type.
+
+        Walks device_types in the same order the name lists are built, so the result always
+        agrees with getPowerMaxEntry / getPowerMasterEntry for the same index.
+        """
+        if index is None or index < 0:
+            return ("undefined", None)
+        position = 0
+        for v in self.device_types:
+            if is_pm:
+                include, numbered, start, stop = v.pmas_include, v.pmas_autonumber, v.pmas_start, v.pmas_stop
+            else:
+                include, numbered, start, stop = v.pmax_include, v.pmax_autonumber, v.pmax_start, v.pmax_stop
+            if not include:
+                continue
+            count = stop - start + 1
+            if index < position + count:
+                return (v.key, start + index - position if numbered else None)
+            position += count
+        return ("undefined", None)
+
     def getPowerMasterEntry(self, index: int | None) -> str:
         """Get powermaster language entry."""
         if index is not None and 0 <= index < len(self.user_log_power_master):

@@ -23,6 +23,7 @@ from homeassistant.const import (
     EVENT_CORE_CONFIG_UPDATE,
 )
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 from pyvisonic import (
     ConnectionType,
     VisonicClient as PyVisonicClient,
@@ -45,6 +46,7 @@ from ..const import (  # noqa: TID252
     PE_NAME,
     PE_PARTITION,
     PE_TIME,
+    SIGNAL_PANEL_ACTIVITY,
     TEXT_CLIENT_VERSION,
     TEXT_LAST_EVENT_ACTION,
     TEXT_LAST_EVENT_NAME,
@@ -74,6 +76,7 @@ from ..visonic_types import (  # noqa: TID252
 )
 from .direct_types import SensorStateExt
 from .language_decoder import LanguageDecoder
+from .panel_activity import PanelActivityMerger
 from .panel_event_coordinator import PanelEventCoordinator
 
 _ACTION_MAP: dict[AlTerminationType, PanelCondition] = {
@@ -152,6 +155,12 @@ class HomeAssistantVisonicClient(PyVisonicClient):
         self.panel_ident_number = panelident
         self.state_changed_callback = state_changed_callback
         self.language_decoder = LanguageDecoder(hass)
+        self._panel_activity = PanelActivityMerger(
+            hass,
+            lambda data: async_dispatcher_send(
+                hass, SIGNAL_PANEL_ACTIVITY.format(entry.entry_id), data
+            ),
+        )
         self.panel_event_log = platform_manager.panel_event_log
         self._panel_event_coordinator: (
             PanelEventCoordinator | dict[int, PanelEventCoordinator] | None
@@ -355,6 +364,7 @@ class HomeAssistantVisonicClient(PyVisonicClient):
                 await coordinator.close()
         elif self._panel_event_coordinator is not None:
             await self._panel_event_coordinator.close()
+        self._panel_activity.flush()
         await super().async_panel_stop()
 
     def _on_baud_change(self, baud: int) -> None:
@@ -514,6 +524,10 @@ class HomeAssistantVisonicClient(PyVisonicClient):
         self._event_logger.create_ha_fire_event(
             event_id=event_id, datadictionary=data if data is not None else {}
         )
+        if event_id == PanelCondition.PANEL_UPDATE and data:
+            # The panel activity event entity records each event, with its source, in the logbook
+            # and history. call_soon_threadsafe works whether or not this runs in the loop thread.
+            self.hass.loop.call_soon_threadsafe(self._panel_activity.add, dict(data))
         active, _, _ = self.is_any_siren_active()
         if event_id in _STANDARD_NOTIFICATIONS:
             notification, message = _STANDARD_NOTIFICATIONS[event_id]

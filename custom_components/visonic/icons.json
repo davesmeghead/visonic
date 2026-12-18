@@ -84,6 +84,11 @@
           "on": "mdi:arrow-right"
         }
       }
+    },
+    "event": {
+      "panel_activity": {
+        "default": "mdi:shield-account"
+      }
     }
   }
 }
